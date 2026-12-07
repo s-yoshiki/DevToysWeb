@@ -44,7 +44,7 @@ catalog:
   'jsonpath-plus': '^10.4.0'
   'lucide-react': '^1.82.0'
   'marked': '^18.3.0'
-  'mermaid': '^11.16.0'
+  'mermaid': '^12.4.1'
   'monaco-editor': '^0.58.0'
   'msw': '^2.15.0'
   'next': '16.4.6'
