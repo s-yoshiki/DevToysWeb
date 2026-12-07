@@ -41,7 +41,7 @@ catalog:
   'heic-to': '^1.6.7'
   'hono': '^4.13.23'
   'js-yaml': '^5.5.0'
-  'jsonpath-plus': '^10.4.0'
+  'jsonpath-plus': '^11.3.0'
   'lucide-react': '^1.82.0'
   'marked': '^18.3.0'
   'mermaid': '^11.16.0'
