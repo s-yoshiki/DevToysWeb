@@ -132,6 +132,8 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+    /* Breaks Japanese at phrase boundaries instead of leaving one-word orphans. */
+    word-break: auto-phrase;
     /* Keeps the form-control and scrollbar UA chrome in step with the theme. */
     color-scheme: light;
   }

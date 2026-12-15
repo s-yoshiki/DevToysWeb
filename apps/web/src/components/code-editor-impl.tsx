@@ -52,7 +52,7 @@ const CodeEditorImpl = ({
   readOnly = false,
   placeholder,
   ariaLabel,
-  wordWrap = false,
+  wordWrap = true,
   className,
 }: CodeEditorProps) => {
   const { resolvedTheme } = useTheme();
