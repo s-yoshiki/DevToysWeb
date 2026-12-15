@@ -13,6 +13,7 @@ import type { SelectorMode } from '@/features/selector/functions/selector';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useSelector } from '../hooks/use-selector';
+import styles from './selector-workspace.module.css';
 
 const modeOptions: { value: SelectorMode; label: string }[] = [
   { value: 'css', label: 'CSS' },
@@ -26,10 +27,10 @@ export const SelectorWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={selector.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">{t('セレクタ', 'Selector')}</CardTitle>
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div1}>
+            <CardTitle className={styles.cardTitle1}>{t('セレクタ', 'Selector')}</CardTitle>
             <SegmentedControl<SelectorMode>
               value={selector.mode}
               options={modeOptions}
@@ -38,8 +39,8 @@ export const SelectorWorkspace = ({ tool }: WorkspaceProps) => {
             />
           </div>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="border-b bg-muted/20 p-5">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div2}>
             <Label htmlFor={`${fieldId}-selector-input`}>
               {selector.mode === 'css' ? 'CSS selector' : 'XPath expression'}
             </Label>
@@ -47,16 +48,12 @@ export const SelectorWorkspace = ({ tool }: WorkspaceProps) => {
               id={`${fieldId}-selector-input`}
               value={selector.selector}
               onChange={(event) => selector.setSelector(event.target.value)}
-              className="mt-2 font-mono"
+              className={styles.input1}
               placeholder={selector.mode === 'css' ? 'ul.links > li a' : '//a[@href]'}
             />
           </div>
-          {selector.error && (
-            <p className="border-b border-destructive/30 bg-destructive/10 px-5 py-3 font-mono text-xs text-destructive">
-              {selector.error}
-            </p>
-          )}
-          <PaneGrid className="min-h-[420px]">
+          {selector.error && <p className={styles.p1}>{selector.error}</p>}
+          <PaneGrid className={styles.paneGrid1}>
             <Pane>
               <PaneHeader title="HTML" />
               <CodeArea

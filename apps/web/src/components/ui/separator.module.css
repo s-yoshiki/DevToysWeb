@@ -1,0 +1,14 @@
+@layer components {
+  .separatorPrimitive1 {
+    flex-shrink: 0;
+    background-color: var(--border);
+  }
+  .separatorPrimitive1:where([data-orientation='horizontal']) {
+    height: 1px;
+    width: 100%;
+  }
+  .separatorPrimitive1:where([data-orientation='vertical']) {
+    width: 1px;
+    align-self: stretch;
+  }
+}

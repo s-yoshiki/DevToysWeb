@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import type { CodeEditorProps } from './code-editor-types';
+import styles from './code-editor.module.css';
 
 export type { CodeEditorProps };
 
@@ -13,7 +14,7 @@ export type { CodeEditorProps };
  */
 const CodeEditorImpl = dynamic(() => import('./code-editor-impl'), {
   ssr: false,
-  loading: () => <div className="min-h-0 flex-1 bg-transparent" />,
+  loading: () => <div className={styles.div1} />,
 });
 
 /** Monaco-backed editor used by the code-oriented tool workspaces. */

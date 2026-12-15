@@ -22,6 +22,7 @@ import {
   searchTypes,
 } from '../functions/constants';
 import { useGithubSearch } from '../hooks/use-github-search';
+import styles from './github-search-workspace.module.css';
 
 export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -30,9 +31,9 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={reset}>
-      <div className="grid items-start gap-6 lg:grid-cols-5">
+      <div className={styles.div1}>
         <FiltersCard>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('検索対象', 'Search type')}</SectionHeading>
             <OptionGroup
               label={t('結果の種類', 'Result type')}
@@ -40,14 +41,14 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
               options={searchTypes}
               onChange={(value) => set('searchType', value)}
             />
-            <p className="text-xs text-muted-foreground">
+            <p className={styles.p1}>
               {t(
                 '種類によって使える条件が変わるため、該当する項目だけを表示します',
                 'GitHub accepts different qualifiers per type, so only the relevant fields are shown',
               )}
             </p>
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('キーワード', 'Words')}</SectionHeading>
             <TextField
               id={`${fieldId}-gh-all-words`}
@@ -88,7 +89,7 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
             )}
           </section>
           {searchType !== 'users' && (
-            <section className="space-y-4">
+            <section className={styles.section1}>
               <SectionHeading>{t('対象の絞り込み', 'Scope')}</SectionHeading>
               <OptionGroup
                 inline
@@ -131,9 +132,9 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
             </section>
           )}
           {searchType === 'repositories' && (
-            <section className="space-y-4">
+            <section className={styles.section1}>
               <SectionHeading>{t('リポジトリの条件', 'Repository filters')}</SectionHeading>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className={styles.div2}>
                 <NumberField
                   id={`${fieldId}-gh-min-stars`}
                   label={t('スターの最小数', 'Minimum stars')}
@@ -186,7 +187,7 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
             </section>
           )}
           {searchType === 'code' && (
-            <section className="space-y-4">
+            <section className={styles.section1}>
               <SectionHeading>{t('コードの条件', 'Code filters')}</SectionHeading>
               <TextField
                 id={`${fieldId}-gh-path`}
@@ -213,7 +214,7 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
             </section>
           )}
           {isIssueSearch && (
-            <section className="space-y-4">
+            <section className={styles.section1}>
               <SectionHeading>
                 {t('IssueとPRの条件', 'Issue and pull request filters')}
               </SectionHeading>
@@ -224,7 +225,7 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
                 options={issueStates}
                 onChange={(value) => set('state', value)}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className={styles.div2}>
                 <TextField
                   id={`${fieldId}-gh-author`}
                   label={t('作成者', 'Author')}
@@ -280,7 +281,7 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
             </section>
           )}
           {searchType === 'discussions' && (
-            <section className="space-y-4">
+            <section className={styles.section1}>
               <SectionHeading>{t('Discussionの条件', 'Discussion filters')}</SectionHeading>
               <TextField
                 id={`${fieldId}-gh-discussion-author`}
@@ -292,7 +293,7 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
             </section>
           )}
           {searchType === 'users' && (
-            <section className="space-y-4">
+            <section className={styles.section1}>
               <SectionHeading>{t('ユーザーの条件', 'User filters')}</SectionHeading>
               <SelectField
                 id={`${fieldId}-gh-account-type`}
@@ -315,7 +316,7 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
                 value={condition.location}
                 onChange={(value) => set('location', value)}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className={styles.div2}>
                 <NumberField
                   id={`${fieldId}-gh-min-followers`}
                   label={t('フォロワーの最小数', 'Minimum followers')}
@@ -333,9 +334,9 @@ export const GithubSearchWorkspace = ({ tool }: WorkspaceProps) => {
               </div>
             </section>
           )}
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('作成日', 'Creation date')}</SectionHeading>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.div2}>
               <DateField
                 id={`${fieldId}-gh-created-after`}
                 label={t('次の日付以降', 'After date')}

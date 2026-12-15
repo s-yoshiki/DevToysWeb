@@ -14,6 +14,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import { cn } from '@/libs/utils';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useGlob } from '../hooks/use-glob';
+import styles from './glob-workspace.module.css';
 
 export const GlobWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -22,21 +23,19 @@ export const GlobWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={glob.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">
-              {t('globパターン', 'Glob pattern')}
-            </CardTitle>
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div1}>
+            <CardTitle className={styles.cardTitle1}>{t('globパターン', 'Glob pattern')}</CardTitle>
             <fieldset
-              className="flex gap-1 rounded-lg border bg-background p-1"
+              className={styles.fieldset1}
               aria-label={t('照合オプション', 'Matching options')}
             >
               <Button
                 size="sm"
                 variant={glob.options.dot ? 'default' : 'ghost'}
                 onClick={() => glob.toggle({ dot: !glob.options.dot })}
-                className="h-7 px-3"
+                className={styles.button1}
               >
                 {t('ドットも一致', 'Match dotfiles')}
               </Button>
@@ -44,30 +43,26 @@ export const GlobWorkspace = ({ tool }: WorkspaceProps) => {
                 size="sm"
                 variant={glob.options.caseSensitive ? 'default' : 'ghost'}
                 onClick={() => glob.toggle({ caseSensitive: !glob.options.caseSensitive })}
-                className="h-7 px-3"
+                className={styles.button1}
               >
                 {t('大文字小文字を区別', 'Case sensitive')}
               </Button>
             </fieldset>
           </div>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="border-b bg-muted/20 p-5">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div2}>
             <Label htmlFor={`${fieldId}-glob-pattern`}>{t('パターン', 'Pattern')}</Label>
             <Input
               id={`${fieldId}-glob-pattern`}
               value={glob.pattern}
               onChange={(event) => glob.setPattern(event.target.value)}
-              className="mt-2 font-mono"
+              className={styles.input1}
               placeholder="src/**/*.{ts,tsx}"
             />
           </div>
-          {glob.error && (
-            <p className="border-b border-destructive/30 bg-destructive/10 px-5 py-3 font-mono text-xs text-destructive">
-              {glob.error}
-            </p>
-          )}
-          <PaneGrid className="min-h-[420px]">
+          {glob.error && <p className={styles.p1}>{glob.error}</p>}
+          <PaneGrid className={styles.paneGrid1}>
             <Pane>
               <PaneHeader title={t('テストするパス', 'Paths to test')} />
               <CodeEditor
@@ -84,21 +79,18 @@ export const GlobWorkspace = ({ tool }: WorkspaceProps) => {
                 )}
                 actions={<CopyButton value={glob.matchedPaths} />}
               />
-              <ul className="flex-1 overflow-y-auto p-3">
+              <ul className={styles.ul1}>
                 {glob.matches.map((entry) => (
                   <li
                     key={entry.path}
-                    className={cn(
-                      'flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-sm',
-                      entry.matched ? 'text-foreground' : 'text-muted-foreground/60',
-                    )}
+                    className={cn(styles.li1, entry.matched ? styles.li2 : styles.li3)}
                   >
                     {entry.matched ? (
-                      <Check className="size-4 shrink-0 text-success" />
+                      <Check className={styles.check1} />
                     ) : (
-                      <X className="size-4 shrink-0 opacity-40" />
+                      <X className={styles.x1} />
                     )}
-                    <span className="truncate">{entry.path}</span>
+                    <span className={styles.span1}>{entry.path}</span>
                   </li>
                 ))}
               </ul>

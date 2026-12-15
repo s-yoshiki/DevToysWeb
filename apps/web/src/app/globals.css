@@ -1,14 +1,7 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
-
-@custom-variant dark (&:is(.dark *));
-
 /*
  * Palette adapted from https://s-yoshiki.github.io/Gasyori100knockJS/ — a calm
  * blue-grey neutral ramp with a single indigo accent. Values are kept as plain
- * hex so they stay comparable with that reference; Tailwind's `/opacity`
- * modifiers still work because v4 composes them with `color-mix()`.
+ * hex so they stay comparable with that reference.
  */
 :root {
   --bg: #fbfbfd;
@@ -76,6 +69,17 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --radius-pill: 999px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: var(--radius);
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-heading: var(--font-sans);
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.8125rem;
   --font-size-md: 0.875rem;
@@ -116,52 +120,12 @@
   --warning: #ffa94d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent-subtle);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-editor-bar: var(--editor-bar);
-  --color-editor-status: var(--editor-status);
-
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: var(--radius);
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
-  --radius-3xl: 20px;
-
-  --font-sans:
-    system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
-  --font-mono:
-    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-  --font-heading: var(--font-sans);
-}
-
 @layer base {
   * {
-    @apply border-border;
+    border-color: var(--border);
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
     /* Breaks Japanese at phrase boundaries instead of leaving one-word orphans. */
     word-break: auto-phrase;
@@ -172,7 +136,11 @@
     color-scheme: dark;
   }
   body {
-    @apply min-h-screen bg-background text-foreground antialiased;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   button:not(:disabled),
   [role='button']:not(:disabled) {
@@ -196,7 +164,7 @@
   pre,
   kbd,
   samp {
-    @apply font-mono;
+    font-family: var(--font-mono);
   }
 }
 
@@ -225,13 +193,10 @@ html[data-maximized] [data-workspace-shell] {
   *,
   *::before,
   *::after {
-    /* durations are set by
-       Tailwind utilities on the elements themselves, so only `!important` can
-       override them from here. */
+    /* Component styles set their own durations, so only `!important` overrides them. */
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    /* see above */
   }
 }
 

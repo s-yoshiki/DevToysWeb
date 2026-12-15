@@ -14,6 +14,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { filterModes, resultTabs, xLanguages } from '../functions/constants';
 import { useXSearch } from '../hooks/use-x-search';
+import styles from './x-search-workspace.module.css';
 
 export const XSearchWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -22,9 +23,9 @@ export const XSearchWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={reset}>
-      <div className="grid items-start gap-6 lg:grid-cols-5">
+      <div className={styles.div1}>
         <FiltersCard>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('キーワード', 'Words')}</SectionHeading>
             <TextField
               id={`${fieldId}-x-all-words`}
@@ -69,7 +70,7 @@ export const XSearchWorkspace = ({ tool }: WorkspaceProps) => {
               onChange={(value) => set('language', value)}
             />
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('アカウント', 'Accounts')}</SectionHeading>
             <TextField
               id={`${fieldId}-x-from`}
@@ -97,7 +98,7 @@ export const XSearchWorkspace = ({ tool }: WorkspaceProps) => {
               onChange={(value) => set('mentionAccounts', value)}
             />
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('フィルター', 'Filters')}</SectionHeading>
             <OptionGroup
               inline
@@ -114,9 +115,9 @@ export const XSearchWorkspace = ({ tool }: WorkspaceProps) => {
               onChange={(value) => set('links', value)}
             />
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('エンゲージメント', 'Engagement')}</SectionHeading>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className={styles.div2}>
               <NumberField
                 id={`${fieldId}-x-min-replies`}
                 label={t('返信の最小数', 'Minimum replies')}
@@ -140,9 +141,9 @@ export const XSearchWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('日付', 'Dates')}</SectionHeading>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.div3}>
               <DateField
                 id={`${fieldId}-x-since`}
                 label={t('次の日付以降', 'From date')}

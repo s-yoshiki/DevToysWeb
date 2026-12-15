@@ -31,6 +31,7 @@ import {
   isZwjSequence,
 } from '../functions/emoji';
 import { type EmojiMode, useEmoji } from '../hooks/use-emoji';
+import styles from './emoji-workspace.module.css';
 
 const categoryLabel = (category: EmojiCategory | 'all', t: (ja: string, en: string) => string) => {
   const labels: Record<EmojiCategory | 'all', string> = {
@@ -49,19 +50,12 @@ const categoryLabel = (category: EmojiCategory | 'all', t: (ja: string, en: stri
 };
 
 const OutputRow = ({ label, value }: { label: string; value: string }) => (
-  <div className="border-b last:border-b-0">
-    <div className="flex h-10 items-center justify-between gap-3 px-4">
-      <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-        {label}
-      </span>
+  <div className={styles.div1}>
+    <div className={styles.div2}>
+      <span className={styles.span1}>{label}</span>
       <CopyButton value={value} />
     </div>
-    <Textarea
-      readOnly
-      value={value}
-      aria-label={label}
-      className="min-h-14 resize-none rounded-none border-x-0 border-b-0 bg-muted/15 px-4 py-3 font-mono text-xs shadow-none focus-visible:ring-0"
-    />
+    <Textarea readOnly value={value} aria-label={label} className={styles.textarea1} />
   </div>
 );
 
@@ -79,15 +73,13 @@ const EmojiTile = ({
   <button
     type="button"
     onClick={() => onSelect(item)}
-    className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border p-2 text-center transition-colors hover:border-primary/60 hover:bg-accent/60 ${selected ? 'border-primary bg-accent' : 'border-border/70 bg-background'}`}
+    className={`${styles.button1} ${selected ? styles.button2 : styles.button3}`}
     title={item.name[locale]}
   >
-    <span className="text-3xl leading-none" aria-hidden="true">
+    <span className={styles.span2} aria-hidden="true">
       {item.emoji}
     </span>
-    <span className="max-w-full truncate text-[11px] text-muted-foreground">
-      {item.name[locale]}
-    </span>
+    <span className={styles.span3}>{item.name[locale]}</span>
   </button>
 );
 
@@ -108,11 +100,11 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={emoji.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="flex items-center gap-2 text-sm font-medium">
-              <Sparkles className="size-4 text-primary" />
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div3}>
+            <CardTitle className={styles.cardTitle1}>
+              <Sparkles className={styles.sparkles1} />
               {t('絵文字ツール', 'Emoji toolkit')}
             </CardTitle>
             <SegmentedControl
@@ -125,25 +117,25 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
         </CardHeader>
 
         {emoji.mode === 'list' ? (
-          <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <CardContent className="min-w-0 space-y-5 p-5 lg:border-r">
-              <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_13rem]">
-                <div className="space-y-2">
+          <div className={styles.div4}>
+            <CardContent className={styles.cardContent1}>
+              <div className={styles.div5}>
+                <div className={styles.div6}>
                   <Label htmlFor={`${fieldId}-emoji-search`}>
                     {t('名前・キーワード・絵文字で検索', 'Search by name, keyword, or emoji')}
                   </Label>
-                  <div className="relative">
-                    <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <div className={styles.div7}>
+                    <Search className={styles.search1} />
                     <Input
                       id={`${fieldId}-emoji-search`}
                       value={emoji.query}
                       onChange={(event) => emoji.setQuery(event.target.value)}
                       placeholder={t('例：犬、rocket、❤️', 'e.g. dog, rocket, ❤️')}
-                      className="pl-8"
+                      className={styles.input1}
                     />
                   </div>
                 </div>
-                <div className="space-y-2">
+                <div className={styles.div6}>
                   <Label>{t('カテゴリ', 'Category')}</Label>
                   <Select
                     value={emoji.category}
@@ -151,7 +143,7 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
                       value && emoji.setCategory(value as EmojiCategory | 'all')
                     }
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger className={styles.selectTrigger1}>
                       <SelectValue>{categoryLabel(emoji.category, t)}</SelectValue>
                     </SelectTrigger>
                     <SelectContent>
@@ -165,16 +157,16 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs text-muted-foreground">
+              <div className={styles.div8}>
+                <p className={styles.p1}>
                   {emoji.results.length} / {emoji.total} {t('件', 'matches')}
                 </p>
                 <Badge variant="secondary">{categoryLabel(emoji.category, t)}</Badge>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-border/70 px-3 py-2">
-                <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <ListChecks className="size-3.5 shrink-0" aria-hidden="true" />
+              <div className={styles.div9}>
+                <p className={styles.p2}>
+                  <ListChecks className={styles.listChecks1} aria-hidden="true" />
                   {t(
                     '表示中の絵文字を「絵文字・名前・Unicode・HTML」の一覧としてコピー',
                     'Copy the emoji shown here as a list of emoji, name, Unicode, and HTML',
@@ -183,7 +175,7 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
                 <CopyButton value={resultsList} />
               </div>
 
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6">
+              <div className={styles.div10}>
                 {emoji.results.map((item) => (
                   <EmojiTile
                     key={`${item.category}-${item.emoji}`}
@@ -195,7 +187,7 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
                 ))}
               </div>
               {emoji.results.length === 0 && (
-                <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
+                <p className={styles.p3}>
                   {t(
                     '一致する絵文字がありません。検索語やカテゴリを変えてください。',
                     'No matching emoji. Try another query or category.',
@@ -204,18 +196,16 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
               )}
             </CardContent>
 
-            <div className="min-w-0 border-t bg-muted/10 lg:border-t-0">
-              <div className="border-b px-5 py-4">
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                  {t('選択中', 'Selected')}
-                </p>
-                <div className="mt-4 flex items-center gap-3">
-                  <span className="text-5xl leading-none" aria-hidden="true">
+            <div className={styles.div11}>
+              <div className={styles.div12}>
+                <p className={styles.span1}>{t('選択中', 'Selected')}</p>
+                <div className={styles.div13}>
+                  <span className={styles.span4} aria-hidden="true">
                     {emoji.selected.emoji}
                   </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-medium">{emoji.selected.name[locale]}</p>
-                    <div className="mt-1 flex flex-wrap gap-1">
+                  <div className={styles.div14}>
+                    <p className={styles.p4}>{emoji.selected.name[locale]}</p>
+                    <div className={styles.div15}>
                       <Badge variant="outline">{categoryLabel(emoji.selected.category, t)}</Badge>
                       {isZwjSequence(emoji.selected.emoji) && (
                         <Badge variant="secondary">{t('ZWJ接合', 'ZWJ sequence')}</Badge>
@@ -224,7 +214,7 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
                   </div>
                 </div>
                 {isZwjSequence(emoji.selected.emoji) && (
-                  <p className="mt-4 text-xs leading-5 text-muted-foreground">
+                  <p className={styles.p5}>
                     {t(
                       '複数の絵文字をゼロ幅接合子（U+200D）でつないだシーケンスです。',
                       'A sequence that joins multiple emoji with the zero-width joiner (U+200D).',
@@ -247,10 +237,10 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
             </div>
           </div>
         ) : (
-          <CardContent className="grid gap-6 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.75fr)]">
-            <div className="space-y-5">
-              <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_9rem]">
-                <div className="space-y-2">
+          <CardContent className={styles.cardContent2}>
+            <div className={styles.div16}>
+              <div className={styles.div17}>
+                <div className={styles.div6}>
                   <Label>{t('生成するカテゴリ', 'Generation category')}</Label>
                   <Select
                     value={emoji.category}
@@ -258,7 +248,7 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
                       value && emoji.setCategory(value as EmojiCategory | 'all')
                     }
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger className={styles.selectTrigger1}>
                       <SelectValue>{categoryLabel(emoji.category, t)}</SelectValue>
                     </SelectTrigger>
                     <SelectContent>
@@ -270,7 +260,7 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="space-y-2">
+                <div className={styles.div6}>
                   <Label htmlFor={`${fieldId}-emoji-count`}>
                     {t('個数（最大30）', 'Count (max 30)')}
                   </Label>
@@ -285,10 +275,10 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
                 </div>
               </div>
               <Button onClick={emoji.generate}>
-                <Dices className="size-4" />
+                <Dices className={styles.dices1} />
                 {t('絵文字を生成', 'Generate emoji')}
               </Button>
-              <p className="text-xs text-muted-foreground">
+              <p className={styles.p1}>
                 {t(
                   'Unicode絵文字をカテゴリからランダムに選びます。',
                   'Randomly pick Unicode emoji from the selected category.',
@@ -296,26 +286,24 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
               </p>
             </div>
 
-            <Card className="overflow-hidden border-border/70 bg-muted/10">
-              <CardHeader className="border-b py-3">
-                <div className="flex items-center justify-between gap-3">
-                  <CardTitle className="text-sm font-medium">
+            <Card className={styles.card2}>
+              <CardHeader className={styles.cardHeader2}>
+                <div className={styles.div18}>
+                  <CardTitle className={styles.cardTitle2}>
                     {t('生成結果', 'Generated result')}
                   </CardTitle>
                   <CopyButton value={emoji.generatedOutput} />
                 </div>
               </CardHeader>
-              <CardContent className="space-y-4 p-5">
-                <div className="flex min-h-28 items-center justify-center rounded-lg border bg-background p-4 text-center text-4xl leading-relaxed">
-                  {emoji.generatedOutput}
-                </div>
+              <CardContent className={styles.cardContent3}>
+                <div className={styles.div19}>{emoji.generatedOutput}</div>
                 <Textarea
                   readOnly
                   value={emoji.generatedOutput}
                   aria-label={t('生成結果', 'Generated result')}
-                  className="min-h-20 resize-none bg-background text-center text-lg"
+                  className={styles.textarea2}
                 />
-                <div className="flex flex-wrap gap-2">
+                <div className={styles.div20}>
                   {emoji.generatedTiles.map(({ item, key }) => (
                     <Button
                       key={key}
@@ -324,7 +312,7 @@ export const EmojiWorkspace = ({ tool }: WorkspaceProps) => {
                       title={item.name[locale]}
                       onClick={() => emoji.select(item)}
                     >
-                      <span className="text-lg" aria-hidden="true">
+                      <span className={styles.span5} aria-hidden="true">
                         {item.emoji}
                       </span>
                       {item.name[locale]}

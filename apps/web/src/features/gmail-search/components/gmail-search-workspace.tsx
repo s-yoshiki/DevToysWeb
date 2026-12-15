@@ -20,6 +20,7 @@ import {
   gmailStates,
 } from '../functions/constants';
 import { useGmailSearch } from '../hooks/use-gmail-search';
+import styles from './gmail-search-workspace.module.css';
 
 export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -28,9 +29,9 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={reset}>
-      <div className="grid items-start gap-6 lg:grid-cols-5">
+      <div className={styles.div1}>
         <FiltersCard>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('送受信者', 'People')}</SectionHeading>
             <TextField
               id={`${fieldId}-m-from`}
@@ -50,7 +51,7 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
               value={condition.to}
               onChange={(value) => set('to', value)}
             />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.div2}>
               <TextField
                 id={`${fieldId}-m-cc`}
                 label="Cc"
@@ -67,7 +68,7 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('キーワード', 'Words')}</SectionHeading>
             <TextField
               id={`${fieldId}-m-subject`}
@@ -105,7 +106,7 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
               onChange={(value) => set('noneWords', value)}
             />
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('保存場所と状態', 'Mailbox and state')}</SectionHeading>
             <TextField
               id={`${fieldId}-m-label`}
@@ -114,7 +115,7 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
               value={condition.label}
               onChange={(value) => set('label', value)}
             />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.div2}>
               <SelectField
                 id={`${fieldId}-m-location`}
                 label={t('検索範囲', 'Search in')}
@@ -144,7 +145,7 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
               onChange={(value) => set('excludeChats', value)}
             />
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('添付とサイズ', 'Attachments and size')}</SectionHeading>
             <SwitchField
               id={`${fieldId}-m-has-attachment`}
@@ -159,7 +160,7 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
               value={condition.filename}
               onChange={(value) => set('filename', value)}
             />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.div2}>
               <NumberField
                 id={`${fieldId}-m-larger`}
                 label={t('サイズ下限 (MB)', 'Larger than (MB)')}
@@ -176,9 +177,9 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('期間', 'Dates')}</SectionHeading>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.div2}>
               <DateField
                 id={`${fieldId}-m-after`}
                 label={t('次の日付以降', 'After date')}
@@ -192,8 +193,8 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(value) => set('before', value)}
               />
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="grid gap-2 sm:grid-cols-2">
+            <div className={styles.div2}>
+              <div className={styles.div3}>
                 <NumberField
                   id={`${fieldId}-m-older-than`}
                   label={t('これより古い', 'Older than')}
@@ -209,7 +210,7 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
                   onChange={(value) => set('olderThanUnit', value)}
                 />
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className={styles.div3}>
                 <NumberField
                   id={`${fieldId}-m-newer-than`}
                   label={t('これより新しい', 'Newer than')}
@@ -227,7 +228,7 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
               </div>
             </div>
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('アカウント', 'Account')}</SectionHeading>
             <NumberField
               id={`${fieldId}-m-account-index`}
@@ -236,7 +237,7 @@ export const GmailSearchWorkspace = ({ tool }: WorkspaceProps) => {
               value={condition.accountIndex}
               onChange={(value) => set('accountIndex', value)}
             />
-            <p className="text-xs text-muted-foreground">
+            <p className={styles.p1}>
               {t(
                 'Gmailに複数ログインしている場合、URLの /u/0/ に当たる番号です',
                 'The /u/0/ position in the URL when several accounts are signed in',

@@ -1,0 +1,63 @@
+@layer utilities {
+  .div1 {
+    display: flex;
+    min-height: calc(100vh - var(--header-height));
+  }
+  .div2 {
+    display: contents;
+  }
+  .div3 {
+    display: flex;
+    min-width: 0px;
+    flex: 1;
+    flex-direction: column;
+  }
+  .main1 {
+    flex: 1;
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .footer1 {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+    border-color: var(--border);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 6);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--muted-foreground);
+  }
+  @media (width >= 40rem) {
+    .footer1 {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+  }
+  .div4 {
+    margin-inline: auto;
+    display: flex;
+    max-width: var(--container-6xl);
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing) * 4);
+    text-align: center;
+  }
+  .ul1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: calc(var(--spacing) * 4);
+    row-gap: calc(var(--spacing) * 2);
+  }
+  .link1 {
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  @media (hover: hover) {
+    .link1:hover {
+      color: var(--foreground);
+    }
+  }
+}

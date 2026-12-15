@@ -8,6 +8,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useQrScanner } from '../hooks/use-qr-scanner';
+import styles from './qr-scanner-workspace.module.css';
 
 const errorMessages: Record<string, { ja: string; en: string }> = {
   'no-detector': {
@@ -38,27 +39,22 @@ export const QrScannerWorkspace = ({ tool }: WorkspaceProps) => {
   return (
     <WorkspaceShell tool={tool} onClear={scanner.clear}>
       <Card>
-        <CardContent className="grid gap-6 p-5 lg:grid-cols-2">
-          <div className="space-y-4">
-            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border bg-black">
-              <video
-                ref={scanner.videoRef}
-                playsInline
-                muted
-                className="h-full w-full object-cover"
-              />
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
+            <div className={styles.div2}>
+              <video ref={scanner.videoRef} playsInline muted className={styles.video1} />
               {scanner.status !== 'scanning' && (
-                <span className="absolute px-4 text-center text-sm text-white/70">
+                <span className={styles.span1}>
                   {scanner.status === 'starting'
                     ? t('起動中…', 'Starting…')
                     : t('カメラでQRコードを読み取ります', 'Point your camera at a code')}
                 </span>
               )}
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className={styles.div3}>
               {scanner.status === 'scanning' ? (
                 <Button variant="outline" onClick={scanner.stop}>
-                  <Square className="size-4" />
+                  <Square className={styles.square1} />
                   {t('停止', 'Stop')}
                 </Button>
               ) : (
@@ -66,13 +62,13 @@ export const QrScannerWorkspace = ({ tool }: WorkspaceProps) => {
                   onClick={() => void scanner.start()}
                   disabled={scanner.status === 'starting' || !scanner.detectorSupported}
                 >
-                  <Play className="size-4" />
+                  <Play className={styles.square1} />
                   {t('スキャン開始', 'Start scanning')}
                 </Button>
               )}
             </div>
             {scanner.status === 'error' && (
-              <p className="text-sm text-destructive">
+              <p className={styles.p1}>
                 {t(
                   errorMessages[scanner.errorCode]?.ja ?? errorMessages.unknown.ja,
                   errorMessages[scanner.errorCode]?.en ?? errorMessages.unknown.en,
@@ -80,7 +76,7 @@ export const QrScannerWorkspace = ({ tool }: WorkspaceProps) => {
               </p>
             )}
             {!scanner.detectorSupported && scanner.status === 'idle' && (
-              <p className="text-sm text-muted-foreground">
+              <p className={styles.p2}>
                 {t(
                   'このブラウザはBarcodeDetector APIに対応していません。',
                   'This browser does not support the BarcodeDetector API.',
@@ -89,39 +85,27 @@ export const QrScannerWorkspace = ({ tool }: WorkspaceProps) => {
             )}
           </div>
 
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <ScanLine className="size-4" />
+          <div className={styles.div4}>
+            <div className={styles.div5}>
+              <ScanLine className={styles.square1} />
               {t('読み取り結果', 'Scanned results')}
             </div>
             {scanner.results.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                {t('まだ読み取っていません。', 'Nothing scanned yet.')}
-              </p>
+              <p className={styles.p2}>{t('まだ読み取っていません。', 'Nothing scanned yet.')}</p>
             ) : (
-              <ul className="space-y-2">
+              <ul className={styles.ul1}>
                 {scanner.results.map((result) => (
-                  <li
-                    key={`${result.at}-${result.value}`}
-                    className="space-y-1 rounded-lg border p-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs uppercase text-muted-foreground">
-                        {result.format}
-                      </span>
+                  <li key={`${result.at}-${result.value}`} className={styles.li1}>
+                    <div className={styles.div6}>
+                      <span className={styles.span2}>{result.format}</span>
                       <CopyButton value={result.value} />
                     </div>
                     {isLink(result.value) ? (
-                      <a
-                        href={result.value}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="block break-all text-sm text-primary underline"
-                      >
+                      <a href={result.value} target="_blank" rel="noreferrer" className={styles.a1}>
                         {result.value}
                       </a>
                     ) : (
-                      <p className="break-all font-mono text-sm">{result.value}</p>
+                      <p className={styles.p3}>{result.value}</p>
                     )}
                   </li>
                 ))}

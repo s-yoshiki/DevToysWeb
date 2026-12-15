@@ -5,6 +5,7 @@ import { contentPageLinks } from '@/features/content/domain/page-slugs';
 import { AppHeader } from '@/features/navigation/components/app-header';
 import { AppSidebar } from '@/features/navigation/components/app-sidebar';
 import { getDictionary, isLocale, locales } from '@/i18n/dictionaries';
+import styles from './layout.module.css';
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 const LocaleLayout = async ({
@@ -22,28 +23,22 @@ const LocaleLayout = async ({
       <div data-app-chrome="header">
         <AppHeader />
       </div>
-      <div data-content-region className="flex min-h-[calc(100vh-var(--header-height))]">
-        <div data-app-chrome="sidebar" className="contents">
+      <div data-content-region className={styles.div1}>
+        <div data-app-chrome="sidebar" className={styles.div2}>
           <AppSidebar />
         </div>
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className={styles.div3}>
           {/* the document has one main landmark by design. */}
-          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+          <main id="main-content" tabIndex={-1} className={styles.main1}>
             {children}
           </main>
-          <footer
-            data-app-chrome="footer"
-            className="border-t border-border px-4 py-6 text-xs text-muted-foreground sm:px-6"
-          >
-            <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 text-center">
+          <footer data-app-chrome="footer" className={styles.footer1}>
+            <div className={styles.div4}>
               <nav aria-label={locale === 'ja' ? 'サイト情報' : 'Site information'}>
-                <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+                <ul className={styles.ul1}>
                   {contentPageLinks.map((link) => (
                     <li key={link.slug}>
-                      <Link
-                        href={`/${locale}/${link.slug}/`}
-                        className="transition-colors hover:text-foreground"
-                      >
+                      <Link href={`/${locale}/${link.slug}/`} className={styles.link1}>
                         {dictionary.sitePages[link.key]}
                       </Link>
                     </li>

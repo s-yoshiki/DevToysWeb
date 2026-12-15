@@ -10,10 +10,11 @@ import { Button } from '@/components/ui/button';
 import { Pane, PaneHeader } from '@/components/workspace-panes';
 import { useTranslate } from '@/hooks/use-translate';
 import type { Converter } from '../hooks/use-converter';
+import styles from './converter-panes.module.css';
 
 const PaneTitle = ({ icon: Icon, label }: { icon: typeof FileInput; label: string }) => (
-  <span className="flex items-center gap-1.5">
-    <Icon className="size-3.5 text-primary" />
+  <span className={styles.span1}>
+    <Icon className={styles.icon1} />
     {label}
   </span>
 );
@@ -33,7 +34,7 @@ export const InputPane = ({
         title={
           <>
             <PaneTitle icon={FileInput} label={dictionary.input} />
-            <Badge variant="outline" className="font-mono">
+            <Badge variant="outline" className={styles.badge1}>
               {converter.inputFormat}
             </Badge>
           </>
@@ -60,13 +61,13 @@ export const OutputPane = ({ converter, label }: { converter: Converter; label: 
         title={
           <>
             <PaneTitle icon={FileOutput} label={dictionary.output} />
-            <Badge variant="outline" className="font-mono">
+            <Badge variant="outline" className={styles.badge1}>
               {label}
             </Badge>
           </>
         }
         actions={
-          <div className="flex items-center gap-1">
+          <div className={styles.div1}>
             {converter.supportsReverse && converter.output && (
               <Button
                 variant="ghost"
@@ -74,7 +75,7 @@ export const OutputPane = ({ converter, label }: { converter: Converter; label: 
                 onClick={() => converter.changeDirection(!converter.reverse)}
                 title={t('出力を入力へ移して逆変換', 'Move output to input and reverse')}
               >
-                <ArrowLeftRight className="size-4" />
+                <ArrowLeftRight className={styles.arrowLeftRight1} />
                 {t('入れ替え', 'Swap')}
               </Button>
             )}

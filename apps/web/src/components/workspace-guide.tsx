@@ -4,6 +4,7 @@ import { AlertTriangle, ChevronDown, ListChecks } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
 import type { ToolDefinition } from '@/libs/domain/catalog';
 import { findToolGuide } from '@/libs/domain/tool-guides';
+import styles from './workspace-guide.module.css';
 
 /**
  * Collapsible "how to use" / "notes" panel shown below every workspace. Renders
@@ -18,25 +19,22 @@ export const WorkspaceGuide = ({ tool }: { tool: ToolDefinition }) => {
   if (usage.length === 0 && notes.length === 0) return null;
 
   return (
-    <details className="group mt-6 rounded-xl border border-border bg-card text-sm">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-4 py-3 font-medium text-card-foreground select-none hover:bg-accent/50">
+    <details className={`${styles.details1} group`}>
+      <summary className={styles.summary1}>
         <span>
           {dictionary.howToUse}
           {notes.length > 0 && ` / ${dictionary.cautions}`}
         </span>
-        <ChevronDown
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-          aria-hidden="true"
-        />
+        <ChevronDown className={styles.chevronDown1} aria-hidden="true" />
       </summary>
-      <div className="grid gap-6 border-t border-border px-4 py-4 sm:grid-cols-2">
+      <div className={styles.div1}>
         {usage.length > 0 && (
           <section aria-label={dictionary.howToUse}>
-            <h2 className="mb-2 flex items-center gap-1.5 font-medium text-foreground">
-              <ListChecks className="size-4 text-primary" aria-hidden="true" />
+            <h2 className={styles.h21}>
+              <ListChecks className={styles.listChecks1} aria-hidden="true" />
               {dictionary.howToUse}
             </h2>
-            <ol className="list-inside list-decimal space-y-1.5 text-muted-foreground marker:text-muted-foreground/60">
+            <ol className={styles.ol1}>
               {usage.map((step) => (
                 <li key={step}>{step}</li>
               ))}
@@ -45,14 +43,14 @@ export const WorkspaceGuide = ({ tool }: { tool: ToolDefinition }) => {
         )}
         {notes.length > 0 && (
           <section aria-label={dictionary.cautions}>
-            <h2 className="mb-2 flex items-center gap-1.5 font-medium text-foreground">
-              <AlertTriangle className="size-4 text-amber-500" aria-hidden="true" />
+            <h2 className={styles.h21}>
+              <AlertTriangle className={styles.alertTriangle1} aria-hidden="true" />
               {dictionary.cautions}
             </h2>
-            <ul className="space-y-1.5 text-muted-foreground">
+            <ul className={styles.ul1}>
               {notes.map((note) => (
-                <li key={note} className="flex gap-1.5">
-                  <span aria-hidden="true" className="text-amber-500">
+                <li key={note} className={styles.li1}>
+                  <span aria-hidden="true" className={styles.span1}>
                     •
                   </span>
                   <span>{note}</span>

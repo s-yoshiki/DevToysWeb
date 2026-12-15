@@ -12,6 +12,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { type BasicAuthMode, useBasicAuth } from '../hooks/use-basic-auth';
+import styles from './basic-auth-workspace.module.css';
 
 export const BasicAuthWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -21,7 +22,7 @@ export const BasicAuthWorkspace = ({ tool }: WorkspaceProps) => {
   return (
     <WorkspaceShell tool={tool} onClear={auth.clear}>
       <Card>
-        <CardContent className="space-y-5 p-5">
+        <CardContent className={styles.cardContent1}>
           <SegmentedControl<BasicAuthMode>
             value={auth.mode}
             options={[
@@ -32,8 +33,8 @@ export const BasicAuthWorkspace = ({ tool }: WorkspaceProps) => {
             label={t('モード', 'Mode')}
           />
           {auth.mode === 'encode' ? (
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className={styles.div1}>
+              <div className={styles.div2}>
                 <Label htmlFor={`${fieldId}-basic-auth-username`}>
                   {t('ユーザー名', 'Username')}
                 </Label>
@@ -43,7 +44,7 @@ export const BasicAuthWorkspace = ({ tool }: WorkspaceProps) => {
                   onChange={(event) => auth.setUsername(event.target.value)}
                 />
               </div>
-              <div className="space-y-2">
+              <div className={styles.div2}>
                 <Label htmlFor={`${fieldId}-basic-auth-password`}>
                   {t('パスワード', 'Password')}
                 </Label>
@@ -55,7 +56,7 @@ export const BasicAuthWorkspace = ({ tool }: WorkspaceProps) => {
               </div>
             </div>
           ) : (
-            <div className="space-y-2">
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-basic-auth-header`}>Authorization header</Label>
               <Textarea
                 id={`${fieldId}-basic-auth-header`}
@@ -64,14 +65,14 @@ export const BasicAuthWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
           )}
-          <div className="flex justify-end">
+          <div className={styles.div3}>
             <CopyButton value={auth.output} />
           </div>
           <Textarea
             readOnly
             value={auth.output}
             aria-label={t('結果', 'Result')}
-            className="min-h-36 font-mono"
+            className={styles.textarea1}
           />
         </CardContent>
       </Card>

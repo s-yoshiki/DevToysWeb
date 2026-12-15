@@ -1,0 +1,7 @@
+@layer utilities {
+  .div1 {
+    min-height: 0px;
+    flex: 1;
+    background-color: transparent;
+  }
+}

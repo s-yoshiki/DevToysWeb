@@ -16,11 +16,12 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import type { InvisibleCharacter } from '../functions/invisible';
 import { type InvisibleMode, useInvisible } from '../hooks/use-invisible';
+import styles from './invisible-workspace.module.css';
 
 const StatTile = ({ label, value }: { label: string; value: number }) => (
-  <div className="rounded-xl border bg-muted/20 p-4">
-    <div className="text-xs text-muted-foreground">{label}</div>
-    <div className="mt-1 text-2xl font-semibold">{value}</div>
+  <div className={styles.div1}>
+    <div className={styles.div2}>{label}</div>
+    <div className={styles.div3}>{value}</div>
   </div>
 );
 
@@ -33,23 +34,21 @@ const CharacterRow = ({
   locale: 'ja' | 'en';
   t: (ja: string, en: string) => string;
 }) => (
-  <div className="grid gap-3 px-5 py-4 sm:grid-cols-[5rem_8.5rem_minmax(12rem,1fr)_minmax(12rem,1fr)_auto] sm:items-center">
-    <div className="flex items-center gap-2">
-      <Badge variant="outline" className="font-mono">
+  <div className={styles.div4}>
+    <div className={styles.div5}>
+      <Badge variant="outline" className={styles.badge1}>
         {item.marker}
       </Badge>
     </div>
-    <div className="space-y-1 font-mono text-xs">
+    <div className={styles.div6}>
       <div>{item.unicode}</div>
-      <div className="text-muted-foreground">{item.javascript}</div>
+      <div className={styles.div7}>{item.javascript}</div>
     </div>
-    <div className="min-w-0">
-      <p className="font-medium">{item.name[locale]}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{item.description[locale]}</p>
+    <div className={styles.div8}>
+      <p className={styles.p1}>{item.name[locale]}</p>
+      <p className={styles.p2}>{item.description[locale]}</p>
     </div>
-    <div className="text-xs text-muted-foreground">
-      {t('実体の1文字をコピー', 'Copy the actual character')}
-    </div>
+    <div className={styles.div2}>{t('実体の1文字をコピー', 'Copy the actual character')}</div>
     <CopyButton value={item.character} />
   </div>
 );
@@ -66,11 +65,11 @@ export const InvisibleWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={invisible.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="flex items-center gap-2 text-sm font-medium">
-              <Eye className="size-4 text-primary" />
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div9}>
+            <CardTitle className={styles.cardTitle1}>
+              <Eye className={styles.eye1} />
               {t('見えない文字ツール', 'Invisible character toolkit')}
             </CardTitle>
             <SegmentedControl
@@ -83,31 +82,31 @@ export const InvisibleWorkspace = ({ tool }: WorkspaceProps) => {
         </CardHeader>
 
         {invisible.mode === 'inspect' ? (
-          <div className="space-y-5 p-5">
-            <Card className="overflow-hidden border-border/70">
-              <CardHeader className="border-b py-3">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <CardTitle className="text-sm font-medium">
+          <div className={styles.div10}>
+            <Card className={styles.card2}>
+              <CardHeader className={styles.cardHeader2}>
+                <div className={styles.div9}>
+                  <CardTitle className={styles.cardTitle2}>
                     {t('調べるテキスト', 'Text to inspect')}
                   </CardTitle>
                   <Button variant="ghost" size="sm" onClick={invisible.loadSample}>
-                    <Sparkles className="size-4" />
+                    <Sparkles className={styles.sparkles1} />
                     {t('サンプル', 'Sample')}
                   </Button>
                 </div>
               </CardHeader>
-              <CardContent className="p-0">
+              <CardContent className={styles.cardContent1}>
                 <Textarea
                   value={invisible.input}
                   onChange={(event) => invisible.setInput(event.target.value)}
                   aria-label={t('調べるテキスト', 'Text to inspect')}
                   placeholder={t('テキストを貼り付け…', 'Paste text to inspect…')}
-                  className="min-h-44 resize-y rounded-none border-0 bg-transparent p-5 font-mono text-sm shadow-none focus-visible:ring-0"
+                  className={styles.textarea1}
                 />
               </CardContent>
             </Card>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className={styles.div11}>
               <StatTile label={t('検出数', 'Detected')} value={invisible.occurrences.length} />
               <StatTile
                 label={t('種類数', 'Unique types')}
@@ -127,21 +126,21 @@ export const InvisibleWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
 
-            <div className="grid gap-5 lg:grid-cols-2">
-              <Card className="overflow-hidden border-border/70">
-                <CardHeader className="border-b py-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <CardTitle className="text-sm font-medium">
+            <div className={styles.div12}>
+              <Card className={styles.card2}>
+                <CardHeader className={styles.cardHeader2}>
+                  <div className={styles.div13}>
+                    <CardTitle className={styles.cardTitle2}>
                       {t('可視化プレビュー', 'Visualized preview')}
                     </CardTitle>
                     <CopyButton value={invisible.visualized} />
                   </div>
                 </CardHeader>
-                <CardContent className="min-h-32 p-5">
-                  <pre className="whitespace-pre-wrap break-all rounded-lg border bg-muted/20 p-4 font-mono text-sm leading-7">
+                <CardContent className={styles.cardContent2}>
+                  <pre className={styles.pre1}>
                     {invisible.visualized || t('入力なし', 'No input')}
                   </pre>
-                  <p className="mt-3 text-xs text-muted-foreground">
+                  <p className={styles.p3}>
                     {t(
                       '空白や制御文字を記号・名前に置き換えて表示しています。',
                       'Whitespace and control characters are shown as visible markers.',
@@ -150,13 +149,13 @@ export const InvisibleWorkspace = ({ tool }: WorkspaceProps) => {
                 </CardContent>
               </Card>
 
-              <Card className="overflow-hidden border-border/70">
-                <CardHeader className="border-b py-3">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <CardTitle className="text-sm font-medium">
+              <Card className={styles.card2}>
+                <CardHeader className={styles.cardHeader2}>
+                  <div className={styles.div9}>
+                    <CardTitle className={styles.cardTitle2}>
                       {t('検出文字を除いた結果', 'Text without detected characters')}
                     </CardTitle>
-                    <div className="flex items-center gap-2">
+                    <div className={styles.div5}>
                       <CopyButton value={invisible.cleaned} />
                       <Button
                         variant="outline"
@@ -164,20 +163,20 @@ export const InvisibleWorkspace = ({ tool }: WorkspaceProps) => {
                         disabled={!invisible.occurrences.length}
                         onClick={invisible.removeDetected}
                       >
-                        <Trash2 className="size-4" />
+                        <Trash2 className={styles.sparkles1} />
                         {t('反映', 'Apply')}
                       </Button>
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="p-5">
+                <CardContent className={styles.cardContent3}>
                   <Textarea
                     readOnly
                     value={invisible.cleaned}
                     aria-label={t('検出文字を除いた結果', 'Text without detected characters')}
-                    className="min-h-24 resize-y font-mono text-sm"
+                    className={styles.textarea2}
                   />
-                  <p className="mt-3 text-xs text-destructive/80">
+                  <p className={styles.p4}>
                     {t(
                       '注意: 結合文字・方向制御・絵文字に必要な文字まで削除すると表示や意味が壊れることがあります。',
                       'Caution: removing joiners or direction controls can break text, language shaping, or emoji.',
@@ -187,60 +186,57 @@ export const InvisibleWorkspace = ({ tool }: WorkspaceProps) => {
               </Card>
             </div>
 
-            <Card className="overflow-hidden border-border/70">
-              <CardHeader className="border-b bg-muted/20 py-3">
-                <CardTitle className="text-sm font-medium">
+            <Card className={styles.card2}>
+              <CardHeader className={styles.cardHeader3}>
+                <CardTitle className={styles.cardTitle2}>
                   {t('検出した文字', 'Detected characters')}
                 </CardTitle>
               </CardHeader>
               {invisible.occurrences.length ? (
-                <CardContent className="divide-y divide-border/60 p-0">
+                <CardContent className={styles.cardContent4}>
                   {invisible.occurrences.map((item) => (
-                    <div
-                      key={`${item.index}-${item.codePoint}`}
-                      className="grid gap-3 px-5 py-3 sm:grid-cols-[4.5rem_5rem_8.5rem_minmax(0,1fr)_auto] sm:items-center"
-                    >
-                      <span className="whitespace-nowrap font-mono text-xs text-muted-foreground">
+                    <div key={`${item.index}-${item.codePoint}`} className={styles.div14}>
+                      <span className={styles.span1}>
                         {t(`${item.line}行${item.column}列`, `Ln ${item.line}, Col ${item.column}`)}
                       </span>
-                      <Badge variant="secondary" className="w-fit font-mono">
+                      <Badge variant="secondary" className={styles.badge2}>
                         {item.marker}
                       </Badge>
-                      <code className="text-xs">{item.unicode}</code>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm">{item.name[locale]}</p>
-                        <p className="truncate text-xs text-muted-foreground">{item.javascript}</p>
+                      <code className={styles.code1}>{item.unicode}</code>
+                      <div className={styles.div8}>
+                        <p className={styles.p5}>{item.name[locale]}</p>
+                        <p className={styles.p6}>{item.javascript}</p>
                       </div>
                       <CopyButton value={item.character} />
                     </div>
                   ))}
                 </CardContent>
               ) : (
-                <CardContent className="p-8 text-center text-sm text-muted-foreground">
+                <CardContent className={styles.cardContent5}>
                   {t('見えない文字は検出されませんでした。', 'No invisible characters detected.')}
                 </CardContent>
               )}
             </Card>
           </div>
         ) : (
-          <div className="space-y-5 p-5">
-            <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-              <div className="space-y-2">
+          <div className={styles.div10}>
+            <div className={styles.div15}>
+              <div className={styles.div16}>
                 <Label htmlFor={`${fieldId}-invisible-search`}>
                   {t('名前・Unicode・用途で検索', 'Search by name, Unicode, or purpose')}
                 </Label>
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <div className={styles.div17}>
+                  <Search className={styles.search1} />
                   <Input
                     id={`${fieldId}-invisible-search`}
                     value={invisible.query}
                     onChange={(event) => invisible.setQuery(event.target.value)}
                     placeholder={t('例：ゼロ幅、U+200B、BOM', 'e.g. zero width, U+200B, BOM')}
-                    className="pl-8"
+                    className={styles.input1}
                   />
                 </div>
               </div>
-              <div className="space-y-2">
+              <div className={styles.div16}>
                 <Label>{t('カテゴリ', 'Category')}</Label>
                 <SegmentedControl
                   value={invisible.category}
@@ -255,20 +251,20 @@ export const InvisibleWorkspace = ({ tool }: WorkspaceProps) => {
                 />
               </div>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className={styles.div2}>
               {invisible.catalogResults.length} / {invisible.total}{' '}
               {t(
                 '文字を表示中。コピーはコード表記ではなく実体の1文字です。',
                 'characters shown. Copy buttons copy the actual character, not the code notation.',
               )}
             </p>
-            <Card className="overflow-hidden border-border/70">
-              <CardContent className="divide-y divide-border/60 p-0">
+            <Card className={styles.card2}>
+              <CardContent className={styles.cardContent4}>
                 {invisible.catalogResults.map((item) => (
                   <CharacterRow key={item.unicode} item={item} locale={locale} t={t} />
                 ))}
                 {!invisible.catalogResults.length && (
-                  <div className="p-8 text-center text-sm text-muted-foreground">
+                  <div className={styles.cardContent5}>
                     {t('一致する文字がありません。', 'No matching characters.')}
                   </div>
                 )}

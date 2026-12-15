@@ -1,0 +1,137 @@
+@layer components {
+  .tooltipPrimitivePositioner1 {
+    isolation: isolate;
+    z-index: 50;
+  }
+  .tooltipPrimitivePopup1 {
+    z-index: 50;
+    display: inline-flex;
+    width: fit-content;
+    max-width: var(--container-xs);
+    transform-origin: var(--transform-origin);
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    border-radius: 8px;
+    background-color: var(--foreground);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--background);
+  }
+  .tooltipPrimitivePopup1:has([data-slot='kbd']) {
+    padding-right: calc(var(--spacing) * 1.5);
+  }
+  .tooltipPrimitivePopup1[data-side='bottom'] {
+    --tw-enter-translate-y: calc(2 * var(--spacing) * -1);
+  }
+  .tooltipPrimitivePopup1[data-side='inline-end'] {
+    --tw-enter-translate-x: calc(2 * var(--spacing) * -1);
+  }
+  .tooltipPrimitivePopup1[data-side='inline-start'] {
+    --tw-enter-translate-x: calc(2 * var(--spacing));
+  }
+  .tooltipPrimitivePopup1[data-side='left'] {
+    --tw-enter-translate-x: calc(2 * var(--spacing));
+  }
+  .tooltipPrimitivePopup1[data-side='right'] {
+    --tw-enter-translate-x: calc(2 * var(--spacing) * -1);
+  }
+  .tooltipPrimitivePopup1[data-side='top'] {
+    --tw-enter-translate-y: calc(2 * var(--spacing));
+  }
+  :is(.tooltipPrimitivePopup1 *)[data-slot='kbd'] {
+    position: relative;
+    isolation: isolate;
+    z-index: 50;
+    border-radius: 6px;
+  }
+  .tooltipPrimitivePopup1[data-state='delayed-open'] {
+    animation: enter var(--tw-animation-duration, var(--tw-duration, 0.15s)) var(--tw-ease, ease)
+      var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+      var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+    --tw-enter-opacity: calc(0 / 100);
+    --tw-enter-opacity: 0;
+    --tw-enter-scale: calc(95 * 1%);
+    --tw-enter-scale: 0.95;
+  }
+  .tooltipPrimitivePopup1:where([data-state='open']),
+  .tooltipPrimitivePopup1:where([data-open]:not([data-open='false'])) {
+    animation: enter var(--tw-animation-duration, var(--tw-duration, 0.15s)) var(--tw-ease, ease)
+      var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+      var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+    --tw-enter-opacity: calc(0 / 100);
+    --tw-enter-opacity: 0;
+    --tw-enter-scale: calc(95 * 1%);
+    --tw-enter-scale: 0.95;
+  }
+  .tooltipPrimitivePopup1:where([data-state='closed']),
+  .tooltipPrimitivePopup1:where([data-closed]:not([data-closed='false'])) {
+    animation: exit var(--tw-animation-duration, var(--tw-duration, 0.15s)) var(--tw-ease, ease)
+      var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+      var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+    --tw-exit-opacity: calc(0 / 100);
+    --tw-exit-opacity: 0;
+    --tw-exit-scale: calc(95 * 1%);
+    --tw-exit-scale: 0.95;
+  }
+  .tooltipPrimitiveArrow1 {
+    z-index: 50;
+    width: calc(var(--spacing) * 2.5);
+    height: calc(var(--spacing) * 2.5);
+    --tw-translate-y: calc(-50% - 2px);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+    rotate: 45deg;
+    border-radius: 2px;
+    background-color: var(--foreground);
+    fill: var(--foreground);
+  }
+  .tooltipPrimitiveArrow1[data-side='bottom'] {
+    top: var(--spacing);
+  }
+  .tooltipPrimitiveArrow1[data-side='inline-end'] {
+    top: calc(1 / 2 * 100%) !important;
+    left: calc(var(--spacing) * -1);
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .tooltipPrimitiveArrow1[data-side='inline-start'] {
+    top: calc(1 / 2 * 100%) !important;
+    right: calc(var(--spacing) * -1);
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .tooltipPrimitiveArrow1[data-side='left'] {
+    top: calc(1 / 2 * 100%) !important;
+    right: calc(var(--spacing) * -1);
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .tooltipPrimitiveArrow1[data-side='right'] {
+    top: calc(1 / 2 * 100%) !important;
+    left: calc(var(--spacing) * -1);
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .tooltipPrimitiveArrow1[data-side='top'] {
+    bottom: calc(var(--spacing) * -2.5);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+      scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1))
+      rotate(var(--tw-enter-rotate, 0));
+    filter: blur(var(--tw-enter-blur, 0));
+  }
+}
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
+      scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1))
+      rotate(var(--tw-exit-rotate, 0));
+    filter: blur(var(--tw-exit-blur, 0));
+  }
+}

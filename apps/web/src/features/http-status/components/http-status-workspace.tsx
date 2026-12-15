@@ -15,6 +15,7 @@ import type { WorkspaceProps } from '@/workspaces/types';
 import type { HttpStatusClass } from '../functions/http-status';
 import { httpStatusClasses } from '../functions/http-status';
 import { useHttpStatus } from '../hooks/use-http-status';
+import styles from './http-status-workspace.module.css';
 
 const classLabel = (
   statusClass: HttpStatusClass | 'all',
@@ -33,11 +34,11 @@ const classLabel = (
 
 /** Colour carries the class at a glance; the badge text still names it. */
 const classTone: Record<HttpStatusClass, string> = {
-  '1xx': 'border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  '2xx': 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  '3xx': 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300',
-  '4xx': 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-300',
-  '5xx': 'border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300',
+  '1xx': styles.classTone1,
+  '2xx': styles.classTone2,
+  '3xx': styles.classTone3,
+  '4xx': styles.classTone4,
+  '5xx': styles.classTone5,
 };
 
 export const HttpStatusWorkspace = ({ tool }: WorkspaceProps) => {
@@ -48,10 +49,10 @@ export const HttpStatusWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={httpStatus.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div1}>
+            <CardTitle className={styles.cardTitle1}>
               {t('ステータスコード', 'Status codes')}
             </CardTitle>
             <SegmentedControl
@@ -65,67 +66,56 @@ export const HttpStatusWorkspace = ({ tool }: WorkspaceProps) => {
             />
           </div>
         </CardHeader>
-        <CardContent className="space-y-5 p-5">
-          <div className="space-y-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div2}>
             <Label htmlFor={`${fieldId}-http-status-search`}>
               {t('コード・名称・説明で検索', 'Search by code, phrase, or description')}
             </Label>
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <div className={styles.div3}>
+              <Search className={styles.search1} />
               <Input
                 id={`${fieldId}-http-status-search`}
                 value={httpStatus.query}
                 onChange={(event) => httpStatus.setQuery(event.target.value)}
                 placeholder={t('例：404、rate limit、RFC 9110', 'e.g. 404, rate limit, RFC 9110')}
-                className="pl-8"
+                className={styles.input1}
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs text-muted-foreground">
+          <div className={styles.div4}>
+            <p className={styles.p1}>
               {httpStatus.results.length} / {httpStatus.total} {t('件', 'matches')}
             </p>
             <Badge variant="secondary">{classLabel(httpStatus.statusClass, t)}</Badge>
           </div>
 
           {httpStatus.groups.map(([statusClass, statuses]) => (
-            <section key={statusClass} className="space-y-2">
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                {classLabel(statusClass, t)}
-              </h2>
-              <ul className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/70">
+            <section key={statusClass} className={styles.div2}>
+              <h2 className={styles.h21}>{classLabel(statusClass, t)}</h2>
+              <ul className={styles.ul1}>
                 {statuses.map((status) => (
-                  <li
-                    key={status.code}
-                    className="flex items-start justify-between gap-4 bg-background px-4 py-3 transition-colors hover:bg-accent/40"
-                  >
-                    <div className="flex min-w-0 gap-3">
-                      <span
-                        className={`mt-0.5 h-fit shrink-0 rounded-md border px-2 py-0.5 font-mono text-sm font-semibold ${classTone[statusClass]}`}
-                      >
+                  <li key={status.code} className={styles.li1}>
+                    <div className={styles.div5}>
+                      <span className={`${styles.span1} ${classTone[statusClass]}`}>
                         {status.code}
                       </span>
-                      <div className="min-w-0">
-                        <p className="flex flex-wrap items-center gap-2 font-medium">
+                      <div className={styles.div6}>
+                        <p className={styles.p2}>
                           {status.phrase}
                           {status.bodyless && (
-                            <Badge variant="outline" className="font-normal">
+                            <Badge variant="outline" className={styles.badge1}>
                               {t('ボディなし', 'No body')}
                             </Badge>
                           )}
                           {status.deprecated && (
-                            <Badge variant="outline" className="font-normal">
+                            <Badge variant="outline" className={styles.badge1}>
                               {t('非推奨', 'Deprecated')}
                             </Badge>
                           )}
                         </p>
-                        <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                          {status.summary[locale]}
-                        </p>
-                        <p className="mt-1 font-mono text-xs text-muted-foreground">
-                          {status.reference}
-                        </p>
+                        <p className={styles.p3}>{status.summary[locale]}</p>
+                        <p className={styles.p4}>{status.reference}</p>
                       </div>
                     </div>
                     <CopyButton value={`${status.code} ${status.phrase}`} />
@@ -136,7 +126,7 @@ export const HttpStatusWorkspace = ({ tool }: WorkspaceProps) => {
           ))}
 
           {httpStatus.results.length === 0 && (
-            <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
+            <p className={styles.p5}>
               {t(
                 '一致するステータスコードがありません。検索語やクラスを変えてください。',
                 'No matching status code. Try another query or class.',

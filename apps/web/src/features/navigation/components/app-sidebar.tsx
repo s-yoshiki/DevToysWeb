@@ -16,6 +16,7 @@ import {
 } from '@/libs/domain/catalog';
 import { getToolPath, isSamePath } from '@/libs/domain/tool-path';
 import { cn } from '@/libs/utils';
+import styles from './app-sidebar.module.css';
 
 const storageKey = 'devtoys:collapsed-categories';
 const railStorageKey = 'devtoys:sidebar-collapsed';
@@ -79,18 +80,13 @@ const ToolLink = ({ tool, active }: { tool: ToolDefinition; active: boolean }) =
     <Link
       href={getToolPath(locale, tool)}
       aria-current={active ? 'page' : undefined}
-      className={cn(
-        'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
-        active
-          ? 'bg-accent font-medium text-accent-foreground'
-          : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-      )}
+      className={cn(`${styles.link1} group`, active ? styles.link2 : styles.link3)}
     >
-      <span className="w-5 text-center text-base" aria-hidden="true">
+      <span className={styles.span1} aria-hidden="true">
         {tool.emoji}
       </span>
-      <span className="truncate">{tool.title[locale]}</span>
-      {active && <span className="ml-auto size-1.5 rounded-full bg-primary" />}
+      <span className={styles.span2}>{tool.title[locale]}</span>
+      {active && <span className={styles.span3} />}
     </Link>
   );
 };
@@ -106,10 +102,7 @@ const RailLink = ({ tool, active }: { tool: ToolDefinition; active: boolean }) =
             href={getToolPath(locale, tool)}
             aria-current={active ? 'page' : undefined}
             aria-label={tool.title[locale]}
-            className={cn(
-              'flex size-10 items-center justify-center rounded-lg text-lg transition-colors',
-              active ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-muted',
-            )}
+            className={cn(styles.link4, active ? styles.link5 : styles.link6)}
           />
         }
       >
@@ -132,20 +125,12 @@ export const AppSidebar = () => {
 
   return (
     <aside
-      className={cn(
-        'sticky top-[var(--header-height)] hidden h-[calc(100vh-var(--header-height))] shrink-0 overflow-hidden border-r border-border transition-[width] duration-200 lg:block',
-        rail ? 'w-[4.5rem]' : 'w-64',
-      )}
+      className={cn(styles.aside1, rail ? styles.aside2 : styles.aside3)}
       data-collapsed={rail}
     >
       {/* Fixed inner width so the labels never re-wrap while the width animates. */}
-      <div
-        className={cn(
-          'flex h-full shrink-0 flex-col overflow-y-auto px-3',
-          rail ? 'w-[4.5rem] py-3' : 'w-64 py-5',
-        )}
-      >
-        <div className={cn('mb-3 flex', rail ? 'justify-center' : 'justify-end')}>
+      <div className={cn(styles.div1, rail ? styles.div2 : styles.div3)}>
+        <div className={cn(styles.div4, rail ? styles.div5 : styles.div6)}>
           <Button
             variant="ghost"
             size="icon-sm"
@@ -154,16 +139,17 @@ export const AppSidebar = () => {
             title={toggleLabel}
             aria-expanded={!rail}
           >
-            {rail ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
+            {rail ? (
+              <PanelLeftOpen className={styles.panelLeftOpen1} />
+            ) : (
+              <PanelLeftClose className={styles.panelLeftOpen1} />
+            )}
           </Button>
         </div>
 
         {rail ? (
           <TooltipProvider delay={150}>
-            <nav
-              className="flex flex-col items-center gap-1"
-              aria-label={dictionary.mainNavigation}
-            >
+            <nav className={styles.nav1} aria-label={dictionary.mainNavigation}>
               <Tooltip>
                 <TooltipTrigger
                   render={
@@ -171,23 +157,21 @@ export const AppSidebar = () => {
                       href={`/${locale}/`}
                       aria-label={dictionary.allTools}
                       className={cn(
-                        'flex size-10 items-center justify-center rounded-lg transition-colors',
-                        isSamePath(pathname, `/${locale}`)
-                          ? 'bg-primary text-primary-foreground'
-                          : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                        styles.link7,
+                        isSamePath(pathname, `/${locale}`) ? styles.link8 : styles.link3,
                       )}
                     />
                   }
                 >
-                  <LayoutGrid className="size-4" />
+                  <LayoutGrid className={styles.panelLeftOpen1} />
                 </TooltipTrigger>
                 <TooltipContent side="right">{dictionary.allTools}</TooltipContent>
               </Tooltip>
 
               {categories.map((category) => (
-                <section key={category} className="flex w-full flex-col items-center">
-                  <span className="my-1.5 h-px w-6 bg-border" aria-hidden="true" />
-                  <span className="sr-only">{dictionary.categories[category]}</span>
+                <section key={category} className={styles.section1}>
+                  <span className={styles.span4} aria-hidden="true" />
+                  <span className={styles.span5}>{dictionary.categories[category]}</span>
                   {tools
                     .filter((tool) => tool.category === category)
                     .map((tool) => (
@@ -202,23 +186,21 @@ export const AppSidebar = () => {
             <Link
               href={`/${locale}/`}
               className={cn(
-                'mb-5 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                isSamePath(pathname, `/${locale}`)
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                styles.link9,
+                isSamePath(pathname, `/${locale}`) ? styles.link8 : styles.link3,
               )}
             >
-              <LayoutGrid className="size-4" />
+              <LayoutGrid className={styles.panelLeftOpen1} />
               {dictionary.allTools}
             </Link>
 
             {recent.length > 0 && (
-              <section className="mb-6">
-                <h2 className="mb-2 flex items-center gap-1.5 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                  <History className="size-3" />
+              <section className={styles.section2}>
+                <h2 className={styles.h21}>
+                  <History className={styles.history1} />
                   {dictionary.recentTools}
                 </h2>
-                <div className="space-y-1">
+                <div className={styles.div7}>
                   {recent.slice(0, 5).map((tool) => (
                     <ToolLink key={tool.slug} tool={tool} active={isActive(tool)} />
                   ))}
@@ -226,7 +208,7 @@ export const AppSidebar = () => {
               </section>
             )}
 
-            <nav className="space-y-3" aria-label={dictionary.mainNavigation}>
+            <nav className={styles.nav2} aria-label={dictionary.mainNavigation}>
               {categories.map((category) => {
                 const entries = tools.filter((tool) => tool.category === category);
                 const isCollapsed = collapsed.includes(category);
@@ -236,17 +218,17 @@ export const AppSidebar = () => {
                       type="button"
                       onClick={() => toggle(category)}
                       aria-expanded={!isCollapsed}
-                      className="mb-1 flex w-full items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+                      className={styles.button1}
                     >
                       <ChevronDown
-                        className={cn('size-3 transition-transform', isCollapsed && '-rotate-90')}
+                        className={cn(styles.chevronDown1, isCollapsed && styles.chevronDown2)}
                         aria-hidden="true"
                       />
                       {dictionary.categories[category]}
-                      <span className="ml-auto tabular-nums opacity-60">{entries.length}</span>
+                      <span className={styles.span6}>{entries.length}</span>
                     </button>
                     {!isCollapsed && (
-                      <div className="space-y-1">
+                      <div className={styles.div7}>
                         {entries.map((tool) => (
                           <ToolLink key={tool.slug} tool={tool} active={isActive(tool)} />
                         ))}

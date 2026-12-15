@@ -12,6 +12,7 @@ import { cn } from '@/libs/utils';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useSiteDiagnostics } from '../hooks/use-site-diagnostics';
 import { type FullSiteReport, isOk, type Settled, type TlsCertificate } from '../types';
+import styles from './site-diagnostics-workspace.module.css';
 
 export const SiteDiagnosticsWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -21,11 +22,11 @@ export const SiteDiagnosticsWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={diagnostics.clear}>
-      <div className="space-y-4">
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardContent className="space-y-2 p-5">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardContent className={styles.cardContent1}>
             <Label htmlFor={`${fieldId}-diagnostics-url`}>URL / domain</Label>
-            <div className="flex gap-2">
+            <div className={styles.div2}>
               <Input
                 id={`${fieldId}-diagnostics-url`}
                 value={diagnostics.url}
@@ -33,7 +34,7 @@ export const SiteDiagnosticsWorkspace = ({ tool }: WorkspaceProps) => {
                 onKeyDown={(event) => {
                   if (event.key === 'Enter') diagnostics.run();
                 }}
-                className="font-mono"
+                className={styles.input1}
                 placeholder="https://example.com"
               />
               <Button
@@ -41,22 +42,20 @@ export const SiteDiagnosticsWorkspace = ({ tool }: WorkspaceProps) => {
                 disabled={diagnostics.loading || !diagnostics.url.trim()}
               >
                 {diagnostics.loading ? (
-                  <LoaderCircle className="size-4 animate-spin" />
+                  <LoaderCircle className={styles.loaderCircle1} />
                 ) : (
-                  <Play className="size-4" />
+                  <Play className={styles.play1} />
                 )}
                 {t('診断', 'Inspect')}
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className={styles.p1}>
               {t(
                 'DNS、HTTP、TLS証明書、セキュリティヘッダー、ページ情報をまとめて確認します。',
                 'Inspect DNS, HTTP, TLS, security headers and page metadata.',
               )}
             </p>
-            {diagnostics.error && (
-              <p className="pt-1 text-sm text-destructive">{diagnostics.error}</p>
-            )}
+            {diagnostics.error && <p className={styles.p2}>{diagnostics.error}</p>}
           </CardContent>
         </Card>
 
@@ -73,8 +72,8 @@ const Report = ({ report, t }: { report: FullSiteReport; t: T }) => (
     <Section title={t('概要', 'Overview')}>
       <KV label={t('対象', 'Target')} value={report.target} />
       <KV label={t('最終URL', 'Final URL')} value={report.http.finalUrl} />
-      <div className="flex items-center justify-between gap-3 bg-card px-5 py-3">
-        <span className="text-sm text-muted-foreground">{t('ステータス', 'Status')}</span>
+      <div className={styles.div3}>
+        <span className={styles.span1}>{t('ステータス', 'Status')}</span>
         <StatusPill status={report.http.status} />
       </div>
       <KV label={t('応答時間', 'Response time')} value={`${report.http.durationMs} ms`} />
@@ -83,10 +82,10 @@ const Report = ({ report, t }: { report: FullSiteReport; t: T }) => (
 
     {report.http.redirects.length > 0 && (
       <Section title={t('リダイレクト経路', 'Redirect chain')}>
-        <ul className="space-y-1 bg-card px-5 py-3 font-mono text-xs">
+        <ul className={styles.ul1}>
           {report.http.redirects.map((url, index) => (
-            <li key={url} className="truncate">
-              <span className="mr-2 text-muted-foreground">{index + 1}.</span>
+            <li key={url} className={styles.li1}>
+              <span className={styles.span2}>{index + 1}.</span>
               {url}
             </li>
           ))}
@@ -115,21 +114,16 @@ const Report = ({ report, t }: { report: FullSiteReport; t: T }) => (
 
     <Section title={t('セキュリティヘッダー', 'Security headers')}>
       {Object.entries(report.http.securityHeaders).map(([name, value]) => (
-        <div key={name} className="flex items-start justify-between gap-3 bg-card px-5 py-3">
-          <div className="flex min-w-0 items-center gap-2">
+        <div key={name} className={styles.div4}>
+          <div className={styles.div5}>
             {value ? (
-              <ShieldCheck className="size-4 shrink-0 text-success" />
+              <ShieldCheck className={styles.shieldCheck1} />
             ) : (
-              <ShieldX className="size-4 shrink-0 text-muted-foreground" />
+              <ShieldX className={styles.shieldX1} />
             )}
-            <span className="truncate font-mono text-xs">{name}</span>
+            <span className={styles.span3}>{name}</span>
           </div>
-          <span
-            className={cn(
-              'max-w-[55%] truncate text-right text-xs',
-              value ? 'font-mono' : 'text-muted-foreground',
-            )}
-          >
+          <span className={cn(styles.span4, value ? styles.input1 : styles.span5)}>
             {value ?? t('未設定', 'not set')}
           </span>
         </div>
@@ -161,27 +155,25 @@ const Report = ({ report, t }: { report: FullSiteReport; t: T }) => (
 const StatusPill = ({ status }: { status: number }) => {
   const tone =
     status >= 200 && status < 300
-      ? 'bg-success/15 text-success'
+      ? styles.tone1
       : status >= 300 && status < 400
-        ? 'bg-primary/15 text-primary'
-        : 'bg-destructive/15 text-destructive';
-  return (
-    <span className={cn('rounded px-2 py-0.5 font-mono text-sm font-medium', tone)}>{status}</span>
-  );
+        ? styles.tone2
+        : styles.tone3;
+  return <span className={cn(styles.span6, tone)}>{status}</span>;
 };
 
 const TlsSection = ({ tls, t }: { tls: Settled<TlsCertificate | null>; t: T }) => {
   if (!isOk(tls)) {
     return (
       <Section title="TLS">
-        <p className="bg-card px-5 py-3 text-sm text-destructive">{tls.error}</p>
+        <p className={styles.p3}>{tls.error}</p>
       </Section>
     );
   }
   if (tls.value === null) {
     return (
       <Section title="TLS">
-        <p className="bg-card px-5 py-3 text-sm text-muted-foreground">
+        <p className={styles.p4}>
           {t(
             'HTTPS ではないため TLS 情報はありません',
             'No TLS — the target is not served over HTTPS',
@@ -199,13 +191,11 @@ const TlsSection = ({ tls, t }: { tls: Settled<TlsCertificate | null>; t: T }) =
       <KV label={t('プロトコル', 'Protocol')} value={cert.protocol ?? '—'} />
       <KV label={t('暗号', 'Cipher')} value={cert.cipher?.name ?? '—'} />
       <KV label={t('有効期間の開始', 'Valid from')} value={cert.validFrom} />
-      <div className="flex items-center justify-between gap-3 bg-card px-5 py-3">
-        <span className="text-sm text-muted-foreground">{t('有効期限', 'Valid to')}</span>
-        <span className="text-sm">
-          <span className="font-mono">{cert.validTo}</span>
-          <span
-            className={cn('ml-2 font-medium', daysLeft < 14 ? 'text-destructive' : 'text-success')}
-          >
+      <div className={styles.div3}>
+        <span className={styles.span1}>{t('有効期限', 'Valid to')}</span>
+        <span className={styles.span7}>
+          <span className={styles.input1}>{cert.validTo}</span>
+          <span className={cn(styles.span8, daysLeft < 14 ? styles.span9 : styles.span10)}>
             ({t(`残り${daysLeft}日`, `${daysLeft}d left`)})
           </span>
         </span>
@@ -231,18 +221,18 @@ const PageSection = ({ page, t }: { page: Record<string, string>; t: T }) => {
 };
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-    <CardHeader className="border-b bg-muted/30 py-4">
-      <CardTitle className="text-sm font-medium">{title}</CardTitle>
+  <Card className={styles.card1}>
+    <CardHeader className={styles.cardHeader1}>
+      <CardTitle className={styles.cardTitle1}>{title}</CardTitle>
     </CardHeader>
-    <CardContent className="grid gap-px bg-border/60 p-0">{children}</CardContent>
+    <CardContent className={styles.cardContent2}>{children}</CardContent>
   </Card>
 );
 
 const KV = ({ label, value }: { label: string; value: string }) => (
-  <div className="flex items-start justify-between gap-3 bg-card px-5 py-3">
-    <span className="shrink-0 text-sm text-muted-foreground">{label}</span>
-    <span className="max-w-[65%] break-words text-right text-sm font-medium">{value}</span>
+  <div className={styles.div4}>
+    <span className={styles.span11}>{label}</span>
+    <span className={styles.span12}>{value}</span>
   </div>
 );
 
@@ -256,21 +246,21 @@ function DnsRow<T>({
   render: (value: T[]) => string[];
 }) {
   return (
-    <div className="flex items-start justify-between gap-3 bg-card px-5 py-3">
-      <span className="shrink-0 font-mono text-xs text-muted-foreground">{label}</span>
-      <div className="max-w-[75%] text-right">
+    <div className={styles.div4}>
+      <span className={styles.span13}>{label}</span>
+      <div className={styles.div6}>
         {isOk(record) ? (
           record.value.length > 0 ? (
             render(record.value).map((line) => (
-              <div key={line} className="break-all font-mono text-xs">
+              <div key={line} className={styles.div7}>
                 {line}
               </div>
             ))
           ) : (
-            <span className="text-xs text-muted-foreground">—</span>
+            <span className={styles.p1}>—</span>
           )
         ) : (
-          <span className="text-xs text-muted-foreground">{record.error}</span>
+          <span className={styles.p1}>{record.error}</span>
         )}
       </div>
     </div>

@@ -3,6 +3,7 @@
 import { CircleAlert } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/libs/utils';
+import styles from './workspace-panes.module.css';
 
 /** Two-up editor layout: source on the left, result on the right. */
 export const PaneGrid = ({
@@ -11,7 +12,7 @@ export const PaneGrid = ({
 }: {
   className?: string;
   children: React.ReactNode;
-}) => <div className={cn('grid min-h-[400px] lg:grid-cols-2', className)}>{children}</div>;
+}) => <div className={cn(styles.div1, className)}>{children}</div>;
 
 export const Pane = ({
   variant = 'source',
@@ -22,13 +23,7 @@ export const Pane = ({
   className?: string;
   children: React.ReactNode;
 }) => (
-  <div
-    className={cn(
-      'flex flex-col',
-      variant === 'source' ? 'border-b border-border lg:border-b-0 lg:border-r' : 'bg-muted/40',
-      className,
-    )}
-  >
+  <div className={cn(styles.div2, variant === 'source' ? styles.div3 : styles.div4, className)}>
     {children}
   </div>
 );
@@ -40,10 +35,8 @@ export const PaneHeader = ({
   title: React.ReactNode;
   actions?: React.ReactNode;
 }) => (
-  <div className="flex h-9 items-center justify-between gap-3 border-b border-border bg-editor-bar px-3">
-    <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-foreground">
-      {title}
-    </span>
+  <div className={styles.div5}>
+    <span className={styles.span1}>{title}</span>
     {actions}
   </div>
 );
@@ -53,25 +46,16 @@ export const CodeArea = ({
   className,
   ...props
 }: React.ComponentProps<typeof Textarea> & { className?: string }) => (
-  <Textarea
-    {...props}
-    className={cn(
-      'min-h-52 flex-1 resize-none rounded-none border-0 bg-transparent p-5 font-mono text-sm shadow-none focus-visible:ring-0 lg:min-h-0',
-      className,
-    )}
-  />
+  <Textarea {...props} className={cn(styles.textarea1, className)} />
 );
 
 /** Inline failure notice used above or between panes. */
 export const ErrorBanner = ({ title, message }: { title?: string; message: string }) => (
-  <div
-    className="flex items-start gap-2 border-b border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-    role="alert"
-  >
-    <CircleAlert className="mt-0.5 size-4 shrink-0" />
+  <div className={styles.div6} role="alert">
+    <CircleAlert className={styles.circleAlert1} />
     <div>
-      {title && <span className="font-semibold">{title}</span>}
-      <p className={cn('font-mono text-xs', title && 'mt-0.5')}>{message}</p>
+      {title && <span className={styles.span2}>{title}</span>}
+      <p className={cn(styles.p1, title && styles.p2)}>{message}</p>
     </div>
   </div>
 );

@@ -1,6 +1,4 @@
 import { type ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
 
-export const cn = (...inputs: ClassValue[]) => {
-  return twMerge(clsx(inputs));
-};
+/** Joins class names; falsy values are skipped. Styles live in CSS Modules, so nothing needs merging. */
+export const cn = (...inputs: ClassValue[]) => clsx(inputs);

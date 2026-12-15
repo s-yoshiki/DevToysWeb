@@ -1,0 +1,11 @@
+@layer utilities {
+  .check1 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    color: var(--success);
+  }
+  .clipboard1 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+}

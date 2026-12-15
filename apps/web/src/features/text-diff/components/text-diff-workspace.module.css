@@ -1,0 +1,65 @@
+@layer utilities {
+  :where(.div1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .card1 {
+    overflow: hidden;
+  }
+  .cardContent1 {
+    padding: 0px;
+  }
+  .codeArea1 {
+    min-height: calc(var(--spacing) * 64);
+  }
+  .pane1 {
+    background-color: transparent;
+  }
+  .cardContent2 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .div2 {
+    margin-bottom: calc(var(--spacing) * 4);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--muted-foreground);
+  }
+  .pre1 {
+    border-radius: 12px;
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--border);
+    background-color: var(--muted);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--muted) 40%, transparent);
+    }
+    padding: calc(var(--spacing) * 5);
+    font-family:
+      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+  }
+  .span1 {
+    background-color: var(--success);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--success) 25%, transparent);
+    }
+    color: var(--foreground);
+    text-decoration-line: underline;
+    text-decoration-color: var(--success);
+    text-decoration-thickness: 2px;
+  }
+  .span2 {
+    background-color: var(--destructive);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--destructive) 25%, transparent);
+    }
+    color: var(--foreground);
+    text-decoration-line: line-through;
+    text-decoration-color: var(--destructive);
+    text-decoration-thickness: 2px;
+  }
+}

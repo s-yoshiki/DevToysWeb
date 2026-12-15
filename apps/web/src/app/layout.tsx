@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import './base.css';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ogImageFor, siteName, siteUrl } from '@/features/seo/domain/site';

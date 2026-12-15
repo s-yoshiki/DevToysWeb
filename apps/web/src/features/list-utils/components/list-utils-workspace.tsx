@@ -9,6 +9,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useListUtils } from '../hooks/use-list-utils';
 import { ListOptionsPanel } from './list-options-panel';
+import styles from './list-utils-workspace.module.css';
 
 export const ListUtilsWorkspace = ({ tool }: WorkspaceProps) => {
   const { dictionary } = useLocale();
@@ -17,13 +18,13 @@ export const ListUtilsWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={list.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <CardTitle className="text-sm font-medium">
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <CardTitle className={styles.cardTitle1}>
             {t('整形オプション', 'Formatting options')}
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent className={styles.cardContent1}>
           <ListOptionsPanel options={list.options} update={list.update} />
           <PaneGrid>
             <Pane>
