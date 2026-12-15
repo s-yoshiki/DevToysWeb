@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { handle } from 'hono/aws-lambda';
+import { handle } from '@hono/aws-lambda';
 import { decodeCertificate } from './certificate.js';
 import { diagnose } from './diagnostics.js';
 import { verifyJwt } from './jwt.js';
@@ -31,7 +31,7 @@ app.post('/api/diagnose', async (context) => {
 
 app.post('/api/jwt/verify', async (context) => {
   try {
-    const body = await context.req.json();
+    const body = (await context.req.json()) as Parameters<typeof verifyJwt>[0];
     if (typeof body.token !== 'string' || !body.token || body.token.length > 32_000)
       return context.json({ error: 'A valid JWT is required' }, 400);
     return context.json(await verifyJwt(body));

@@ -58,6 +58,32 @@
   /* Single source of truth for the sticky header, shared by the sidebar's
      offset and height so the two can never drift apart. */
   --header-height: 3.5rem;
+
+  /* IDE-style workspace chrome (ADR 0005). */
+  --editor-bar: #f1f3f7;
+  --editor-status: #eceff5;
+
+  /*
+   * Design tokens for CSS Modules (ADR 0006), named after s-yoshiki/yagip.
+   * Use these in `*.module.css`; the colour tokens above already switch with
+   * `.dark` through `color-scheme`.
+   */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --radius-pill: 999px;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --duration-fast: 140ms;
+  --easing-standard: ease;
 }
 
 .dark {
@@ -72,6 +98,9 @@
   --accent-hover: #93a9ff;
   --accent-subtle: #1c2440;
   --accent-contrast: #0f1116;
+
+  --editor-bar: #1b1f27;
+  --editor-status: #141720;
 
   --shadow-sm: 0 1px 2px #00000066;
   --shadow: 0 4px 16px #00000073;
@@ -110,6 +139,8 @@
   --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-editor-bar: var(--editor-bar);
+  --color-editor-status: var(--editor-status);
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -132,6 +163,8 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+    /* Breaks Japanese at phrase boundaries instead of leaving one-word orphans. */
+    word-break: auto-phrase;
     /* Keeps the form-control and scrollbar UA chrome in step with the theme. */
     color-scheme: light;
   }
@@ -200,4 +233,11 @@ html[data-maximized] [data-workspace-shell] {
     transition-duration: 0.01ms !important;
     /* see above */
   }
+}
+
+/* Workspaces compose their own cards; inside the workspace frame they read as
+   flat editor panels (ADR 0005) without editing every workspace. */
+[data-workspace-shell] [data-slot='card'] {
+  border-radius: var(--radius-md);
+  box-shadow: none;
 }

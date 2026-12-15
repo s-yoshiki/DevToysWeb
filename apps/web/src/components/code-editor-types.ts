@@ -9,5 +9,7 @@ export type CodeEditorProps = {
   placeholder?: string;
   ariaLabel?: string;
   wordWrap?: boolean;
+  /** Reports the caret position (1-based) for the workspace status bar. */
+  onCursorChange?: (position: { line: number; column: number }) => void;
   className?: string;
 };

@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import type { ContentPageSlug } from '@/features/content/domain/page-slugs';
 import { getDictionary, type Locale } from '@/i18n/dictionaries';
 import type { ToolDefinition } from '@/libs/domain/catalog';
-import { alternatesFor, ogImage, ogLocales, siteName } from './site';
+import { alternatesFor, ogImageFor, ogLocales, siteName } from './site';
 
 const baseKeywords: Record<Locale, string[]> = {
-  ja: ['開発者ツール', 'オンラインツール', 'Webツール', '無料', 'ブラウザ完結', 'DevToys'],
-  en: ['developer tools', 'online tools', 'web tools', 'free', 'browser based', 'DevToys'],
+  ja: ['開発者ツール', 'オンラインツール', 'Webツール', '無料', 'ブラウザ完結', 'DevToysWeb'],
+  en: ['developer tools', 'online tools', 'web tools', 'free', 'browser based', 'DevToysWeb'],
 };
 
 /**
@@ -22,9 +22,16 @@ export const toolDescription = (tool: ToolDefinition, locale: Locale) => {
 
 const toolKeywords = (tool: ToolDefinition, locale: Locale) => [
   tool.title[locale],
-  ...tool.pathSlug.split('-'),
   ...baseKeywords[locale],
 ];
+
+const toolTitleSuffix: Record<Locale, string> = {
+  ja: '｜無料オンラインツール',
+  en: ' – Free Online Tool',
+};
+
+export const toolTitle = (tool: ToolDefinition, locale: Locale) =>
+  `${tool.title[locale]}${toolTitleSuffix[locale]}`;
 
 type PageMetaInput = {
   locale: Locale;
@@ -58,9 +65,9 @@ const buildMetadata = ({
       url: alternates.canonical,
       title,
       description,
-      images: [ogImage],
+      images: [ogImageFor(locale)],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
+    twitter: { card: 'summary_large_image', title, description, images: [ogImageFor(locale)] },
   };
 };
 
@@ -81,7 +88,7 @@ export const toolMetadata = (tool: ToolDefinition, locale: Locale): Metadata =>
   buildMetadata({
     locale,
     path: `${tool.category}/${tool.pathSlug}`,
-    title: tool.title[locale],
+    title: toolTitle(tool, locale),
     description: toolDescription(tool, locale),
     keywords: toolKeywords(tool, locale),
   });

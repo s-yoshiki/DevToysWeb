@@ -2,7 +2,6 @@
 
 import { Expand, Maximize2, Minimize2, RotateCcw, Shrink } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { WorkspaceGuide } from '@/components/workspace-guide';
 import { useFullscreen } from '@/hooks/use-fullscreen';
@@ -10,8 +9,8 @@ import type { ToolDefinition } from '@/libs/domain/catalog';
 import { cn } from '@/libs/utils';
 
 /**
- * Page frame shared by every workspace: category badge, tool identity and the
- * single reset affordance. Workspaces own what "clear" means for their state.
+ * Page frame shared by every workspace: an editor-style tab for the tool's
+ * identity, the frame controls and the single reset affordance. Workspaces own what "clear" means for their state.
  */
 export const WorkspaceShell = ({
   tool,
@@ -26,77 +25,56 @@ export const WorkspaceShell = ({
   const { maximized, browserFullscreen, toggleMaximized, toggleBrowserFullscreen } =
     useFullscreen();
   const Icon = tool.icon;
+  const fullscreenLabel = browserFullscreen
+    ? dictionary.exitBrowserFullscreen
+    : dictionary.enterBrowserFullscreen;
+  const maximizeLabel = maximized ? dictionary.restoreWorkspace : dictionary.maximizeWorkspace;
   return (
-    <div data-workspace-shell className="mx-auto max-w-6xl px-3 py-4 sm:px-4 lg:px-6">
-      <header
-        className={cn(
-          'flex flex-col justify-between gap-3 border-b border-border sm:flex-row sm:items-end',
-          // Maximized mode trades the tool identity's presence for working space:
-          // a tighter frame, a smaller icon and title, and no description.
-          maximized ? 'mb-2 pb-2' : 'mb-4 pb-4',
-        )}
-      >
-        <div>
-          {!maximized && (
-            <Badge variant="secondary" className="mb-2 capitalize">
-              {dictionary.categories[tool.category]}
-            </Badge>
-          )}
-          <div className="flex items-center gap-3">
-            <div
-              className={cn(
-                'flex shrink-0 items-center justify-center rounded-xl bg-accent text-primary',
-                maximized ? 'size-8' : 'size-11',
-              )}
-              aria-hidden="true"
-            >
-              <Icon className={maximized ? 'size-4' : 'size-5'} />
-            </div>
-            <div>
-              <h1
-                className={cn(
-                  'font-bold tracking-tight',
-                  maximized ? 'text-base sm:text-lg' : 'text-xl sm:text-2xl',
-                )}
-              >
-                {tool.title[locale]}
-              </h1>
-              {!maximized && (
-                <p className="mt-1 text-sm text-muted-foreground">{tool.description[locale]}</p>
-              )}
-            </div>
+    <div
+      data-workspace-shell
+      className={cn('mx-auto max-w-6xl px-3 sm:px-4 lg:px-6', maximized ? 'py-2' : 'py-3')}
+    >
+      {/* Editor tab strip: the active tool reads as an open file, with the
+          frame controls on the right. The tab keeps the page's only <h1>. */}
+      <header className="mb-3 flex items-end justify-between gap-3 border-b border-border">
+        <div className="flex min-w-0 items-end gap-4">
+          <div className="-mb-px flex min-w-0 items-center gap-2 rounded-t-md border border-b-background border-t-2 border-border border-t-primary bg-background px-3 py-2">
+            <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <h1 className="truncate text-sm font-semibold tracking-tight">{tool.title[locale]}</h1>
           </div>
+          {!maximized && (
+            <p className="hidden min-w-0 truncate pb-2 text-xs text-muted-foreground md:block">
+              <span className="mr-2 rounded bg-editor-bar px-1.5 py-0.5 font-mono text-[11px]">
+                {dictionary.categories[tool.category]}
+              </span>
+              {tool.description[locale]}
+            </p>
+          )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 pb-1.5">
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
+            className="size-8"
             onClick={toggleMaximized}
             aria-pressed={maximized}
-            aria-label={maximized ? dictionary.restoreWorkspace : dictionary.maximizeWorkspace}
-            title={maximized ? dictionary.restoreWorkspace : dictionary.maximizeWorkspace}
+            aria-label={maximizeLabel}
+            title={maximizeLabel}
           >
             {maximized ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
           </Button>
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
+            className="size-8"
             onClick={toggleBrowserFullscreen}
             aria-pressed={browserFullscreen}
-            aria-label={
-              browserFullscreen
-                ? dictionary.exitBrowserFullscreen
-                : dictionary.enterBrowserFullscreen
-            }
-            title={
-              browserFullscreen
-                ? dictionary.exitBrowserFullscreen
-                : dictionary.enterBrowserFullscreen
-            }
+            aria-label={fullscreenLabel}
+            title={fullscreenLabel}
           >
             {browserFullscreen ? <Shrink className="size-4" /> : <Expand className="size-4" />}
           </Button>
-          <Button variant="outline" onClick={onClear}>
+          <Button variant="ghost" size="sm" onClick={onClear} className="h-8">
             <RotateCcw className="size-4" />
             {dictionary.clear}
           </Button>

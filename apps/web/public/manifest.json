@@ -1,6 +1,6 @@
 {
-  "name": "DevToys",
-  "short_name": "DevToys",
+  "name": "DevToysWeb",
+  "short_name": "DevToysWeb",
   "description": "A focused toolkit for everyday development.",
   "start_url": "/",
   "display": "standalone",

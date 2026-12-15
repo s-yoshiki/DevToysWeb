@@ -1,142 +1,105 @@
+import dynamic from 'next/dynamic';
 import type { ComponentType } from 'react';
-import { Base64ImageWorkspace } from '@/features/base64-image';
-import { BasicAuthWorkspace } from '@/features/basic-auth';
-import { CalculatorWorkspace, ScientificCalculatorWorkspace } from '@/features/calculator';
-import { CameraWorkspace } from '@/features/camera';
-import { CharWidthWorkspace } from '@/features/char-width';
-import { CidrWorkspace } from '@/features/cidr';
-import { ColorWorkspace } from '@/features/color';
-import { ConnectionInfoWorkspace } from '@/features/connection-info';
-import { ConverterWorkspace } from '@/features/converter';
-import { CronWorkspace } from '@/features/cron';
-import { CurlWorkspace } from '@/features/curl';
-import { DateCalcWorkspace } from '@/features/date-calc';
-import { DeviceInfoWorkspace } from '@/features/device-info';
-import { DrawingWorkspace } from '@/features/drawing';
-import { EmojiWorkspace } from '@/features/emoji';
-import { ExifWorkspace } from '@/features/exif';
-import { FancyTextWorkspace } from '@/features/fancy-text';
-import { GeolocationWorkspace } from '@/features/geolocation';
-import { GithubSearchWorkspace } from '@/features/github-search';
-import { GlobWorkspace } from '@/features/glob';
-import { GmailSearchWorkspace } from '@/features/gmail-search';
-import { GoogleSearchWorkspace } from '@/features/google-search';
-import { HeicConvertWorkspace } from '@/features/heic-convert';
-import { HmacWorkspace } from '@/features/hmac';
-import { HttpStatusWorkspace } from '@/features/http-status';
-import { ImageCompressWorkspace } from '@/features/image-compress';
-import { ImageConvertWorkspace } from '@/features/image-convert';
-import { ImageFormatWorkspace } from '@/features/image-format';
-import { InvisibleWorkspace } from '@/features/invisible';
-import { JsRunnerWorkspace } from '@/features/js-runner';
-import { JsonQueryWorkspace } from '@/features/json-query';
-import { JsonTypesWorkspace } from '@/features/json-types';
-import { JwtWorkspace } from '@/features/jwt';
-import { KaomojiWorkspace } from '@/features/kaomoji';
-import { ListUtilsWorkspace } from '@/features/list-utils';
-import { LoremWorkspace } from '@/features/lorem';
-import { MarkdownWorkspace } from '@/features/markdown';
-import { MermaidWorkspace } from '@/features/mermaid';
-import { MojibakeWorkspace } from '@/features/mojibake';
-import { NumberBaseWorkspace } from '@/features/number-base';
-import { OgpCheckWorkspace } from '@/features/ogp-check';
-import { PngTransparentWorkspace } from '@/features/png-transparent';
-import { QrCodeWorkspace } from '@/features/qr-code';
-import { QrScannerWorkspace } from '@/features/qr-scanner';
-import { RegexWorkspace } from '@/features/regex';
-import { SelectorWorkspace } from '@/features/selector';
-import { SeoCheckWorkspace } from '@/features/seo-check';
-import { SiteDiagnosticsWorkspace } from '@/features/site-diagnostics';
-import { StopwatchWorkspace } from '@/features/stopwatch';
-import { StringEscapeWorkspace } from '@/features/string-escape';
-import { SubnetWorkspace } from '@/features/subnet';
-import { SvgWorkspace } from '@/features/svg';
-import { TestDataWorkspace } from '@/features/test-data';
-import { TextAnalyzerWorkspace } from '@/features/text-analyzer';
-import { TextDiffWorkspace } from '@/features/text-diff';
-import { TimeSignalWorkspace } from '@/features/time-signal';
-import { TimerWorkspace } from '@/features/timer';
-import { TimezoneWorkspace } from '@/features/timezone';
-import { UnitConvertWorkspace } from '@/features/unit-convert';
-import { UnixTimeWorkspace } from '@/features/unix-time';
-import { UrlParserWorkspace } from '@/features/url-parser';
-import { UuidWorkspace } from '@/features/uuid';
-import { WhoisWorkspace } from '@/features/whois';
-import { WorldClockWorkspace } from '@/features/world-clock';
-import { XSearchWorkspace } from '@/features/x-search';
-import { BadgeWorkspace } from './badge/badge-workspace';
 import type { WorkspaceKey, WorkspaceProps } from './types';
+
+/*
+ * Each workspace is its own chunk. Importing them eagerly put every tool's code
+ * (and its libraries) into the shared bundle that the home page and every other
+ * tool page had to download. `dynamic` keeps server rendering, so the exported
+ * HTML still contains the tool UI and only the matching chunk is preloaded.
+ */
+const lazy = (load: () => Promise<ComponentType<WorkspaceProps>>) => dynamic(load);
 
 /**
  * Single lookup from a catalog entry's `workspace` discriminator to its
  * interface. Adding a tool means adding a folder and one line here.
  */
 export const workspaces: Record<WorkspaceKey, ComponentType<WorkspaceProps>> = {
-  default: ConverterWorkspace,
-  'base64-image': Base64ImageWorkspace,
-  badge: BadgeWorkspace,
-  'basic-auth': BasicAuthWorkspace,
-  calculator: CalculatorWorkspace,
-  camera: CameraWorkspace,
-  'char-width': CharWidthWorkspace,
-  cidr: CidrWorkspace,
-  color: ColorWorkspace,
-  'connection-info': ConnectionInfoWorkspace,
-  cron: CronWorkspace,
-  'date-calc': DateCalcWorkspace,
-  curl: CurlWorkspace,
-  'device-info': DeviceInfoWorkspace,
-  drawing: DrawingWorkspace,
-  emoji: EmojiWorkspace,
-  exif: ExifWorkspace,
-  'fancy-text': FancyTextWorkspace,
-  geolocation: GeolocationWorkspace,
-  'github-search': GithubSearchWorkspace,
-  glob: GlobWorkspace,
-  'gmail-search': GmailSearchWorkspace,
-  'google-search': GoogleSearchWorkspace,
-  'heic-convert': HeicConvertWorkspace,
-  hmac: HmacWorkspace,
-  'http-status': HttpStatusWorkspace,
-  'image-compress': ImageCompressWorkspace,
-  'image-convert': ImageConvertWorkspace,
-  'image-format': ImageFormatWorkspace,
-  invisible: InvisibleWorkspace,
-  'json-query': JsonQueryWorkspace,
-  'json-types': JsonTypesWorkspace,
-  'js-runner': JsRunnerWorkspace,
-  jwt: JwtWorkspace,
-  kaomoji: KaomojiWorkspace,
-  'list-utils': ListUtilsWorkspace,
-  lorem: LoremWorkspace,
-  markdown: MarkdownWorkspace,
-  mermaid: MermaidWorkspace,
-  mojibake: MojibakeWorkspace,
-  'number-base': NumberBaseWorkspace,
-  'ogp-check': OgpCheckWorkspace,
-  'png-transparent': PngTransparentWorkspace,
-  'qr-code': QrCodeWorkspace,
-  'qr-scanner': QrScannerWorkspace,
-  regex: RegexWorkspace,
-  'scientific-calculator': ScientificCalculatorWorkspace,
-  selector: SelectorWorkspace,
-  'seo-check': SeoCheckWorkspace,
-  'site-diagnostics': SiteDiagnosticsWorkspace,
-  stopwatch: StopwatchWorkspace,
-  'string-escape': StringEscapeWorkspace,
-  subnet: SubnetWorkspace,
-  svg: SvgWorkspace,
-  'test-data': TestDataWorkspace,
-  'text-analyzer': TextAnalyzerWorkspace,
-  'text-diff': TextDiffWorkspace,
-  'time-signal': TimeSignalWorkspace,
-  timer: TimerWorkspace,
-  timezone: TimezoneWorkspace,
-  'unit-convert': UnitConvertWorkspace,
-  'unix-time': UnixTimeWorkspace,
-  'url-parser': UrlParserWorkspace,
-  uuid: UuidWorkspace,
-  whois: WhoisWorkspace,
-  'world-clock': WorldClockWorkspace,
-  'x-search': XSearchWorkspace,
+  default: lazy(() => import('@/features/converter').then((m) => m.ConverterWorkspace)),
+  'base64-image': lazy(() => import('@/features/base64-image').then((m) => m.Base64ImageWorkspace)),
+  badge: lazy(() => import('./badge/badge-workspace').then((m) => m.BadgeWorkspace)),
+  'basic-auth': lazy(() => import('@/features/basic-auth').then((m) => m.BasicAuthWorkspace)),
+  calculator: lazy(() => import('@/features/calculator').then((m) => m.CalculatorWorkspace)),
+  camera: lazy(() => import('@/features/camera').then((m) => m.CameraWorkspace)),
+  'char-width': lazy(() => import('@/features/char-width').then((m) => m.CharWidthWorkspace)),
+  cidr: lazy(() => import('@/features/cidr').then((m) => m.CidrWorkspace)),
+  color: lazy(() => import('@/features/color').then((m) => m.ColorWorkspace)),
+  'connection-info': lazy(() =>
+    import('@/features/connection-info').then((m) => m.ConnectionInfoWorkspace),
+  ),
+  cron: lazy(() => import('@/features/cron').then((m) => m.CronWorkspace)),
+  'date-calc': lazy(() => import('@/features/date-calc').then((m) => m.DateCalcWorkspace)),
+  curl: lazy(() => import('@/features/curl').then((m) => m.CurlWorkspace)),
+  'device-info': lazy(() => import('@/features/device-info').then((m) => m.DeviceInfoWorkspace)),
+  drawing: lazy(() => import('@/features/drawing').then((m) => m.DrawingWorkspace)),
+  emoji: lazy(() => import('@/features/emoji').then((m) => m.EmojiWorkspace)),
+  exif: lazy(() => import('@/features/exif').then((m) => m.ExifWorkspace)),
+  'fancy-text': lazy(() => import('@/features/fancy-text').then((m) => m.FancyTextWorkspace)),
+  geolocation: lazy(() => import('@/features/geolocation').then((m) => m.GeolocationWorkspace)),
+  'github-search': lazy(() =>
+    import('@/features/github-search').then((m) => m.GithubSearchWorkspace),
+  ),
+  glob: lazy(() => import('@/features/glob').then((m) => m.GlobWorkspace)),
+  'gmail-search': lazy(() => import('@/features/gmail-search').then((m) => m.GmailSearchWorkspace)),
+  'google-search': lazy(() =>
+    import('@/features/google-search').then((m) => m.GoogleSearchWorkspace),
+  ),
+  'heic-convert': lazy(() => import('@/features/heic-convert').then((m) => m.HeicConvertWorkspace)),
+  hmac: lazy(() => import('@/features/hmac').then((m) => m.HmacWorkspace)),
+  'http-status': lazy(() => import('@/features/http-status').then((m) => m.HttpStatusWorkspace)),
+  'image-compress': lazy(() =>
+    import('@/features/image-compress').then((m) => m.ImageCompressWorkspace),
+  ),
+  'image-convert': lazy(() =>
+    import('@/features/image-convert').then((m) => m.ImageConvertWorkspace),
+  ),
+  'image-format': lazy(() => import('@/features/image-format').then((m) => m.ImageFormatWorkspace)),
+  invisible: lazy(() => import('@/features/invisible').then((m) => m.InvisibleWorkspace)),
+  'json-query': lazy(() => import('@/features/json-query').then((m) => m.JsonQueryWorkspace)),
+  'json-types': lazy(() => import('@/features/json-types').then((m) => m.JsonTypesWorkspace)),
+  'js-runner': lazy(() => import('@/features/js-runner').then((m) => m.JsRunnerWorkspace)),
+  jwt: lazy(() => import('@/features/jwt').then((m) => m.JwtWorkspace)),
+  kaomoji: lazy(() => import('@/features/kaomoji').then((m) => m.KaomojiWorkspace)),
+  'list-utils': lazy(() => import('@/features/list-utils').then((m) => m.ListUtilsWorkspace)),
+  lorem: lazy(() => import('@/features/lorem').then((m) => m.LoremWorkspace)),
+  markdown: lazy(() => import('@/features/markdown').then((m) => m.MarkdownWorkspace)),
+  mermaid: lazy(() => import('@/features/mermaid').then((m) => m.MermaidWorkspace)),
+  mojibake: lazy(() => import('@/features/mojibake').then((m) => m.MojibakeWorkspace)),
+  'number-base': lazy(() => import('@/features/number-base').then((m) => m.NumberBaseWorkspace)),
+  'ogp-check': lazy(() => import('@/features/ogp-check').then((m) => m.OgpCheckWorkspace)),
+  'png-transparent': lazy(() =>
+    import('@/features/png-transparent').then((m) => m.PngTransparentWorkspace),
+  ),
+  'qr-code': lazy(() => import('@/features/qr-code').then((m) => m.QrCodeWorkspace)),
+  'qr-scanner': lazy(() => import('@/features/qr-scanner').then((m) => m.QrScannerWorkspace)),
+  regex: lazy(() => import('@/features/regex').then((m) => m.RegexWorkspace)),
+  'scientific-calculator': lazy(() =>
+    import('@/features/calculator').then((m) => m.ScientificCalculatorWorkspace),
+  ),
+  selector: lazy(() => import('@/features/selector').then((m) => m.SelectorWorkspace)),
+  'seo-check': lazy(() => import('@/features/seo-check').then((m) => m.SeoCheckWorkspace)),
+  'site-diagnostics': lazy(() =>
+    import('@/features/site-diagnostics').then((m) => m.SiteDiagnosticsWorkspace),
+  ),
+  stopwatch: lazy(() => import('@/features/stopwatch').then((m) => m.StopwatchWorkspace)),
+  'string-escape': lazy(() =>
+    import('@/features/string-escape').then((m) => m.StringEscapeWorkspace),
+  ),
+  subnet: lazy(() => import('@/features/subnet').then((m) => m.SubnetWorkspace)),
+  svg: lazy(() => import('@/features/svg').then((m) => m.SvgWorkspace)),
+  'test-data': lazy(() => import('@/features/test-data').then((m) => m.TestDataWorkspace)),
+  'text-analyzer': lazy(() =>
+    import('@/features/text-analyzer').then((m) => m.TextAnalyzerWorkspace),
+  ),
+  'text-diff': lazy(() => import('@/features/text-diff').then((m) => m.TextDiffWorkspace)),
+  'time-signal': lazy(() => import('@/features/time-signal').then((m) => m.TimeSignalWorkspace)),
+  timer: lazy(() => import('@/features/timer').then((m) => m.TimerWorkspace)),
+  timezone: lazy(() => import('@/features/timezone').then((m) => m.TimezoneWorkspace)),
+  'unit-convert': lazy(() => import('@/features/unit-convert').then((m) => m.UnitConvertWorkspace)),
+  'unix-time': lazy(() => import('@/features/unix-time').then((m) => m.UnixTimeWorkspace)),
+  'url-parser': lazy(() => import('@/features/url-parser').then((m) => m.UrlParserWorkspace)),
+  uuid: lazy(() => import('@/features/uuid').then((m) => m.UuidWorkspace)),
+  whois: lazy(() => import('@/features/whois').then((m) => m.WhoisWorkspace)),
+  'world-clock': lazy(() => import('@/features/world-clock').then((m) => m.WorldClockWorkspace)),
+  'x-search': lazy(() => import('@/features/x-search').then((m) => m.XSearchWorkspace)),
 };
