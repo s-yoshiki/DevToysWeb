@@ -20,22 +20,30 @@ const write = async (file: string, html: string) => {
   await writeFile(join(dist, file), html);
 };
 
-const render = (title: string, tags: ReturnType<typeof headTags>, lang = 'ja') =>
+// Visually hidden rather than `display: none`, so crawlers read it and users never see a flash
+// before React replaces the contents of #root.
+const hidden = (body: string) =>
+  body
+    ? `<div style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">${body}</div>`
+    : '';
+
+const render = (title: string, tags: ReturnType<typeof headTags>, body = '', lang = 'ja') =>
   shell
-    .replace(marker, renderHeadHtml(title, tags))
+    .replace('<!--body-->', () => hidden(body))
+    .replace(marker, () => renderHeadHtml(title, tags))
     .replace('<html lang="ja"', `<html lang="${lang}"`);
 
 const pages = allPages();
 for (const page of pages) {
   await write(
     `${page.url.slice(1)}index.html`,
-    render(page.meta.title, headTags(page.meta, page.jsonLd), page.locale),
+    render(page.meta.title, headTags(page.meta, page.jsonLd), page.body, page.locale),
   );
 }
 
 // `/` is redirected by CloudFront; the file only has to point crawlers at /ja/.
 const root = homePage('ja');
-await write('index.html', render(root.meta.title, headTags(root.meta, root.jsonLd)));
+await write('index.html', render(root.meta.title, headTags(root.meta, root.jsonLd), root.body));
 // Served with a 404 status for every unmatched path; the SPA renders NotFound.
 await write('404.html', render('404', noindexTags()));
 await write('sitemap.xml', sitemapXml());

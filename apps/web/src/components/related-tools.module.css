@@ -1,0 +1,19 @@
+@layer components {
+  .section {
+    margin-top: 1.5rem;
+    padding: 0 1.5rem 1rem;
+  }
+
+  .heading {
+    margin-bottom: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+
+  .grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  }
+}

@@ -193,10 +193,10 @@ export const AppSidebar = () => {
 
             {recent.length > 0 && (
               <section className={styles.section2}>
-                <h2 className={styles.h21}>
+                <p className={styles.h21}>
                   <History className={styles.history1} />
                   {dictionary.recentTools}
-                </h2>
+                </p>
                 <div className={styles.div7}>
                   {recent.slice(0, 5).map((tool) => (
                     <ToolLink key={tool.slug} tool={tool} active={isActive(tool)} />
