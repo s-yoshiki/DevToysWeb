@@ -5,10 +5,21 @@
   A Swiss Army knife for developers for web
 </p>
 <p align="center">
-  <a style="text-decoration:none" href="https://dev-toys-web.vercel.app/" target="_blank">
-    <img src="https://img.shields.io/badge/Website-DevToysWeb-blue" alt="Website" />
+  <a href="https://devtoys.ex-foundry.com/" target="_blank">
+    <img src="https://img.shields.io/badge/Website-devtoys.ex--foundry.com-blue" alt="Website" />
   </a>
 </p>
+
+## Website
+
+ブラウザからそのまま使えます。インストールは不要です。
+
+- 日本語: <https://devtoys.ex-foundry.com/ja/>
+- English: <https://devtoys.ex-foundry.com/en/>
+
+変換・エンコード・フォーマット・生成など、開発でよく使うツールを日英2言語で提供しています。
+入力データの変換はブラウザ内で完結します（DNS・WHOIS・OGP・SEO・JWT検証など、
+ネットワークアクセスが必要なツールのみ API を経由します）。
 
 ## Description
 
@@ -21,7 +32,7 @@
 
 本家の機能に追従しつつも、独自のツールも追加しています。(パスワード生成等)
 
-## Installation
+## Local development
 
 ```
 # init repository
