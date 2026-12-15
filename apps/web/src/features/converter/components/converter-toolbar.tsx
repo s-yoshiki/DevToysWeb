@@ -12,14 +12,14 @@ const DirectionSwitch = ({ converter }: { converter: Converter }) => {
   const [from, to] = converter.formats;
   return (
     <fieldset
-      className="flex rounded-lg border bg-background p-1"
+      className="flex rounded-md border bg-background p-0.5"
       aria-label={t('変換方向', 'Conversion direction')}
     >
       <Button
         size="sm"
         variant={converter.reverse ? 'ghost' : 'default'}
         onClick={() => converter.changeDirection(false)}
-        className="h-7 px-3"
+        className="h-6 px-3 text-xs"
       >
         {from} <ArrowRight className="size-3" /> {to}
       </Button>
@@ -27,7 +27,7 @@ const DirectionSwitch = ({ converter }: { converter: Converter }) => {
         size="sm"
         variant={converter.reverse ? 'default' : 'ghost'}
         onClick={() => converter.changeDirection(true)}
-        className="h-7 px-3"
+        className="h-6 px-3 text-xs"
       >
         {to} <ArrowRight className="size-3" /> {from}
       </Button>
@@ -39,22 +39,19 @@ const DirectionSwitch = ({ converter }: { converter: Converter }) => {
 export const ConverterToolbar = ({ converter }: { converter: Converter }) => {
   const { dictionary } = useLocale();
   const t = useTranslate();
+  // Nothing to show (no direction switch, not a generator): skip the empty band.
+  if (!converter.isGenerator && !converter.supportsReverse) return null;
   return (
-    <CardHeader className="border-b bg-muted/30 py-4">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <CardTitle className="text-sm font-semibold">
-            {converter.isGenerator
-              ? t('生成設定', 'Generator settings')
-              : t('変換ワークスペース', 'Conversion workspace')}
+    <CardHeader className="border-b bg-editor-bar py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {/* The conversion flow lives in the status bar; only generators need a label. */}
+        {converter.isGenerator ? (
+          <CardTitle className="text-xs font-semibold">
+            {t('生成設定', 'Generator settings')}
           </CardTitle>
-          {!converter.isGenerator && (
-            <p className="mt-1 text-xs text-muted-foreground">
-              {converter.inputFormat} <ArrowRight className="mx-1 inline size-3" />{' '}
-              {converter.outputFormat}
-            </p>
-          )}
-        </div>
+        ) : (
+          <span />
+        )}
         <div className="flex flex-wrap items-center gap-2">
           {converter.supportsReverse && <DirectionSwitch converter={converter} />}
           {converter.isGenerator && (

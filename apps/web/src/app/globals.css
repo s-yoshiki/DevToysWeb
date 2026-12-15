@@ -58,6 +58,10 @@
   /* Single source of truth for the sticky header, shared by the sidebar's
      offset and height so the two can never drift apart. */
   --header-height: 3.5rem;
+
+  /* IDE-style workspace chrome (ADR 0005). */
+  --editor-bar: #f1f3f7;
+  --editor-status: #eceff5;
 }
 
 .dark {
@@ -72,6 +76,9 @@
   --accent-hover: #93a9ff;
   --accent-subtle: #1c2440;
   --accent-contrast: #0f1116;
+
+  --editor-bar: #1b1f27;
+  --editor-status: #141720;
 
   --shadow-sm: 0 1px 2px #00000066;
   --shadow: 0 4px 16px #00000073;
@@ -110,6 +117,8 @@
   --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-editor-bar: var(--editor-bar);
+  --color-editor-status: var(--editor-status);
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -202,4 +211,11 @@ html[data-maximized] [data-workspace-shell] {
     transition-duration: 0.01ms !important;
     /* see above */
   }
+}
+
+/* Workspaces compose their own cards; inside the workspace frame they read as
+   flat editor panels (ADR 0005) without editing every workspace. */
+[data-workspace-shell] [data-slot='card'] {
+  border-radius: var(--radius-md);
+  box-shadow: none;
 }

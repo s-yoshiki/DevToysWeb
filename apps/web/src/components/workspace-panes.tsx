@@ -40,8 +40,8 @@ export const PaneHeader = ({
   title: React.ReactNode;
   actions?: React.ReactNode;
 }) => (
-  <div className="flex h-11 items-center justify-between gap-3 border-b border-border px-5">
-    <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+  <div className="flex h-9 items-center justify-between gap-3 border-b border-border bg-editor-bar px-3">
+    <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-foreground">
       {title}
     </span>
     {actions}
@@ -65,7 +65,7 @@ export const CodeArea = ({
 /** Inline failure notice used above or between panes. */
 export const ErrorBanner = ({ title, message }: { title?: string; message: string }) => (
   <div
-    className="flex items-start gap-2 border-b border-destructive/30 bg-destructive/10 px-5 py-3 text-sm text-destructive"
+    className="flex items-start gap-2 border-b border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
     role="alert"
   >
     <CircleAlert className="mt-0.5 size-4 shrink-0" />
