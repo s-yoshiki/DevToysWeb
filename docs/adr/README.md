@@ -8,11 +8,12 @@
 - 新しい判断は実装と同じPRで追加し、コード・workflow・ドキュメントの変更理由を残す。
 - PRとActionsの検証入口はルートの pnpm verify とする。
 
-| ID                                     | Decision                                   | Status   |
-| -------------------------------------- | ------------------------------------------ | -------- |
-| [0001](0001-repository-conventions.md) | ex-foundry リポジトリ規約                  | Accepted |
-| [0003](0003-oxlint-oxfmt-toolchain.md) | Oxlint と Oxfmt を lint / formatter に使う | Accepted |
-| [0004](0004-verify-without-build.md)   | verify から独立した build 検証を除外する   | Accepted |
-| [0005](0005-ide-style-workspace.md)    | ツール画面を IDE 風のワークスペースにする  | Accepted |
+| ID                                     | Decision                                           | Status   |
+| -------------------------------------- | -------------------------------------------------- | -------- |
+| [0001](0001-repository-conventions.md) | ex-foundry リポジトリ規約                          | Accepted |
+| [0003](0003-oxlint-oxfmt-toolchain.md) | Oxlint と Oxfmt を lint / formatter に使う         | Accepted |
+| [0004](0004-verify-without-build.md)   | verify から独立した build 検証を除外する           | Accepted |
+| [0005](0005-ide-style-workspace.md)    | ツール画面を IDE 風のワークスペースにする          | Accepted |
+| [0006](0006-css-modules-base-ui.md)    | Tailwind を廃止し CSS Modules + Base UI に移行する | Proposed |
 
 テンプレート: [template.md](template.md)
