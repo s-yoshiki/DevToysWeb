@@ -8,6 +8,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { type Coords, useGeolocation } from '../hooks/use-geolocation';
+import styles from './geolocation-workspace.module.css';
 
 const errorMessages: Record<string, { ja: string; en: string }> = {
   'no-api': {
@@ -60,14 +61,14 @@ export const GeolocationWorkspace = ({ tool }: WorkspaceProps) => {
   return (
     <WorkspaceShell tool={tool} onClear={geo.clear}>
       <Card>
-        <CardContent className="space-y-5 p-5">
-          <div className="flex flex-wrap gap-3">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
             <Button onClick={geo.locate} disabled={geo.status === 'loading'}>
-              <Crosshair className="size-4" />
+              <Crosshair className={styles.crosshair1} />
               {t('現在地を取得', 'Get my location')}
             </Button>
             <Button variant="outline" onClick={geo.toggleWatch}>
-              <MapPin className="size-4" />
+              <MapPin className={styles.crosshair1} />
               {geo.watching
                 ? t('追跡を停止', 'Stop watching')
                 : t('継続的に追跡', 'Watch position')}
@@ -75,7 +76,7 @@ export const GeolocationWorkspace = ({ tool }: WorkspaceProps) => {
           </div>
 
           {geo.status === 'error' && (
-            <p className="text-sm text-destructive">
+            <p className={styles.p1}>
               {t(
                 errorMessages[geo.errorCode]?.ja ?? errorMessages.unknown.ja,
                 errorMessages[geo.errorCode]?.en ?? errorMessages.unknown.en,
@@ -84,23 +85,20 @@ export const GeolocationWorkspace = ({ tool }: WorkspaceProps) => {
           )}
 
           {geo.status === 'loading' && !geo.coords && (
-            <p className="text-sm text-muted-foreground">{t('取得中…', 'Locating…')}</p>
+            <p className={styles.p2}>{t('取得中…', 'Locating…')}</p>
           )}
 
           {geo.coords && (
-            <div className="space-y-4">
-              <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            <div className={styles.div2}>
+              <dl className={styles.dl1}>
                 {rows(geo.coords).map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex items-center justify-between gap-3 border-b border-border pb-2"
-                  >
-                    <dt className="text-sm text-muted-foreground">{row.label}</dt>
-                    <dd className="font-mono text-sm">{row.value}</dd>
+                  <div key={row.label} className={styles.div3}>
+                    <dt className={styles.p2}>{row.label}</dt>
+                    <dd className={styles.dd1}>{row.value}</dd>
                   </div>
                 ))}
               </dl>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className={styles.div4}>
                 <CopyButton value={`${geo.coords.latitude}, ${geo.coords.longitude}`} />
                 <Button
                   variant="ghost"
@@ -108,7 +106,7 @@ export const GeolocationWorkspace = ({ tool }: WorkspaceProps) => {
                   nativeButton={false}
                   render={<a href={mapUrl} target="_blank" rel="noreferrer" />}
                 >
-                  <ExternalLink className="size-4" />
+                  <ExternalLink className={styles.crosshair1} />
                   {t('地図で開く', 'Open in map')}
                 </Button>
               </div>

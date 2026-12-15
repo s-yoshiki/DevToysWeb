@@ -1,0 +1,182 @@
+@layer components {
+  .sheetPrimitiveBackdrop1 {
+    position: fixed;
+    inset: 0px;
+    z-index: 50;
+    background-color: color-mix(in srgb, #000 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 10%, transparent);
+    }
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
+  }
+  .sheetPrimitiveBackdrop1[data-ending-style] {
+    opacity: 0%;
+  }
+  .sheetPrimitiveBackdrop1[data-starting-style] {
+    opacity: 0%;
+  }
+  @supports (backdrop-filter: var(--tw)) {
+    .sheetPrimitiveBackdrop1 {
+      --tw-backdrop-blur: blur(var(--blur-xs));
+      -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,)
+        var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,)
+        var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,)
+        var(--tw-backdrop-sepia,);
+      backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,)
+        var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,)
+        var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,)
+        var(--tw-backdrop-sepia,);
+    }
+  }
+  .sheetPrimitivePopup1 {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4);
+    background-color: var(--popover);
+    background-clip: padding-box;
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--popover-foreground);
+    --tw-shadow:
+      0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+      0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+      var(--tw-ring-shadow), var(--tw-shadow);
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform,
+      translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display,
+      content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+    --tw-ease: var(--ease-in-out);
+    transition-timing-function: var(--ease-in-out);
+  }
+  .sheetPrimitivePopup1[data-ending-style] {
+    opacity: 0%;
+  }
+  .sheetPrimitivePopup1[data-starting-style] {
+    opacity: 0%;
+  }
+  .sheetPrimitivePopup1[data-side='bottom'] {
+    inset-inline: 0px;
+    bottom: 0px;
+    height: auto;
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .sheetPrimitivePopup1[data-side='bottom'][data-ending-style] {
+    --tw-translate-y: 2.5rem;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .sheetPrimitivePopup1[data-side='bottom'][data-starting-style] {
+    --tw-translate-y: 2.5rem;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .sheetPrimitivePopup1[data-side='left'] {
+    inset-block: 0px;
+    left: 0px;
+    height: 100%;
+    width: calc(3 / 4 * 100%);
+    border-right-style: var(--tw-border-style);
+    border-right-width: 1px;
+  }
+  .sheetPrimitivePopup1[data-side='left'][data-ending-style] {
+    --tw-translate-x: -2.5rem;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .sheetPrimitivePopup1[data-side='left'][data-starting-style] {
+    --tw-translate-x: -2.5rem;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .sheetPrimitivePopup1[data-side='right'] {
+    inset-block: 0px;
+    right: 0px;
+    height: 100%;
+    width: calc(3 / 4 * 100%);
+    border-left-style: var(--tw-border-style);
+    border-left-width: 1px;
+  }
+  .sheetPrimitivePopup1[data-side='right'][data-ending-style] {
+    --tw-translate-x: 2.5rem;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .sheetPrimitivePopup1[data-side='right'][data-starting-style] {
+    --tw-translate-x: 2.5rem;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .sheetPrimitivePopup1[data-side='top'] {
+    inset-inline: 0px;
+    top: 0px;
+    height: auto;
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .sheetPrimitivePopup1[data-side='top'][data-ending-style] {
+    --tw-translate-y: -2.5rem;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .sheetPrimitivePopup1[data-side='top'][data-starting-style] {
+    --tw-translate-y: -2.5rem;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  @media (width >= 40rem) {
+    .sheetPrimitivePopup1[data-side='left'] {
+      max-width: var(--container-sm);
+    }
+    .sheetPrimitivePopup1[data-side='right'] {
+      max-width: var(--container-sm);
+    }
+  }
+  .button1 {
+    position: absolute;
+    top: calc(var(--spacing) * 3);
+    right: calc(var(--spacing) * 3);
+  }
+  .span1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  .div1 {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 0.5);
+    padding: calc(var(--spacing) * 4);
+  }
+  .div2 {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 2);
+    padding: calc(var(--spacing) * 4);
+  }
+  .sheetPrimitiveTitle1 {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+  }
+  .sheetPrimitiveDescription1 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--muted-foreground);
+  }
+}

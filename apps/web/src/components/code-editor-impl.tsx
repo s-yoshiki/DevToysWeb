@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes';
 import { useEffect, useRef } from 'react';
 import { cn } from '@/libs/utils';
 import type { CodeEditorProps } from './code-editor-types';
+import styles from './code-editor-impl.module.css';
 
 /*
  * Self-hosted Monaco. `output: 'export'` ships to CloudFront under a strict CSP,
@@ -104,7 +105,7 @@ const CodeEditorImpl = ({
   }, [ariaLabel]);
 
   return (
-    <div className={cn('min-h-0 flex-1', className)}>
+    <div className={cn(styles.div1, className)}>
       <Editor
         language={language}
         value={value}
@@ -112,7 +113,7 @@ const CodeEditorImpl = ({
         onMount={handleMount}
         theme={resolvedTheme === 'dark' ? 'devtoys-dark' : 'devtoys-light'}
         height="100%"
-        loading={<div className="size-full bg-transparent" />}
+        loading={<div className={styles.div2} />}
         options={{
           readOnly,
           placeholder,

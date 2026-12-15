@@ -40,6 +40,7 @@ import {
 } from '../functions/kaomoji-parts';
 import { type KaomojiMode, useKaomoji } from '../hooks/use-kaomoji';
 import { useKaomojiGrid } from '../hooks/use-kaomoji-grid';
+import styles from './kaomoji-workspace.module.css';
 
 const categoryLabel = (
   category: KaomojiCategory | 'all',
@@ -63,19 +64,12 @@ const categoryLabel = (
 };
 
 const OutputRow = ({ label, value }: { label: string; value: string }) => (
-  <div className="border-b last:border-b-0">
-    <div className="flex h-10 items-center justify-between gap-3 px-4">
-      <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-        {label}
-      </span>
+  <div className={styles.div1}>
+    <div className={styles.div2}>
+      <span className={styles.span1}>{label}</span>
       <CopyButton value={value} />
     </div>
-    <Textarea
-      readOnly
-      value={value}
-      aria-label={label}
-      className="min-h-14 resize-none rounded-none border-x-0 border-b-0 bg-muted/15 px-4 py-3 font-mono text-xs shadow-none focus-visible:ring-0"
-    />
+    <Textarea readOnly value={value} aria-label={label} className={styles.textarea1} />
   </div>
 );
 
@@ -124,16 +118,14 @@ const KaomojiTile = ({
       tabIndex={focused ? 0 : -1}
       onFocus={() => onFocus(index)}
       onClick={() => onPick(item)}
-      className={`relative flex min-h-20 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border p-2 text-center transition-colors hover:border-primary/60 hover:bg-accent/60 ${span} ${selected ? 'border-primary bg-accent' : 'border-border/70 bg-background'}`}
+      className={`${styles.button1} ${span} ${selected ? styles.button2 : styles.button3}`}
       title={item.name[locale]}
     >
-      <span className={`max-w-full whitespace-nowrap leading-none ${font}`}>{item.kaomoji}</span>
-      <span className="max-w-full truncate text-[11px] text-muted-foreground">
-        {item.name[locale]}
-      </span>
+      <span className={`${styles.span2} ${font}`}>{item.kaomoji}</span>
+      <span className={styles.span3}>{item.name[locale]}</span>
       {copied && (
-        <span className="absolute inset-0 flex items-center justify-center gap-1 bg-primary/90 text-xs font-medium text-primary-foreground">
-          <Check className="size-3.5" />
+        <span className={styles.span4}>
+          <Check className={styles.check1} />
           {copiedLabel}
         </span>
       )}
@@ -158,10 +150,10 @@ const PartSelect = <Part extends PairPart | SinglePart>({
 }) => {
   const active = parts.find((part) => part.id === value) ?? parts[0];
   return (
-    <div className="space-y-2">
+    <div className={styles.div3}>
       <Label htmlFor={id}>{label}</Label>
       <Select value={value} onValueChange={(next) => next && onChange(next)}>
-        <SelectTrigger id={id} className="w-full">
+        <SelectTrigger id={id} className={styles.selectTrigger1}>
           <SelectValue>{active.label[locale]}</SelectValue>
         </SelectTrigger>
         <SelectContent>
@@ -198,11 +190,11 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
        * leave the sticky selection panel below pinned to a box that never
        * scrolls — that is, not sticky at all.
        */}
-      <Card className="overflow-clip border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="flex items-center gap-2 text-sm font-medium">
-              <Smile className="size-4 text-primary" />
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div4}>
+            <CardTitle className={styles.cardTitle1}>
+              <Smile className={styles.smile1} />
               {t('顔文字ツール', 'Kaomoji toolkit')}
             </CardTitle>
             <SegmentedControl
@@ -220,27 +212,27 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
            * the outputs are not stranded behind 250 tiles. From `lg` it becomes
            * two columns with the selection pinned beside the scrolling grid.
            */
-          <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <CardContent className="order-1 min-w-0 space-y-4 p-5 pb-0 lg:col-start-1 lg:row-start-1 lg:border-r">
-              <div className="space-y-2">
+          <div className={styles.div5}>
+            <CardContent className={styles.cardContent1}>
+              <div className={styles.div3}>
                 <Label htmlFor={`${fieldId}-kaomoji-search`}>
                   {t('名前・キーワード・顔文字で検索', 'Search by name, keyword, or kaomoji')}
                 </Label>
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <div className={styles.div6}>
+                  <Search className={styles.search1} />
                   <Input
                     id={`${fieldId}-kaomoji-search`}
                     value={kaomoji.query}
                     onChange={(event) => kaomoji.setQuery(event.target.value)}
                     placeholder={t('例：泣く、ネコ、shrug', 'e.g. cry, cat, shrug')}
-                    className="pl-8"
+                    className={styles.input1}
                   />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <p className="text-sm font-medium">{t('カテゴリ', 'Category')}</p>
-                <div className="flex flex-wrap gap-1.5">
+              <div className={styles.div3}>
+                <p className={styles.p1}>{t('カテゴリ', 'Category')}</p>
+                <div className={styles.div7}>
                   {kaomojiCategories.map((category) => {
                     const count = kaomoji.counts.get(category) ?? 0;
                     const active = category === kaomoji.category;
@@ -251,27 +243,17 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
                         aria-pressed={active}
                         disabled={count === 0 && !active}
                         onClick={() => kaomoji.setCategory(category)}
-                        className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-                          active
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'border-border/70 bg-background hover:border-primary/60 hover:bg-accent/60'
-                        }`}
+                        className={`${styles.button4} ${active ? styles.button5 : styles.button6}`}
                       >
                         {categoryLabel(category, t)}
-                        <span
-                          className={
-                            active ? 'text-primary-foreground/70' : 'text-muted-foreground'
-                          }
-                        >
-                          {count}
-                        </span>
+                        <span className={active ? styles.span5 : styles.span6}>{count}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              <p className="text-xs text-muted-foreground">
+              <p className={styles.p2}>
                 {t(
                   'タイルをクリックするとコピーします。矢印キーで移動できます。',
                   'Click a tile to copy it. Arrow keys move around the grid.',
@@ -280,21 +262,16 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
             </CardContent>
 
             {/* Arrow keys are routed here and delegated to the focusable tiles inside. */}
-            <CardContent
-              className="order-3 min-w-0 space-y-5 p-5 pt-4 lg:col-start-1 lg:row-start-2 lg:border-r"
-              onKeyDown={grid.onKeyDown}
-            >
+            <CardContent className={styles.cardContent2} onKeyDown={grid.onKeyDown}>
               {kaomoji.groups.map((group) => (
-                <section key={group.category} className="space-y-2">
+                <section key={group.category} className={styles.div3}>
                   {kaomoji.category === 'all' && (
-                    <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                    <h2 className={styles.span1}>
                       {categoryLabel(group.category, t)}
-                      <span className="ml-2 font-normal normal-case tracking-normal">
-                        {group.entries.length}
-                      </span>
+                      <span className={styles.span7}>{group.entries.length}</span>
                     </h2>
                   )}
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+                  <div className={styles.div8}>
                     {group.entries.map((item, index) => (
                       <KaomojiTile
                         key={`${item.category}-${item.kaomoji}`}
@@ -314,7 +291,7 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
                 </section>
               ))}
               {kaomoji.results.length === 0 && (
-                <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
+                <p className={styles.p3}>
                   {t(
                     '一致する顔文字がありません。検索語やカテゴリを変えてください。',
                     'No matching kaomoji. Try another query or category.',
@@ -323,16 +300,14 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
               )}
             </CardContent>
 
-            <div className="order-2 min-w-0 border-t bg-muted/10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:border-t-0 lg:sticky lg:top-4">
-              <div className="border-b px-5 py-4">
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                  {t('選択中', 'Selected')}
-                </p>
-                <div className="mt-4 space-y-2">
-                  <p className="break-all text-2xl leading-snug">{kaomoji.selected.kaomoji}</p>
-                  <div className="min-w-0">
-                    <p className="truncate font-medium">{kaomoji.selected.name[locale]}</p>
-                    <div className="mt-1 flex flex-wrap gap-1">
+            <div className={styles.div9}>
+              <div className={styles.div10}>
+                <p className={styles.span1}>{t('選択中', 'Selected')}</p>
+                <div className={styles.div11}>
+                  <p className={styles.p4}>{kaomoji.selected.kaomoji}</p>
+                  <div className={styles.div12}>
+                    <p className={styles.p5}>{kaomoji.selected.name[locale]}</p>
+                    <div className={styles.div13}>
                       <Badge variant="outline">{categoryLabel(kaomoji.selected.category, t)}</Badge>
                       <Badge variant="secondary">
                         {Array.from(kaomoji.selected.kaomoji).length} {t('文字', 'chars')}
@@ -340,7 +315,7 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
                     </div>
                   </div>
                 </div>
-                <p className="mt-4 text-xs leading-5 text-muted-foreground">
+                <p className={styles.p6}>
                   {t(
                     '顔文字は通常の文字の並びです。表示が崩れる場合はエスケープした出力を使ってください。',
                     'Kaomoji are ordinary character sequences. Use an escaped output when the raw text does not survive transport.',
@@ -362,9 +337,9 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
             </div>
           </div>
         ) : (
-          <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <CardContent className="min-w-0 space-y-5 p-5 lg:border-r">
-              <div className="grid gap-4 sm:grid-cols-2">
+          <div className={styles.div14}>
+            <CardContent className={styles.cardContent3}>
+              <div className={styles.div15}>
                 <PartSelect
                   id={`${fieldId}-kaomoji-eyes`}
                   label={t('目', 'Eyes')}
@@ -408,11 +383,11 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
               </div>
 
               <Button variant="outline" onClick={kaomoji.randomize}>
-                <Dices className="size-4" />
+                <Dices className={styles.dices1} />
                 {t('ランダムに組み立てる', 'Randomise the parts')}
               </Button>
 
-              <p className="text-xs leading-5 text-muted-foreground">
+              <p className={styles.p7}>
                 {t(
                   'パーツは内側から順に、目・口・目を括弧で囲み、その外側に腕と飾りを付けて組み立てます。',
                   'Parts nest outward: eyes and mouth sit inside the outline, then the arms and decoration wrap around it.',
@@ -420,16 +395,14 @@ export const KaomojiWorkspace = ({ tool }: WorkspaceProps) => {
               </p>
             </CardContent>
 
-            <div className="min-w-0 border-t bg-muted/10 lg:border-t-0">
-              <div className="border-b px-5 py-4">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                    {t('組み立て結果', 'Built kaomoji')}
-                  </p>
+            <div className={styles.div16}>
+              <div className={styles.div10}>
+                <div className={styles.div17}>
+                  <p className={styles.span1}>{t('組み立て結果', 'Built kaomoji')}</p>
                   <CopyButton value={kaomoji.built} />
                 </div>
-                <p className="mt-4 min-h-12 break-all text-2xl leading-snug">{kaomoji.built}</p>
-                <Badge variant="secondary" className="mt-2">
+                <p className={styles.p8}>{kaomoji.built}</p>
+                <Badge variant="secondary" className={styles.badge1}>
                   {Array.from(kaomoji.built).length} {t('文字', 'chars')}
                 </Badge>
               </div>

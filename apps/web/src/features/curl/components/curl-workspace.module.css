@@ -1,0 +1,24 @@
+@layer utilities {
+  :where(.div1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .card1 {
+    overflow: hidden;
+  }
+  .cardContent1 {
+    padding: 0px;
+  }
+  .paneGrid1 {
+    min-height: 32rem;
+  }
+  .codeEditor1 {
+    min-height: calc(var(--spacing) * 64);
+  }
+  .p1 {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--muted-foreground);
+  }
+}

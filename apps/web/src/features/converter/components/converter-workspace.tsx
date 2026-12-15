@@ -12,6 +12,7 @@ import { useConverter } from '../hooks/use-converter';
 import { GeneratorOptions } from './converter-options';
 import { InputPane, OutputPane } from './converter-panes';
 import { ConverterToolbar } from './converter-toolbar';
+import styles from './converter-workspace.module.css';
 
 /**
  * Default workspace: a single text input transformed into a single text output,
@@ -25,9 +26,9 @@ export const ConverterWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={converter.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
+      <Card className={styles.card1}>
         <ConverterToolbar converter={converter} />
-        <CardContent className="p-0">
+        <CardContent className={styles.cardContent1}>
           {converter.isGenerator && (
             <GeneratorOptions converter={converter} withLength={tool.slug === 'password'} />
           )}
@@ -37,7 +38,7 @@ export const ConverterWorkspace = ({ tool }: WorkspaceProps) => {
               message={converter.error}
             />
           )}
-          <div className={`grid min-h-[470px] ${converter.isGenerator ? '' : 'lg:grid-cols-2'}`}>
+          <div className={`${styles.div1} ${converter.isGenerator ? '' : styles.div2}`}>
             {!converter.isGenerator && (
               <InputPane converter={converter} onCursorChange={setCursor} />
             )}

@@ -75,8 +75,9 @@ secret material, or server-side trust boundaries in the API.
 - Routes must remain compatible with static output and `trailingSlash: true`.
 - Imports within `apps/web` may use the `@/` alias.
 - Follow the existing Oxlint / Oxfmt style: two spaces, single quotes, no semicolons, 100 columns.
-- Use the existing shadcn/Base UI components and Tailwind tokens before adding dependencies
-  or custom primitives.
+- Style with CSS Modules (`*.module.css` next to the component) and the CSS variables in
+  `apps/web/src/app/globals.css`; use the Base UI wrappers in `components/ui/` before adding
+  dependencies or custom primitives. Tailwind is not used (ADR 0006).
 - User-facing shared text must be supplied in both Japanese and English.
 - Network diagnostics must retain SSRF protections in `apps/api/src/network.ts`.
 - Never deploy, bootstrap CDK, change cloud resources, or add secrets unless explicitly asked.

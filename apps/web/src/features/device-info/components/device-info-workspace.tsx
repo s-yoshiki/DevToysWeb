@@ -6,6 +6,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useDeviceInfo } from '../hooks/use-device-info';
+import styles from './device-info-workspace.module.css';
 
 export const DeviceInfoWorkspace = ({ tool }: WorkspaceProps) => {
   const t = useTranslate();
@@ -16,28 +17,21 @@ export const DeviceInfoWorkspace = ({ tool }: WorkspaceProps) => {
     <WorkspaceShell tool={tool} onClear={() => {}}>
       {groups.length === 0 ? (
         <Card>
-          <CardContent className="p-5 text-sm text-muted-foreground">
-            {t('読み込み中…', 'Loading…')}
-          </CardContent>
+          <CardContent className={styles.cardContent1}>{t('読み込み中…', 'Loading…')}</CardContent>
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className={styles.div1}>
           {groups.map((group) => (
             <Card key={group.title.en}>
-              <CardHeader className="border-b border-border py-3">
-                <CardTitle className="text-sm">{group.title[locale]}</CardTitle>
+              <CardHeader className={styles.cardHeader1}>
+                <CardTitle className={styles.cardTitle1}>{group.title[locale]}</CardTitle>
               </CardHeader>
-              <CardContent className="p-0">
+              <CardContent className={styles.cardContent2}>
                 <dl>
                   {group.rows.map((row) => (
-                    <div
-                      key={row.label.en}
-                      className="flex items-start justify-between gap-4 border-b border-border px-5 py-2.5 last:border-b-0"
-                    >
-                      <dt className="shrink-0 text-sm text-muted-foreground">
-                        {row.label[locale]}
-                      </dt>
-                      <dd className="break-all text-right font-mono text-sm">{row.value}</dd>
+                    <div key={row.label.en} className={styles.div2}>
+                      <dt className={styles.dt1}>{row.label[locale]}</dt>
+                      <dd className={styles.dd1}>{row.value}</dd>
                     </div>
                   ))}
                 </dl>

@@ -6,6 +6,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useTextDiff } from '../hooks/use-text-diff';
+import styles from './text-diff-workspace.module.css';
 
 export const TextDiffWorkspace = ({ tool }: WorkspaceProps) => {
   const t = useTranslate();
@@ -13,9 +14,9 @@ export const TextDiffWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={diff.clear}>
-      <div className="space-y-4">
-        <Card className="overflow-hidden">
-          <CardContent className="p-0">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardContent className={styles.cardContent1}>
             <PaneGrid>
               <Pane>
                 <PaneHeader title={t('変更前', 'Before')} />
@@ -23,41 +24,35 @@ export const TextDiffWorkspace = ({ tool }: WorkspaceProps) => {
                   value={diff.before}
                   onChange={(event) => diff.setBefore(event.target.value)}
                   aria-label={t('変更前', 'Before')}
-                  className="min-h-64"
+                  className={styles.codeArea1}
                 />
               </Pane>
-              <Pane variant="result" className="bg-transparent">
+              <Pane variant="result" className={styles.pane1}>
                 <PaneHeader title={t('変更後', 'After')} />
                 <CodeArea
                   value={diff.after}
                   onChange={(event) => diff.setAfter(event.target.value)}
                   aria-label={t('変更後', 'After')}
-                  className="min-h-64"
+                  className={styles.codeArea1}
                 />
               </Pane>
             </PaneGrid>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-5">
-            <div className="mb-4 text-sm text-muted-foreground">
+          <CardContent className={styles.cardContent2}>
+            <div className={styles.div2}>
               {t(
                 `${diff.additions}件の追加、${diff.deletions}件の削除`,
                 `${diff.additions} additions, ${diff.deletions} deletions`,
               )}
             </div>
-            <pre className="whitespace-pre-wrap break-words rounded-xl border border-border bg-muted/40 p-5 font-mono text-sm">
+            <pre className={styles.pre1}>
               {diff.changes.map((part, index) => (
                 <span
                   // diff parts have no identity beyond their position
                   key={`${index}-${part.value}`}
-                  className={
-                    part.added
-                      ? 'bg-success/25 text-foreground underline decoration-success decoration-2'
-                      : part.removed
-                        ? 'bg-destructive/25 text-foreground line-through decoration-destructive decoration-2'
-                        : ''
-                  }
+                  className={part.added ? styles.span1 : part.removed ? styles.span2 : ''}
                 >
                   {part.value}
                 </span>

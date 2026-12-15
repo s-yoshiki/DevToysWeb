@@ -14,6 +14,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import type { NamedUuidVersion, NamespacePreset, UuidVersion } from '../functions/uuid';
 import { useUuid } from '../hooks/use-uuid';
+import styles from './uuid-workspace.module.css';
 
 export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -23,22 +24,22 @@ export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={uuid.clear}>
-      <div className="space-y-4">
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardHeader className="border-b bg-muted/30 py-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <CardTitle className="text-sm font-medium">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardHeader className={styles.cardHeader1}>
+            <div className={styles.div2}>
+              <CardTitle className={styles.cardTitle1}>
                 {t('生成設定', 'Generator settings')}
               </CardTitle>
               <Button size="sm" onClick={uuid.regenerate}>
-                <RefreshCw className="size-4" />
+                <RefreshCw className={styles.refreshCw1} />
                 {t('再生成', 'Regenerate')}
               </Button>
             </div>
           </CardHeader>
-          <CardContent className="p-0">
-            <div className="grid gap-5 border-b bg-muted/20 p-5 sm:grid-cols-2">
-              <div className="space-y-2 sm:col-span-2">
+          <CardContent className={styles.cardContent1}>
+            <div className={styles.div3}>
+              <div className={styles.div4}>
                 <Label>{t('形式', 'Format')}</Label>
                 <SegmentedControl<UuidVersion>
                   value={uuid.version}
@@ -53,9 +54,9 @@ export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
                     { value: 'max', label: 'Max' },
                   ]}
                 />
-                <p className="text-xs text-muted-foreground">{versionHint(uuid.version, t)}</p>
+                <p className={styles.p1}>{versionHint(uuid.version, t)}</p>
               </div>
-              <div className="space-y-2">
+              <div className={styles.div5}>
                 <Label htmlFor={`${fieldId}-uuid-count`}>{t('個数', 'Count')}</Label>
                 <Input
                   id={`${fieldId}-uuid-count`}
@@ -66,7 +67,7 @@ export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
                   onChange={(event) => uuid.changeCount(Number(event.target.value))}
                 />
               </div>
-              <div className="flex flex-col justify-end gap-3 pb-1">
+              <div className={styles.div6}>
                 <ToggleRow
                   id={`${fieldId}-uuid-uppercase`}
                   label={t('大文字', 'Uppercase')}
@@ -83,22 +84,17 @@ export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
                 )}
               </div>
             </div>
-            <div className="flex h-11 items-center justify-between border-b px-5">
-              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            <div className={styles.div7}>
+              <span className={styles.span1}>
                 {dictionary.output}
-                <span className="ml-2 font-mono normal-case tracking-normal text-muted-foreground/70">
-                  {uuid.list.length}
-                </span>
+                <span className={styles.span2}>{uuid.list.length}</span>
               </span>
               <CopyButton value={uuid.output} />
             </div>
-            <ul className="max-h-[420px] divide-y divide-border/60 overflow-auto bg-muted/10">
+            <ul className={styles.ul1}>
               {uuid.list.map((item) => (
-                <li
-                  key={item.key}
-                  className="flex items-center justify-between gap-3 px-5 py-2 font-mono text-sm"
-                >
-                  <span className="truncate">{item.value}</span>
+                <li key={item.key} className={styles.li1}>
+                  <span className={styles.span3}>{item.value}</span>
                   <CopyButton value={item.value} />
                 </li>
               ))}
@@ -106,15 +102,15 @@ export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
           </CardContent>
         </Card>
 
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardHeader className="border-b bg-muted/30 py-4">
-            <CardTitle className="text-sm font-medium">
+        <Card className={styles.card1}>
+          <CardHeader className={styles.cardHeader1}>
+            <CardTitle className={styles.cardTitle1}>
               {t('名前ベース (v3・v5)', 'Name-based (v3 & v5)')}
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-5 p-5">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
+          <CardContent className={styles.cardContent2}>
+            <div className={styles.div8}>
+              <div className={styles.div5}>
                 <Label>{t('バージョン', 'Version')}</Label>
                 <SegmentedControl<NamedUuidVersion>
                   value={uuid.namedVersion}
@@ -126,7 +122,7 @@ export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
                   ]}
                 />
               </div>
-              <div className="space-y-2">
+              <div className={styles.div5}>
                 <Label>{t('名前空間', 'Namespace')}</Label>
                 <SegmentedControl<NamespacePreset>
                   value={uuid.preset}
@@ -143,7 +139,7 @@ export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
               </div>
             </div>
             {uuid.preset === 'custom' && (
-              <div className="space-y-2">
+              <div className={styles.div5}>
                 <Label htmlFor={`${fieldId}-uuid-namespace`}>
                   {t('名前空間 UUID', 'Namespace UUID')}
                 </Label>
@@ -151,28 +147,28 @@ export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
                   id={`${fieldId}-uuid-namespace`}
                   value={uuid.customNamespace}
                   onChange={(event) => uuid.setCustomNamespace(event.target.value)}
-                  className="font-mono"
+                  className={styles.input1}
                   placeholder="6ba7b810-9dad-11d1-80b4-00c04fd430c8"
                 />
               </div>
             )}
-            <div className="space-y-2">
+            <div className={styles.div5}>
               <Label htmlFor={`${fieldId}-uuid-name`}>{t('名前', 'Name')}</Label>
               <Input
                 id={`${fieldId}-uuid-name`}
                 value={uuid.name}
                 onChange={(event) => uuid.setName(event.target.value)}
-                className="font-mono"
+                className={styles.input1}
                 placeholder="https://example.com"
               />
             </div>
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-4 py-3">
+            <div className={styles.div9}>
               {uuid.namedResult.error ? (
-                <span className="font-mono text-sm text-destructive">
+                <span className={styles.span4}>
                   {t('名前空間 UUID が不正です', 'Invalid namespace UUID')}
                 </span>
               ) : (
-                <span className="truncate font-mono text-sm">{uuid.namedResult.value}</span>
+                <span className={styles.span5}>{uuid.namedResult.value}</span>
               )}
               <CopyButton value={uuid.namedResult.value} />
             </div>

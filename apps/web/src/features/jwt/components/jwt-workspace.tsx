@@ -13,6 +13,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { type KeyMode, keyModes, useJwtVerify } from '../hooks/use-jwt-verify';
+import styles from './jwt-workspace.module.css';
 
 const keyLabels: Record<KeyMode, string> = {
   secret: 'HMAC Secret',
@@ -30,14 +31,14 @@ export const JwtWorkspace = ({ tool }: WorkspaceProps) => {
   return (
     <WorkspaceShell tool={tool} onClear={jwt.clear}>
       <Card>
-        <CardContent className="space-y-5 p-5">
-          <div className="space-y-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
             <Label htmlFor={`${fieldId}-jwt-token`}>JWT</Label>
             <Textarea
               id={`${fieldId}-jwt-token`}
               value={jwt.token}
               onChange={(event) => jwt.setToken(event.target.value)}
-              className="min-h-28 break-all font-mono"
+              className={styles.textarea1}
             />
           </div>
           <SegmentedControl<KeyMode>
@@ -46,14 +47,14 @@ export const JwtWorkspace = ({ tool }: WorkspaceProps) => {
             onChange={jwt.changeMode}
             label={t('鍵の種類', 'Key material')}
           />
-          <div className="space-y-2">
+          <div className={styles.div1}>
             <Label htmlFor={`${fieldId}-jwt-key`}>{keyLabels[jwt.mode]}</Label>
             {jwt.mode === 'publicKey' ? (
               <Textarea
                 id={`${fieldId}-jwt-key`}
                 value={jwt.key}
                 onChange={(event) => jwt.setKey(event.target.value)}
-                className="min-h-28 font-mono"
+                className={styles.textarea2}
               />
             ) : (
               <Input
@@ -65,8 +66,8 @@ export const JwtWorkspace = ({ tool }: WorkspaceProps) => {
               />
             )}
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
+          <div className={styles.div2}>
+            <div className={styles.div1}>
               <Label htmlFor={`${fieldId}-jwt-issuer`}>Issuer (optional)</Label>
               <Input
                 id={`${fieldId}-jwt-issuer`}
@@ -74,7 +75,7 @@ export const JwtWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => jwt.setIssuer(event.target.value)}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div1}>
               <Label htmlFor={`${fieldId}-jwt-audience`}>Audience (optional)</Label>
               <Input
                 id={`${fieldId}-jwt-audience`}
@@ -83,17 +84,17 @@ export const JwtWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
           </div>
-          <div className="flex justify-end">
+          <div className={styles.div3}>
             <Button onClick={jwt.run} disabled={jwt.loading || !jwt.canSubmit}>
               {jwt.loading ? (
-                <LoaderCircle className="size-4 animate-spin" />
+                <LoaderCircle className={styles.loaderCircle1} />
               ) : (
-                <Play className="size-4" />
+                <Play className={styles.play1} />
               )}
               {t('署名を検証', 'Verify signature')}
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className={styles.p1}>
             {t(
               '入力したJWTと鍵は保存されません。機密性の高い秘密鍵は入力しないでください。',
               'Tokens and keys are not stored. Never enter a private key.',

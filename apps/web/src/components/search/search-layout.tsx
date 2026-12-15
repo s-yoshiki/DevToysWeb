@@ -10,11 +10,10 @@ import { useTranslate } from '@/hooks/use-translate';
 import { cn } from '@/libs/utils';
 import { CopyButton } from '../copy-button';
 import type { Bilingual } from './types';
+import styles from './search-layout.module.css';
 
 export const SectionHeading = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-    {children}
-  </h2>
+  <h2 className={styles.h21}>{children}</h2>
 );
 
 /** Segmented control for a small, fixed set of choices such as filters and tabs. */
@@ -33,19 +32,16 @@ export const OptionGroup = <Value extends string>({
 }) => {
   const { locale } = useLocale();
   return (
-    <div className={cn(inline ? 'flex flex-wrap items-center justify-between gap-2' : 'space-y-2')}>
-      <span className="text-sm font-medium">{label}</span>
-      <fieldset
-        className="flex flex-wrap gap-1 rounded-lg border bg-background p-1"
-        aria-label={label}
-      >
+    <div className={cn(inline ? styles.div1 : styles.div2)}>
+      <span className={styles.span1}>{label}</span>
+      <fieldset className={styles.fieldset1} aria-label={label}>
         {options.map((option) => (
           <Button
             key={option.value}
             size="sm"
             variant={value === option.value ? 'default' : 'ghost'}
             onClick={() => onChange(option.value)}
-            className="h-7 px-3"
+            className={styles.button1}
           >
             {option.label[locale]}
           </Button>
@@ -58,11 +54,11 @@ export const OptionGroup = <Value extends string>({
 export const FiltersCard = ({ children }: { children: React.ReactNode }) => {
   const t = useTranslate();
   return (
-    <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03] lg:col-span-3">
-      <CardHeader className="border-b bg-muted/30 py-4">
-        <CardTitle className="text-sm font-medium">{t('検索条件', 'Search filters')}</CardTitle>
+    <Card className={styles.card1}>
+      <CardHeader className={styles.cardHeader1}>
+        <CardTitle className={styles.span1}>{t('検索条件', 'Search filters')}</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-8 p-5">{children}</CardContent>
+      <CardContent className={styles.cardContent1}>{children}</CardContent>
     </Card>
   );
 };
@@ -83,13 +79,13 @@ export const SearchPreview = ({
 }) => {
   const t = useTranslate();
   return (
-    <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03] lg:sticky lg:top-6 lg:col-span-2">
-      <CardHeader className="border-b bg-muted/30 py-4">
-        <CardTitle className="text-sm font-medium">{t('プレビュー', 'Preview')}</CardTitle>
+    <Card className={styles.card2}>
+      <CardHeader className={styles.cardHeader1}>
+        <CardTitle className={styles.span1}>{t('プレビュー', 'Preview')}</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-5 p-5">
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
+      <CardContent className={styles.cardContent2}>
+        <div className={styles.div2}>
+          <div className={styles.div3}>
             <Label htmlFor={queryId}>{t('検索クエリ', 'Search query')}</Label>
             <CopyButton value={query} />
           </div>
@@ -101,16 +97,16 @@ export const SearchPreview = ({
               '条件を入力するとクエリが表示されます',
               'The query appears as you fill in filters',
             )}
-            className="min-h-24 resize-none font-mono text-sm"
+            className={styles.textarea1}
           />
         </div>
         {children}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">{t('検索URL', 'Search URL')}</span>
+        <div className={styles.div2}>
+          <div className={styles.div3}>
+            <span className={styles.span1}>{t('検索URL', 'Search URL')}</span>
             <CopyButton value={url} />
           </div>
-          <p className="min-h-10 break-all rounded-lg border bg-muted/20 p-3 font-mono text-xs text-muted-foreground">
+          <p className={styles.p1}>
             {url || t('条件を入力するとURLが表示されます', 'The URL appears once a query exists')}
           </p>
         </div>
@@ -119,14 +115,14 @@ export const SearchPreview = ({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonClassName({ className: 'w-full' })}
+            className={buttonClassName({ className: styles.className1 })}
           >
-            <ExternalLink className="size-4" />
+            <ExternalLink className={styles.externalLink1} />
             {actionLabel}
           </a>
         ) : (
-          <Button className="w-full" disabled>
-            <ExternalLink className="size-4" />
+          <Button className={styles.className1} disabled>
+            <ExternalLink className={styles.externalLink1} />
             {actionLabel}
           </Button>
         )}

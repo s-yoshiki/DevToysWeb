@@ -12,13 +12,12 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useColor } from '../hooks/use-color';
 import { ContrastCard } from './contrast-card';
+import styles from './color-workspace.module.css';
 
 const ColorRow = ({ format, value }: { format: string; value: string }) => (
-  <div className="flex items-center gap-3 border-b px-5 py-3 last:border-b-0">
-    <span className="w-16 shrink-0 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-      {format}
-    </span>
-    <code className="min-w-0 flex-1 truncate font-mono text-sm">{value}</code>
+  <div className={styles.div1}>
+    <span className={styles.span1}>{format}</span>
+    <code className={styles.code1}>{value}</code>
     <CopyButton value={value} />
   </div>
 );
@@ -30,20 +29,20 @@ export const ColorWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={color.clear}>
-      <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardHeader className="border-b bg-muted/30 py-4">
-            <CardTitle className="text-sm font-medium">{t('カラー値', 'Colour value')}</CardTitle>
+      <div className={styles.div2}>
+        <Card className={styles.card1}>
+          <CardHeader className={styles.cardHeader1}>
+            <CardTitle className={styles.cardTitle1}>{t('カラー値', 'Colour value')}</CardTitle>
           </CardHeader>
-          <CardContent className="p-0">
-            <div className="flex items-end gap-3 border-b bg-muted/20 p-5">
-              <div className="min-w-0 flex-1 space-y-2">
+          <CardContent className={styles.cardContent1}>
+            <div className={styles.div3}>
+              <div className={styles.div4}>
                 <Label htmlFor={`${fieldId}-color-input`}>HEX / RGB / HSL</Label>
                 <Input
                   id={`${fieldId}-color-input`}
                   value={color.input}
                   onChange={(event) => color.setInput(event.target.value)}
-                  className="font-mono"
+                  className={styles.input1}
                   placeholder="#3b82f6"
                 />
               </div>
@@ -52,16 +51,16 @@ export const ColorWorkspace = ({ tool }: WorkspaceProps) => {
                 aria-label={t('カラーピッカー', 'Colour picker')}
                 value={color.color ? toHex({ ...color.color, a: 1 }) : '#000000'}
                 onChange={(event) => color.setInput(event.target.value)}
-                className="size-9 shrink-0 cursor-pointer rounded-lg border bg-transparent"
+                className={styles.input2}
               />
             </div>
             {color.error ? (
-              <p className="px-5 py-10 text-center text-sm text-destructive">{color.error}</p>
+              <p className={styles.p1}>{color.error}</p>
             ) : (
               color.color && (
                 <>
                   <div
-                    className="h-24 border-b"
+                    className={styles.div5}
                     style={{ backgroundColor: toRgbString(color.color) }}
                     aria-hidden="true"
                   />

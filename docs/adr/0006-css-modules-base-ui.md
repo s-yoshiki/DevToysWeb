@@ -1,6 +1,6 @@
 # ADR 0006: Tailwind を廃止し CSS Modules + Base UI に移行する
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-15
 - Supersedes: AGENTS.md の「shadcn/Base UI と Tailwind トークンを使う」方針
 

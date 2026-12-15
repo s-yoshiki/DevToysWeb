@@ -14,7 +14,7 @@
 | [0003](0003-oxlint-oxfmt-toolchain.md) | Oxlint と Oxfmt を lint / formatter に使う            | Accepted |
 | [0004](0004-verify-without-build.md)   | verify から独立した build 検証を除外する              | Accepted |
 | [0005](0005-ide-style-workspace.md)    | ツール画面を IDE 風のワークスペースにする             | Accepted |
-| [0006](0006-css-modules-base-ui.md)    | Tailwind を廃止し CSS Modules + Base UI に移行する    | Proposed |
+| [0006](0006-css-modules-base-ui.md)    | Tailwind を廃止し CSS Modules + Base UI に移行する    | Accepted |
 | [0007](0007-tanstack-spa.md)           | Next.js から TanStack Router の SPA（Vite）へ移行する | Proposed |
 
 テンプレート: [template.md](template.md)

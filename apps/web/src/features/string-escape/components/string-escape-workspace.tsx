@@ -12,6 +12,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import { type EscapeTarget, escapeTargets } from '@/libs/domain/text-tools';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useStringEscape } from '../hooks/use-string-escape';
+import styles from './string-escape-workspace.module.css';
 
 const escapeLabels: Record<EscapeTarget, string> = {
   json: 'JSON',
@@ -29,10 +30,10 @@ export const StringEscapeWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={escaper.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div1}>
+            <CardTitle className={styles.cardTitle1}>
               {t('エスケープ対象', 'Escape target')}
             </CardTitle>
             <SegmentedControl
@@ -46,8 +47,8 @@ export const StringEscapeWorkspace = ({ tool }: WorkspaceProps) => {
             />
           </div>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="border-b bg-muted/20 p-5">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div2}>
             <SegmentedControl<EscapeTarget>
               value={escaper.target}
               onChange={escaper.setTarget}
@@ -55,11 +56,7 @@ export const StringEscapeWorkspace = ({ tool }: WorkspaceProps) => {
               options={escapeTargets.map((value) => ({ value, label: escapeLabels[value] }))}
             />
           </div>
-          {escaper.error && (
-            <p className="border-b border-destructive/30 bg-destructive/10 px-5 py-3 font-mono text-xs text-destructive">
-              {escaper.error}
-            </p>
-          )}
+          {escaper.error && <p className={styles.p1}>{escaper.error}</p>}
           <PaneGrid>
             <Pane>
               <PaneHeader title={dictionary.input} />

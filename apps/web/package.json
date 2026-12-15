@@ -14,7 +14,6 @@
     "@base-ui/react": "catalog:",
     "@monaco-editor/react": "catalog:",
     "ajv": "catalog:",
-    "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "cron-parser": "catalog:",
     "crypto-js": "catalog:",
@@ -33,16 +32,12 @@
     "qrcode": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "shadcn": "catalog:",
     "smol-toml": "catalog:",
     "sql-formatter": "catalog:",
-    "tailwind-merge": "catalog:",
-    "tw-animate-css": "catalog:",
     "xml-formatter": "catalog:"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
-    "@tailwindcss/postcss": "catalog:",
     "@types/crypto-js": "catalog:",
     "@types/js-yaml": "catalog:",
     "@types/node": "catalog:",
@@ -50,7 +45,6 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "msw": "catalog:",
-    "tailwindcss": "catalog:",
     "tsx": "^4.23.16",
     "typescript": "catalog:",
     "typescript6": "npm:@typescript/typescript6@^6.0.2"

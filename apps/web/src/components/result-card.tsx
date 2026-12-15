@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/libs/utils';
 import { CopyButton } from './copy-button';
+import styles from './result-card.module.css';
 
 /** Read-only result panel with a copy action, used by the single-output tools. */
 export const ResultCard = ({
@@ -15,20 +16,17 @@ export const ResultCard = ({
   value: string;
   error?: boolean;
 }) => (
-  <Card className="overflow-hidden">
-    <CardHeader className="flex flex-row items-center justify-between border-b border-border bg-muted/50 py-3">
-      <CardTitle className="text-sm">{title}</CardTitle>
+  <Card className={styles.card1}>
+    <CardHeader className={styles.cardHeader1}>
+      <CardTitle className={styles.cardTitle1}>{title}</CardTitle>
       <CopyButton value={value} />
     </CardHeader>
-    <CardContent className="p-0">
+    <CardContent className={styles.cardContent1}>
       <Textarea
         readOnly
         aria-label={title}
         value={value}
-        className={cn(
-          'min-h-60 resize-none rounded-none border-0 p-5 font-mono shadow-none focus-visible:ring-0',
-          error && 'text-destructive',
-        )}
+        className={cn(styles.textarea1, error && styles.textarea2)}
       />
     </CardContent>
   </Card>

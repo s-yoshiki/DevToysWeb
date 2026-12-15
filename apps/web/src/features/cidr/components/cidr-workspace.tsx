@@ -11,6 +11,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import { cn } from '@/libs/utils';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useCidr } from '../hooks/use-cidr';
+import styles from './cidr-workspace.module.css';
 
 export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -20,25 +21,25 @@ export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={cidr.clear}>
-      <div className="space-y-4">
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardHeader className="border-b bg-muted/30 py-4">
-            <CardTitle className="text-sm font-medium">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardHeader className={styles.cardHeader1}>
+            <CardTitle className={styles.cardTitle1}>
               {t('CIDR / IPアドレス', 'CIDR / IP address')}
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4 p-5">
-            <div className="space-y-2">
+          <CardContent className={styles.cardContent1}>
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-cidr-input`}>{t('CIDR表記', 'CIDR notation')}</Label>
               <Input
                 id={`${fieldId}-cidr-input`}
                 value={cidr.input}
                 onChange={(event) => cidr.setInput(event.target.value)}
-                className="font-mono text-base"
+                className={styles.input1}
                 placeholder="192.168.10.0/24  ·  2001:db8::/48"
               />
               {cidr.input.trim() && !cidr.parsed && (
-                <p className="text-sm text-destructive">
+                <p className={styles.p1}>
                   {t('CIDR表記を解釈できません', 'Could not parse this CIDR/IP')}
                 </p>
               )}
@@ -48,17 +49,15 @@ export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
 
         {result && (
           <>
-            <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-              <CardHeader className="flex flex-row items-center justify-between border-b bg-muted/30 py-4">
-                <CardTitle className="text-sm font-medium">
+            <Card className={styles.card1}>
+              <CardHeader className={styles.cardHeader2}>
+                <CardTitle className={styles.cardTitle1}>
                   {t('計算結果', 'Results')}
-                  <span className="ml-2 rounded bg-accent px-1.5 py-0.5 font-mono text-xs text-primary">
-                    IPv{result.version}
-                  </span>
+                  <span className={styles.span1}>IPv{result.version}</span>
                 </CardTitle>
                 <CopyButton value={result.networkCidr} />
               </CardHeader>
-              <CardContent className="grid gap-px bg-border/60 p-0 sm:grid-cols-2">
+              <CardContent className={styles.cardContent2}>
                 <Row label={t('ネットワーク', 'Network')} value={result.networkCidr} />
                 <Row label={t('種別', 'Type')} value={result.addressType} mono={false} />
                 <Row label={t('サブネットマスク', 'Netmask')} value={result.netmask} />
@@ -74,35 +73,34 @@ export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
               </CardContent>
             </Card>
 
-            <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-              <CardHeader className="border-b bg-muted/30 py-4">
-                <CardTitle className="text-sm font-medium">
+            <Card className={styles.card1}>
+              <CardHeader className={styles.cardHeader1}>
+                <CardTitle className={styles.cardTitle1}>
                   {t('包含チェック', 'Contains check')}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 p-5">
-                <div className="space-y-2">
+              <CardContent className={styles.cardContent3}>
+                <div className={styles.div2}>
                   <Label htmlFor={`${fieldId}-cidr-probe`}>{t('IP / CIDR', 'IP / CIDR')}</Label>
                   <Input
                     id={`${fieldId}-cidr-probe`}
                     value={cidr.probe}
                     onChange={(event) => cidr.setProbe(event.target.value)}
-                    className="font-mono"
+                    className={styles.input2}
                     placeholder="192.168.10.42"
                   />
                 </div>
                 {cidr.probe.trim() && (
                   <div
                     className={cn(
-                      'flex items-center gap-2 rounded-lg border px-4 py-3 text-sm font-medium',
-                      cidr.contains === true && 'border-success/40 bg-success/10 text-success',
-                      cidr.contains === false &&
-                        'border-destructive/40 bg-destructive/10 text-destructive',
-                      cidr.contains === null && 'border-border bg-muted/20 text-muted-foreground',
+                      styles.div3,
+                      cidr.contains === true && styles.div4,
+                      cidr.contains === false && styles.div5,
+                      cidr.contains === null && styles.div6,
                     )}
                   >
-                    {cidr.contains === true && <Check className="size-4" />}
-                    {cidr.contains === false && <X className="size-4" />}
+                    {cidr.contains === true && <Check className={styles.check1} />}
+                    {cidr.contains === false && <X className={styles.check1} />}
                     {cidr.contains === true && t('範囲に含まれます', 'Inside the network range')}
                     {cidr.contains === false &&
                       t('範囲に含まれません', 'Outside the network range')}
@@ -113,19 +111,16 @@ export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
               </CardContent>
             </Card>
 
-            <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 border-b bg-muted/30 py-4">
-                <CardTitle className="text-sm font-medium">
+            <Card className={styles.card1}>
+              <CardHeader className={styles.cardHeader3}>
+                <CardTitle className={styles.cardTitle1}>
                   {t('サブネット分割', 'Split into subnets')}
                 </CardTitle>
-                <div className="flex items-center gap-2">
-                  <Label
-                    htmlFor={`${fieldId}-cidr-split`}
-                    className="text-xs text-muted-foreground"
-                  >
+                <div className={styles.div7}>
+                  <Label htmlFor={`${fieldId}-cidr-split`} className={styles.label1}>
                     {t('新しいプレフィックス', 'New prefix')}
                   </Label>
-                  <span className="font-mono text-sm">/</span>
+                  <span className={styles.span2}>/</span>
                   <Input
                     id={`${fieldId}-cidr-split`}
                     type="number"
@@ -133,25 +128,22 @@ export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
                     max={cidr.parsed?.bits}
                     value={cidr.splitPrefix}
                     onChange={(event) => cidr.setSplitPrefix(Number(event.target.value))}
-                    className="h-8 w-20"
+                    className={styles.input3}
                   />
                 </div>
               </CardHeader>
-              <CardContent className="p-0">
+              <CardContent className={styles.cardContent4}>
                 {cidr.split && cidr.split.length > 0 ? (
-                  <ul className="max-h-72 divide-y divide-border/60 overflow-auto">
+                  <ul className={styles.ul1}>
                     {cidr.split.map((row) => (
-                      <li
-                        key={row.cidr}
-                        className="flex items-center justify-between gap-3 px-5 py-2 font-mono text-sm"
-                      >
-                        <span className="text-primary">{row.cidr}</span>
-                        <span className="truncate text-muted-foreground">{row.range}</span>
+                      <li key={row.cidr} className={styles.li1}>
+                        <span className={styles.span3}>{row.cidr}</span>
+                        <span className={styles.span4}>{row.range}</span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="p-5 text-sm text-muted-foreground">
+                  <p className={styles.p2}>
                     {t(
                       '新しいプレフィックスは元の値以上にしてください',
                       'New prefix must be larger than the current prefix',
@@ -168,8 +160,8 @@ export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
 };
 
 const Row = ({ label, value, mono = true }: { label: string; value: string; mono?: boolean }) => (
-  <div className="flex items-center justify-between gap-3 bg-card px-5 py-3">
-    <span className="text-sm text-muted-foreground">{label}</span>
-    <span className={cn('truncate text-sm font-medium', mono && 'font-mono')}>{value}</span>
+  <div className={styles.div8}>
+    <span className={styles.span5}>{label}</span>
+    <span className={cn(styles.span6, mono && styles.input2)}>{value}</span>
   </div>
 );

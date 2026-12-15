@@ -17,6 +17,7 @@ import { imageFormatLabels, imageFormats } from '@/libs/domain/image';
 import type { WorkspaceProps } from '@/workspaces/types';
 import type { CompressTarget } from '../hooks/use-image-compress';
 import { useImageCompress } from '../hooks/use-image-compress';
+import styles from './image-compress-workspace.module.css';
 
 export const ImageCompressWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -32,19 +33,19 @@ export const ImageCompressWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={images.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b bg-muted/30 py-4">
-          <CardTitle className="text-sm font-medium">{t('圧縮設定', 'Compression')}</CardTitle>
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <CardTitle className={styles.cardTitle1}>{t('圧縮設定', 'Compression')}</CardTitle>
           {images.savedRatio > 0 && (
-            <Badge variant="outline" className="font-mono text-[11px]">
+            <Badge variant="outline" className={styles.badge1}>
               {formatBytes(images.originalBytes)} → {formatBytes(images.compressedBytes)} (−
               {Math.round(images.savedRatio)}%)
             </Badge>
           )}
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="grid gap-5 border-b bg-muted/20 p-5 sm:grid-cols-2">
-            <div className="space-y-2 sm:col-span-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-image-compress-files`}>
                 {t(
                   `画像ファイル（最大${maxBatchFiles}件・各15MBまで）`,
@@ -60,7 +61,7 @@ export const ImageCompressWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className={styles.div3}>
               <Label>{t('出力形式', 'Output format')}</Label>
               <SegmentedControl<CompressTarget>
                 value={images.target}
@@ -68,7 +69,7 @@ export const ImageCompressWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={images.setTarget}
                 label={t('出力形式', 'Output format')}
               />
-              <p className="text-xs text-muted-foreground">
+              <p className={styles.p1}>
                 {t(
                   'WebPやAVIFにするとより小さくなります。',
                   'WebP and AVIF usually compress the hardest.',
@@ -76,7 +77,7 @@ export const ImageCompressWorkspace = ({ tool }: WorkspaceProps) => {
               </p>
             </div>
 
-            <div className="space-y-2">
+            <div className={styles.div3}>
               <Label htmlFor={`${fieldId}-image-compress-quality`}>
                 {t(`品質 (${images.quality}%)`, `Quality (${images.quality}%)`)}
               </Label>
@@ -90,7 +91,7 @@ export const ImageCompressWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => images.setQuality(Number(event.target.value))}
               />
               {lossless && (
-                <p className="text-xs text-muted-foreground">
+                <p className={styles.p1}>
                   {t(
                     'PNGは可逆圧縮のため品質設定は効きません。',
                     'PNG is lossless, so quality has no effect.',
@@ -99,9 +100,9 @@ export const ImageCompressWorkspace = ({ tool }: WorkspaceProps) => {
               )}
             </div>
 
-            <div className="space-y-2 sm:col-span-2">
+            <div className={styles.div2}>
               <Label>{t('最大幅', 'Maximum width')}</Label>
-              <div className="flex flex-wrap gap-1.5">
+              <div className={styles.div4}>
                 {images.widthPresets.map((width) => (
                   <Button
                     key={width}
@@ -115,7 +116,7 @@ export const ImageCompressWorkspace = ({ tool }: WorkspaceProps) => {
               </div>
             </div>
 
-            <div className="sm:col-span-2">
+            <div className={styles.div5}>
               <Button onClick={images.compress} disabled={!images.items.length || images.busy}>
                 {images.busy
                   ? t('圧縮中…', 'Compressing…')

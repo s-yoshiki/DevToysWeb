@@ -1,0 +1,330 @@
+@layer components {
+  .selectPrimitiveGroup1 {
+    scroll-margin-block: var(--spacing);
+    padding: var(--spacing);
+  }
+  .selectPrimitiveValue1 {
+    display: flex;
+    flex: 1;
+    text-align: left;
+  }
+  .selectPrimitiveTrigger1 {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 1.5);
+    border-radius: var(--radius);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--input);
+    background-color: transparent;
+    padding-block: calc(var(--spacing) * 2);
+    padding-right: calc(var(--spacing) * 2);
+    padding-left: calc(var(--spacing) * 2.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    white-space: nowrap;
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-outline-style: none;
+    outline-style: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .selectPrimitiveTrigger1:focus-visible {
+    border-color: var(--ring);
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(3px + var(--tw-ring-offset-width))
+      var(--tw-ring-color, currentcolor);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+      var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--ring);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+  }
+  .selectPrimitiveTrigger1:disabled {
+    cursor: not-allowed;
+    opacity: 50%;
+  }
+  .selectPrimitiveTrigger1[aria-invalid='true'] {
+    border-color: var(--destructive);
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(3px + var(--tw-ring-offset-width))
+      var(--tw-ring-color, currentcolor);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+      var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--destructive);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--destructive) 20%, transparent);
+    }
+  }
+  .selectPrimitiveTrigger1[data-placeholder] {
+    color: var(--muted-foreground);
+  }
+  .selectPrimitiveTrigger1[data-size='default'] {
+    height: calc(var(--spacing) * 8);
+  }
+  .selectPrimitiveTrigger1[data-size='sm'] {
+    height: calc(var(--spacing) * 7);
+    border-radius: min(var(--radius-md), 10px);
+  }
+  :is(.selectPrimitiveTrigger1 > *)[data-slot='select-value'] {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .selectPrimitiveTrigger1:is(:global(.dark) *) {
+    background-color: var(--input);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--input) 30%, transparent);
+    }
+  }
+  @media (hover: hover) {
+    .selectPrimitiveTrigger1:is(:global(.dark) *):hover {
+      background-color: var(--input);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .selectPrimitiveTrigger1:is(:global(.dark) *):hover {
+        background-color: color-mix(in oklab, var(--input) 50%, transparent);
+      }
+    }
+  }
+  .selectPrimitiveTrigger1:is(:global(.dark) *)[aria-invalid='true'] {
+    border-color: var(--destructive);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--destructive) 50%, transparent);
+    }
+    --tw-ring-color: var(--destructive);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--destructive) 40%, transparent);
+    }
+  }
+  .selectPrimitiveTrigger1 svg {
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+  .selectPrimitiveTrigger1 svg:not([class*='size-']) {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  .chevronDownIcon1 {
+    pointer-events: none;
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    color: var(--muted-foreground);
+  }
+  .selectPrimitivePositioner1 {
+    isolation: isolate;
+    z-index: 50;
+  }
+  .selectPrimitivePopup1 {
+    position: relative;
+    isolation: isolate;
+    z-index: 50;
+    max-height: var(--available-height);
+    width: var(--anchor-width);
+    min-width: calc(var(--spacing) * 36);
+    transform-origin: var(--transform-origin);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: var(--radius);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    --tw-shadow:
+      0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+      0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+      var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width))
+      var(--tw-ring-color, currentcolor);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+      var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-color: var(--foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    }
+    --tw-duration: 100ms;
+    transition-duration: 100ms;
+  }
+  .selectPrimitivePopup1[data-align-trigger='true'] {
+    animation: none;
+  }
+  .selectPrimitivePopup1[data-side='bottom'] {
+    --tw-enter-translate-y: calc(2 * var(--spacing) * -1);
+  }
+  .selectPrimitivePopup1[data-side='inline-end'] {
+    --tw-enter-translate-x: calc(2 * var(--spacing) * -1);
+  }
+  .selectPrimitivePopup1[data-side='inline-start'] {
+    --tw-enter-translate-x: calc(2 * var(--spacing));
+  }
+  .selectPrimitivePopup1[data-side='left'] {
+    --tw-enter-translate-x: calc(2 * var(--spacing));
+  }
+  .selectPrimitivePopup1[data-side='right'] {
+    --tw-enter-translate-x: calc(2 * var(--spacing) * -1);
+  }
+  .selectPrimitivePopup1[data-side='top'] {
+    --tw-enter-translate-y: calc(2 * var(--spacing));
+  }
+  .selectPrimitivePopup1:where([data-state='open']),
+  .selectPrimitivePopup1:where([data-open]:not([data-open='false'])) {
+    animation: enter var(--tw-animation-duration, var(--tw-duration, 0.15s)) var(--tw-ease, ease)
+      var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+      var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+    --tw-enter-opacity: calc(0 / 100);
+    --tw-enter-opacity: 0;
+    --tw-enter-scale: calc(95 * 1%);
+    --tw-enter-scale: 0.95;
+  }
+  .selectPrimitivePopup1:where([data-state='closed']),
+  .selectPrimitivePopup1:where([data-closed]:not([data-closed='false'])) {
+    animation: exit var(--tw-animation-duration, var(--tw-duration, 0.15s)) var(--tw-ease, ease)
+      var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+      var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+    --tw-exit-opacity: calc(0 / 100);
+    --tw-exit-opacity: 0;
+    --tw-exit-scale: calc(95 * 1%);
+    --tw-exit-scale: 0.95;
+  }
+  .selectPrimitiveGroupLabel1 {
+    padding-inline: calc(var(--spacing) * 1.5);
+    padding-block: var(--spacing);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--muted-foreground);
+  }
+  .selectPrimitiveItem1 {
+    position: relative;
+    display: flex;
+    width: 100%;
+    cursor: default;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    border-radius: 8px;
+    padding-block: var(--spacing);
+    padding-right: calc(var(--spacing) * 8);
+    padding-left: calc(var(--spacing) * 1.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-outline-style: none;
+    outline-style: none;
+    @media (forced-colors: active) {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .selectPrimitiveItem1:focus {
+    background-color: var(--accent-subtle);
+    color: var(--accent-foreground);
+  }
+  :is(.selectPrimitiveItem1:not([data-variant='destructive']):focus *) {
+    color: var(--accent-foreground);
+  }
+  .selectPrimitiveItem1:where([data-disabled='true']),
+  .selectPrimitiveItem1:where([data-disabled]:not([data-disabled='false'])) {
+    pointer-events: none;
+    opacity: 50%;
+  }
+  .selectPrimitiveItem1 svg {
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+  .selectPrimitiveItem1 svg:not([class*='size-']) {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  :is(.selectPrimitiveItem1 > *):is(span):last-child {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+  }
+  .selectPrimitiveItemText1 {
+    display: flex;
+    flex: 1;
+    flex-shrink: 0;
+    gap: calc(var(--spacing) * 2);
+    white-space: nowrap;
+  }
+  .span1 {
+    pointer-events: none;
+    position: absolute;
+    right: calc(var(--spacing) * 2);
+    display: flex;
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    align-items: center;
+    justify-content: center;
+  }
+  .checkIcon1 {
+    pointer-events: none;
+  }
+  .selectPrimitiveSeparator1 {
+    pointer-events: none;
+    margin-inline: calc(var(--spacing) * -1);
+    margin-block: var(--spacing);
+    height: 1px;
+    background-color: var(--border);
+  }
+  .selectPrimitiveScrollUpArrow1 {
+    top: 0px;
+    z-index: 10;
+    display: flex;
+    width: 100%;
+    cursor: default;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--popover);
+    padding-block: var(--spacing);
+  }
+  .selectPrimitiveScrollUpArrow1 svg:not([class*='size-']) {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  .selectPrimitiveScrollDownArrow1 {
+    bottom: 0px;
+    z-index: 10;
+    display: flex;
+    width: 100%;
+    cursor: default;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--popover);
+    padding-block: var(--spacing);
+  }
+  .selectPrimitiveScrollDownArrow1 svg:not([class*='size-']) {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+      scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1))
+      rotate(var(--tw-enter-rotate, 0));
+    filter: blur(var(--tw-enter-blur, 0));
+  }
+}
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
+      scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1))
+      rotate(var(--tw-exit-rotate, 0));
+    filter: blur(var(--tw-exit-blur, 0));
+  }
+}

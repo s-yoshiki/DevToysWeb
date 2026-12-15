@@ -1,0 +1,29 @@
+@layer utilities {
+  .fieldset1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing);
+    border-radius: var(--radius);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--border);
+    background-color: var(--muted);
+    padding: var(--spacing);
+  }
+  .button1 {
+    height: calc(var(--spacing) * 7);
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .div1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 3);
+  }
+  .label1 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+}

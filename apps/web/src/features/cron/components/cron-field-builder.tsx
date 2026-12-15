@@ -6,6 +6,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import { type CronFieldName, cronFieldSpec } from '../functions/cron';
 import type { CronFieldMode, CronFieldSpec } from '../functions/cron-builder';
 import type { CronBuilderField } from '../hooks/use-cron';
+import styles from './cron-field-builder.module.css';
 
 const modeLabels: Record<CronFieldMode, { ja: string; en: string }> = {
   every: { ja: '毎回', en: 'Every' },
@@ -44,7 +45,7 @@ const NumberBox = ({
     spellCheck={false}
     placeholder={`${min}-${max}`}
     onChange={(event) => onChange(event.target.value)}
-    className="h-8 w-20 font-mono text-xs"
+    className={styles.input1}
   />
 );
 
@@ -62,14 +63,14 @@ export const CronFieldBuilder = ({
   const update = (patch: Partial<CronFieldSpec>) => onChange(field.name, { ...spec, ...patch });
 
   return (
-    <div className="grid gap-3 px-5 py-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-start">
-      <div className="flex items-baseline gap-2 sm:flex-col sm:gap-0.5">
-        <span className="text-sm font-medium">{t(bounds.label.ja, bounds.label.en)}</span>
-        <span className="font-mono text-xs text-muted-foreground">
+    <div className={styles.div1}>
+      <div className={styles.div2}>
+        <span className={styles.span1}>{t(bounds.label.ja, bounds.label.en)}</span>
+        <span className={styles.span2}>
           {bounds.min}-{bounds.max}
         </span>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className={styles.div3}>
         <SegmentedControl
           value={spec.mode}
           label={t(`${bounds.label.ja}の指定方法`, `${bounds.label.en} mode`)}
@@ -91,7 +92,7 @@ export const CronFieldBuilder = ({
         )}
 
         {spec.mode === 'step' && (
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className={styles.div4}>
             <span>{t('間隔', 'Every')}</span>
             <NumberBox
               label={t('間隔', 'Step')}
@@ -112,7 +113,7 @@ export const CronFieldBuilder = ({
         )}
 
         {spec.mode === 'range' && (
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className={styles.div4}>
             <NumberBox
               label={t('開始', 'From')}
               value={spec.from}
@@ -138,7 +139,7 @@ export const CronFieldBuilder = ({
             spellCheck={false}
             placeholder={`${bounds.min},${bounds.min + 1}`}
             onChange={(event) => update({ value: event.target.value })}
-            className="h-8 w-40 font-mono text-xs"
+            className={styles.input2}
           />
         )}
 
@@ -149,11 +150,11 @@ export const CronFieldBuilder = ({
             spellCheck={false}
             placeholder="L, 15W, 5#2"
             onChange={(event) => update({ raw: event.target.value })}
-            className="h-8 w-40 font-mono text-xs"
+            className={styles.input2}
           />
         )}
 
-        <code className="ml-auto rounded bg-muted px-2 py-1 font-mono text-xs">{field.token}</code>
+        <code className={styles.code1}>{field.token}</code>
       </div>
     </div>
   );

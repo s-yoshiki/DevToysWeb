@@ -14,6 +14,7 @@ import { formatClock } from '@/libs/domain/duration';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { formatWallClock, type SignalInterval, signalIntervals } from '../functions/time-signal';
 import { type SignalStyle, useTimeSignal } from '../hooks/use-time-signal';
+import styles from './time-signal-workspace.module.css';
 
 export const TimeSignalWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -28,13 +29,13 @@ export const TimeSignalWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={signal.clear}>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <Card className="border-border/70">
-          <CardContent className="flex flex-col items-center gap-4 px-6 py-14">
-            <span className="font-mono text-6xl font-semibold tabular-nums sm:text-7xl">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardContent className={styles.cardContent1}>
+            <span className={styles.span1}>
               {signal.now ? formatWallClock(signal.now) : '--:--:--'}
             </span>
-            <p className="text-sm text-muted-foreground">
+            <p className={styles.p1}>
               {signal.now
                 ? signal.now.toLocaleDateString(locale === 'ja' ? 'ja-JP' : 'en-US', {
                     year: 'numeric',
@@ -44,28 +45,28 @@ export const TimeSignalWorkspace = ({ tool }: WorkspaceProps) => {
                   })
                 : ' '}
             </p>
-            <div className="mt-4 flex flex-col items-center gap-2">
+            <div className={styles.div2}>
               <Badge variant={signal.enabled ? 'default' : 'secondary'}>
                 {signal.enabled ? t('時報オン', 'Signal on') : t('時報オフ', 'Signal off')}
               </Badge>
-              <p className="text-sm text-muted-foreground">
+              <p className={styles.p1}>
                 {t('次のお知らせまで', 'Next signal in')}{' '}
-                <span className="font-mono tabular-nums">{formatClock(signal.countdownMs)}</span>
+                <span className={styles.span2}>{formatClock(signal.countdownMs)}</span>
               </p>
             </div>
           </CardContent>
         </Card>
 
-        <div className="space-y-4">
-          <Card className="border-border/70">
-            <CardContent className="space-y-5 p-5">
+        <div className={styles.div3}>
+          <Card className={styles.card1}>
+            <CardContent className={styles.cardContent2}>
               <ToggleRow
                 id={`${fieldId}-time-signal-enabled`}
                 label={t('時報を有効にする', 'Enable the time signal')}
                 checked={signal.enabled}
                 onChange={signal.setEnabled}
               />
-              <div className="space-y-2">
+              <div className={styles.div4}>
                 <Label>{t('音の種類', 'Sound')}</Label>
                 <SegmentedControl<SignalStyle>
                   value={signal.style}
@@ -78,7 +79,7 @@ export const TimeSignalWorkspace = ({ tool }: WorkspaceProps) => {
                   label={t('音の種類', 'Sound')}
                 />
                 {signal.style === 'telephone' && (
-                  <p className="text-xs text-muted-foreground">
+                  <p className={styles.p2}>
                     {t(
                       '10秒ごとに時刻を読み上げ、3秒前から時報音を鳴らします。',
                       'Announces the time every 10 seconds, with pips starting 3 seconds before.',
@@ -87,7 +88,7 @@ export const TimeSignalWorkspace = ({ tool }: WorkspaceProps) => {
                 )}
               </div>
               {signal.style !== 'telephone' && (
-                <div className="space-y-2">
+                <div className={styles.div4}>
                   <Label>{t('お知らせの間隔', 'Interval')}</Label>
                   <SegmentedControl
                     value={String(signal.interval) as `${SignalInterval}`}
@@ -98,14 +99,14 @@ export const TimeSignalWorkspace = ({ tool }: WorkspaceProps) => {
                 </div>
               )}
               <Button variant="outline" onClick={signal.test}>
-                <Volume2 className="size-4" />
+                <Volume2 className={styles.volume21} />
                 {signal.style === 'telephone'
                   ? t('音声と時報音を試す', 'Test voice and signal')
                   : t('音を試す', 'Test the sound')}
               </Button>
               {!signal.supported && (
-                <p className="flex items-start gap-2 text-xs text-destructive">
-                  <CircleAlert className="mt-0.5 size-3.5 shrink-0" />
+                <p className={styles.p3}>
+                  <CircleAlert className={styles.circleAlert1} />
                   {t(
                     signal.style === 'telephone' && !signal.speechSupported
                       ? 'このブラウザは音声読み上げに対応していません。'
@@ -116,7 +117,7 @@ export const TimeSignalWorkspace = ({ tool }: WorkspaceProps) => {
                   )}
                 </p>
               )}
-              <p className="text-xs text-muted-foreground">
+              <p className={styles.p2}>
                 {t(
                   'このページを開いている間だけ動作します。タブを閉じると停止します。',
                   'The signal only runs while this page stays open in a tab.',
@@ -125,26 +126,24 @@ export const TimeSignalWorkspace = ({ tool }: WorkspaceProps) => {
             </CardContent>
           </Card>
 
-          <Card className="overflow-hidden border-border/70">
-            <CardHeader className="border-b bg-muted/30 py-3">
-              <CardTitle className="flex items-center gap-2 text-sm">
-                <BellRing className="size-3.5" />
+          <Card className={styles.card2}>
+            <CardHeader className={styles.cardHeader1}>
+              <CardTitle className={styles.cardTitle1}>
+                <BellRing className={styles.bellRing1} />
                 {t('お知らせ履歴', 'Signal history')}
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-0">
+            <CardContent className={styles.cardContent3}>
               {signal.history.length ? (
-                <ul className="divide-y">
+                <ul className={styles.ul1}>
                   {signal.history.map((entry) => (
-                    <li key={entry.id} className="px-5 py-2 font-mono text-sm tabular-nums">
+                    <li key={entry.id} className={styles.li1}>
                       {entry.time}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="px-5 py-8 text-center text-sm text-muted-foreground">
-                  {t('まだお知らせはありません', 'No signals yet')}
-                </p>
+                <p className={styles.p4}>{t('まだお知らせはありません', 'No signals yet')}</p>
               )}
             </CardContent>
           </Card>

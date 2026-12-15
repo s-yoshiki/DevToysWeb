@@ -1,0 +1,11 @@
+@layer utilities {
+  .div1 {
+    min-height: 0px;
+    flex: 1;
+  }
+  .div2 {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+  }
+}

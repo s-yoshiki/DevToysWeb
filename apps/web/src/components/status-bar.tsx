@@ -1,4 +1,5 @@
 import { cn } from '@/libs/utils';
+import styles from './status-bar.module.css';
 
 /**
  * Editor-style status strip shown along the bottom of a workspace frame:
@@ -18,16 +19,10 @@ export const StatusBar = ({
 }) => (
   <div
     role="status"
-    className={cn(
-      'flex min-h-7 flex-wrap items-center justify-between gap-x-4 gap-y-0.5 border-t border-border px-3 py-1 font-mono text-[11px] leading-5',
-      tone === 'error'
-        ? 'bg-destructive/10 text-destructive'
-        : 'bg-editor-status text-muted-foreground',
-      className,
-    )}
+    className={cn(styles.div1, tone === 'error' ? styles.div2 : styles.div3, className)}
   >
-    <div className="flex flex-wrap items-center gap-x-4">{left}</div>
-    <div className="flex flex-wrap items-center gap-x-4">{right}</div>
+    <div className={styles.div4}>{left}</div>
+    <div className={styles.div4}>{right}</div>
   </div>
 );
 
@@ -35,5 +30,5 @@ export const StatusItem = ({
   className,
   ...props
 }: React.ComponentProps<'span'> & { className?: string }) => (
-  <span className={cn('whitespace-nowrap', className)} {...props} />
+  <span className={cn(styles.span1, className)} {...props} />
 );
