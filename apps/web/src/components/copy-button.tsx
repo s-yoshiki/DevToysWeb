@@ -1,5 +1,3 @@
-'use client';
-
 import { Check, Clipboard } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
 import { Button } from '@/components/ui/button';

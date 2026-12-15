@@ -1,14 +1,13 @@
-import dynamic from 'next/dynamic';
-import type { ComponentType } from 'react';
+import { type ComponentType, lazy as reactLazy } from 'react';
 import type { WorkspaceKey, WorkspaceProps } from './types';
 
 /*
  * Each workspace is its own chunk. Importing them eagerly put every tool's code
  * (and its libraries) into the shared bundle that the home page and every other
- * tool page had to download. `dynamic` keeps server rendering, so the exported
- * HTML still contains the tool UI and only the matching chunk is preloaded.
+ * tool page had to download. The locale layout provides the `Suspense` boundary.
  */
-const lazy = (load: () => Promise<ComponentType<WorkspaceProps>>) => dynamic(load);
+const lazy = (load: () => Promise<ComponentType<WorkspaceProps>>) =>
+  reactLazy(() => load().then((component) => ({ default: component })));
 
 /**
  * Single lookup from a catalog entry's `workspace` discriminator to its

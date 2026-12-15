@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo, useState } from 'react';
 import { cidrContains, computeCidr, parseCidr, splitCidr } from '../functions/cidr';
 

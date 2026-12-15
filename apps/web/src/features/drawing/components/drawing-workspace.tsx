@@ -1,5 +1,3 @@
-'use client';
-
 import { Download, Eraser, Pencil, Redo2, Trash2, Undo2 } from 'lucide-react';
 import { useId } from 'react';
 import { SegmentedControl } from '@/components/segmented-control';

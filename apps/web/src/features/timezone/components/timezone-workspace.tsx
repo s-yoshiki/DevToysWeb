@@ -1,5 +1,3 @@
-'use client';
-
 import { Clock, Plus, X } from 'lucide-react';
 import { useId, useState } from 'react';
 import { CopyButton } from '@/components/copy-button';

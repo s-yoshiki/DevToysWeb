@@ -1,5 +1,3 @@
-'use client';
-
 import { CalendarClock, Info } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';

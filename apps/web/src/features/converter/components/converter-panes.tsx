@@ -1,5 +1,3 @@
-'use client';
-
 import { ArrowLeftRight, FileInput, FileOutput } from 'lucide-react';
 import { CodeEditor } from '@/components/code-editor';
 import { languageForFormat } from '@/components/code-editor-language';

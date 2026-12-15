@@ -1,5 +1,3 @@
-'use client';
-
 import { CircleAlert } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/libs/utils';

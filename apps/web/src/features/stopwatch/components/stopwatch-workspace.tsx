@@ -1,5 +1,3 @@
-'use client';
-
 import { Flag, Pause, Play, RotateCcw } from 'lucide-react';
 import { CopyButton } from '@/components/copy-button';
 import { Badge } from '@/components/ui/badge';

@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';
 import { useLocale } from '@/components/locale-provider';

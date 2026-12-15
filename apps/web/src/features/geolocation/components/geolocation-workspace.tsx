@@ -1,5 +1,3 @@
-'use client';
-
 import { Crosshair, ExternalLink, MapPin } from 'lucide-react';
 import { CopyButton } from '@/components/copy-button';
 import { Button } from '@/components/ui/button';

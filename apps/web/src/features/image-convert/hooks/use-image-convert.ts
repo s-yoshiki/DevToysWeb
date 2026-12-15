@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { useTranslate } from '@/hooks/use-translate';
 import { encodeImage, type ImageFormat, maxImageFileSize } from '@/libs/domain/image';

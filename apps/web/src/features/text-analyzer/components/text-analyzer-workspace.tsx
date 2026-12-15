@@ -1,5 +1,3 @@
-'use client';
-
 import { CopyButton } from '@/components/copy-button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';

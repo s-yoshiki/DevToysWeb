@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo, useState } from 'react';
 import { describeSubnet, type SubnetSummary } from '@/features/subnet/functions/subnet';
 

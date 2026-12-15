@@ -1,7 +1,5 @@
-'use client';
-
 import { CornerDownLeft, History, Search } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/libs/navigation';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';

@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { lookupWhois, type WhoisReport } from '@/libs/api/diagnostics-client';
 

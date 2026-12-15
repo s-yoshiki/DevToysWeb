@@ -1,5 +1,3 @@
-'use client';
-
 import { LoaderCircle, Search } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';

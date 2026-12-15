@@ -1,23 +1,24 @@
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { Outlet, useParams } from '@tanstack/react-router';
+import { Suspense, useEffect } from 'react';
 import { LocaleProvider } from '@/components/locale-provider';
 import { contentPageLinks } from '@/features/content/domain/page-slugs';
 import { AppHeader } from '@/features/navigation/components/app-header';
 import { AppSidebar } from '@/features/navigation/components/app-sidebar';
-import { getDictionary, isLocale, locales } from '@/i18n/dictionaries';
-import styles from './layout.module.css';
+import { getDictionary, isLocale } from '@/i18n/dictionaries';
+import { Link } from '@/libs/navigation';
+import styles from './locale-layout.module.css';
 
-export const generateStaticParams = () => locales.map((locale) => ({ locale }));
-const LocaleLayout = async ({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) => {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+export const LocaleLayout = () => {
+  const { locale } = useParams({ strict: false });
+  const valid = locale !== undefined && isLocale(locale);
+
+  useEffect(() => {
+    if (valid) document.documentElement.lang = locale;
+  }, [valid, locale]);
+
+  if (!valid) return null;
   const dictionary = getDictionary(locale);
+
   return (
     <LocaleProvider locale={locale} dictionary={dictionary}>
       <div data-app-chrome="header">
@@ -30,7 +31,9 @@ const LocaleLayout = async ({
         <div className={styles.div3}>
           {/* the document has one main landmark by design. */}
           <main id="main-content" tabIndex={-1} className={styles.main1}>
-            {children}
+            <Suspense fallback={null}>
+              <Outlet />
+            </Suspense>
           </main>
           <footer data-app-chrome="footer" className={styles.footer1}>
             <div className={styles.div4}>
@@ -55,5 +58,3 @@ const LocaleLayout = async ({
     </LocaleProvider>
   );
 };
-
-export default LocaleLayout;

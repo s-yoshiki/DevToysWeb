@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo, useState } from 'react';
 import { analyzeText, convertCases } from '@/features/text-analyzer/functions/text-case';
 

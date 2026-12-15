@@ -1,5 +1,3 @@
-'use client';
-
 import { Camera, Play, Square, SwitchCamera } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';

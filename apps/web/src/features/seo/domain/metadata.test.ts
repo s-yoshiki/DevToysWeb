@@ -12,9 +12,9 @@ describe('toolMetadata', () => {
       const descriptions = new Set<string>();
       for (const tool of tools) {
         const meta = toolMetadata(tool, locale);
-        titles.add(String(meta.title));
-        descriptions.add(String(meta.description));
-        assert.ok(!(meta.keywords as string[]).includes(tool.pathSlug.split('-')[0] ?? '#'));
+        titles.add(meta.title);
+        descriptions.add(meta.description);
+        assert.ok(!meta.keywords.includes(tool.pathSlug.split('-')[0] ?? '#'));
       }
       assert.equal(titles.size, tools.length);
       assert.equal(descriptions.size, tools.length);

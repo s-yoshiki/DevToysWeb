@@ -1,5 +1,3 @@
-'use client';
-
 import { Type } from 'lucide-react';
 import { CopyButton } from '@/components/copy-button';
 import { useLocale } from '@/components/locale-provider';

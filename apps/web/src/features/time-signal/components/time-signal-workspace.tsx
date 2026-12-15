@@ -1,5 +1,3 @@
-'use client';
-
 import { BellRing, CircleAlert, Volume2 } from 'lucide-react';
 import { useId } from 'react';
 import { useLocale } from '@/components/locale-provider';

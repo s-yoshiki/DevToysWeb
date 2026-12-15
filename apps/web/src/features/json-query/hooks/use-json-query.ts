@@ -1,5 +1,3 @@
-'use client';
-
 import Ajv from 'ajv';
 import { JSONPath } from 'jsonpath-plus';
 import { useMemo, useState } from 'react';

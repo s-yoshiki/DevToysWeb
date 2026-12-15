@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Card, CardContent } from '@/components/ui/card';

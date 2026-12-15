@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 
 import { DateField, NumberField, SelectField, TextField } from '@/components/search/fields';

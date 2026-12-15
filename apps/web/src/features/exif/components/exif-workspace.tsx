@@ -1,5 +1,3 @@
-'use client';
-
 import { Download, MapPin, ShieldCheck } from 'lucide-react';
 import { useId } from 'react';
 import { Button } from '@/components/ui/button';

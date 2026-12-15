@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { inspectPage, type SiteReport } from '@/libs/api/diagnostics-client';
 

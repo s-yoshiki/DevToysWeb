@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 
 export type InfoRow = { label: { ja: string; en: string }; value: string };

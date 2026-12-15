@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo, useState } from 'react';
 import { querySelectorAll, type SelectorMode } from '@/features/selector/functions/selector';
 
