@@ -1,5 +1,3 @@
-'use client';
-
 import { useLocale } from '@/components/locale-provider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { WorkspaceShell } from '@/components/workspace-shell';

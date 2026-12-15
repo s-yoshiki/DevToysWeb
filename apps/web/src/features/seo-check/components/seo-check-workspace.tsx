@@ -1,5 +1,3 @@
-'use client';
-
 import { Check, CircleAlert, LoaderCircle, Play, X } from 'lucide-react';
 import { useId } from 'react';
 import { useLocale } from '@/components/locale-provider';

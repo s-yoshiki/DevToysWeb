@@ -1,42 +1,41 @@
-'use client';
-
 import Editor, { loader, type OnMount } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor';
 import { useTheme } from 'next-themes';
 import { useEffect, useRef } from 'react';
+import CssWorker from 'monaco-editor/language/css/css.worker.js?worker';
+import HtmlWorker from 'monaco-editor/language/html/html.worker.js?worker';
+import JsonWorker from 'monaco-editor/language/json/json.worker.js?worker';
+import TsWorker from 'monaco-editor/language/typescript/ts.worker.js?worker';
+import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
 import { cn } from '@/libs/utils';
 import type { CodeEditorProps } from './code-editor-types';
 import styles from './code-editor-impl.module.css';
 
 /*
- * Self-hosted Monaco. `output: 'export'` ships to CloudFront under a strict CSP,
- * so nothing may come from a CDN. We bundle the full `monaco-editor` package and
- * hand its language workers to the bundler via `new Worker(new URL(...))`, a
- * pattern both webpack and Turbopack turn into local static chunks. This module
- * is only ever loaded in the browser (via a `ssr: false` dynamic import), so the
- * top-level `monaco` import never runs during the Node prerender.
+ * Self-hosted Monaco. The site ships to CloudFront under a strict CSP, so nothing
+ * may come from a CDN. We bundle the full `monaco-editor` package and hand its
+ * language workers to Vite through `?worker` imports, which become local static
+ * chunks. This module is only ever loaded lazily in the browser.
  */
 if (typeof window !== 'undefined') {
   const monacoEnvironment: monaco.Environment = {
     getWorker(_workerId: string, label: string) {
       switch (label) {
         case 'json':
-          return new Worker(new URL('monaco-editor/language/json/json.worker.js', import.meta.url));
+          return new JsonWorker();
         case 'css':
         case 'scss':
         case 'less':
-          return new Worker(new URL('monaco-editor/language/css/css.worker.js', import.meta.url));
+          return new CssWorker();
         case 'html':
         case 'handlebars':
         case 'razor':
-          return new Worker(new URL('monaco-editor/language/html/html.worker.js', import.meta.url));
+          return new HtmlWorker();
         case 'typescript':
         case 'javascript':
-          return new Worker(
-            new URL('monaco-editor/language/typescript/ts.worker.js', import.meta.url),
-          );
+          return new TsWorker();
         default:
-          return new Worker(new URL('monaco-editor/editor/editor.worker.js', import.meta.url));
+          return new EditorWorker();
       }
     },
   };

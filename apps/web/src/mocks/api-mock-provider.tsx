@@ -1,13 +1,11 @@
-'use client';
-
 import { useEffect } from 'react';
+import { apiMocksEnabled } from '@/libs/config';
 
 /**
  * Both flags are inlined at build time, so a production export drops this branch
  * — and the dynamic import with it — leaving no MSW code in the shipped bundle.
  */
-const enabled =
-  process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_API_MOCKS === 'enabled';
+const enabled = import.meta.env.DEV && apiMocksEnabled();
 
 /**
  * Starts the mock service worker so the server-backed tools (site diagnostics,

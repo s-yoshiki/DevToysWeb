@@ -1,8 +1,5 @@
-'use client';
-
 import { Braces, Languages, Menu, Search } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { Link, usePathname, useRouter } from '@/libs/navigation';
 import { useEffect, useState } from 'react';
 import { GithubIcon } from '@/components/icons/github-icon';
 import { useLocale } from '@/components/locale-provider';

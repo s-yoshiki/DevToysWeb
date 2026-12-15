@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 
 const maxFileSize = 5 * 1024 * 1024;

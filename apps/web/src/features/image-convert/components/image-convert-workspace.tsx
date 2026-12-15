@@ -1,5 +1,3 @@
-'use client';
-
 import { Download } from 'lucide-react';
 import { useId } from 'react';
 import { SegmentedControl } from '@/components/segmented-control';

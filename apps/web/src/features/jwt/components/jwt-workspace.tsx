@@ -1,5 +1,3 @@
-'use client';
-
 import { LoaderCircle, Play } from 'lucide-react';
 import { useId } from 'react';
 import { ApiResult } from '@/components/api-result';

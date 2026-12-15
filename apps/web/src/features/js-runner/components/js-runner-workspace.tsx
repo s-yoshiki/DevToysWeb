@@ -1,5 +1,3 @@
-'use client';
-
 import { Loader2, Play, Square } from 'lucide-react';
 import { useId } from 'react';
 import { CodeEditor } from '@/components/code-editor';

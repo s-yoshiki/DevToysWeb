@@ -1,5 +1,3 @@
-'use client';
-
 import { CodeEditor } from '@/components/code-editor';
 import { CopyButton } from '@/components/copy-button';
 import { Card, CardContent } from '@/components/ui/card';

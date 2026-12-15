@@ -1,5 +1,5 @@
 import { ArrowUpRight, Braces, ChevronRight } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/libs/navigation';
 import { getDictionary, type Locale } from '@/i18n/dictionaries';
 import { type ContentPageSlug, contentPageLinks } from '../domain/page-slugs';
 import styles from './content-page.module.css';

@@ -57,7 +57,6 @@ export class DevToysStack extends cdk.Stack {
     const distribution = new cloudfront.Distribution(this, 'Distribution', {
       domainNames: [props.domainName],
       certificate: props.certificate,
-      defaultRootObject: 'index.html',
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(siteBucket),
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
@@ -91,12 +90,14 @@ export class DevToysStack extends cdk.Stack {
     });
 
     void new s3deploy.BucketDeployment(this, 'DeployWebsite', {
-      sources: [s3deploy.Source.asset(path.join(repositoryRoot, 'apps/web/out'))],
+      sources: [s3deploy.Source.asset(path.join(repositoryRoot, 'apps/web/dist'))],
       destinationBucket: siteBucket,
       distribution,
       distributionPaths: ['/*'],
       prune: true,
-      // The export is ~1,300 objects. Lambda CPU scales with memory, and the
+      // Short TTL so a deploy reaches users quickly; asset file names are hashed.
+      cacheControl: [s3deploy.CacheControl.fromString('public, max-age=300')],
+      // The build is ~350 objects. Lambda CPU scales with memory, and the
       // handler's timeout is already at the 15 minute service maximum, so more
       // memory is the only way to keep the upload inside it. 1,769 MiB is one
       // full vCPU.

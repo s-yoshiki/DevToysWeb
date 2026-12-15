@@ -1,5 +1,3 @@
-'use client';
-
 import { Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useId } from 'react';
 import { ToggleRow } from '@/components/segmented-control';

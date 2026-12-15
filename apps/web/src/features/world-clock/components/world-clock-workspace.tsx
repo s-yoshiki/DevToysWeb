@@ -1,5 +1,3 @@
-'use client';
-
 import { Moon, Plus, Sun, X } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';

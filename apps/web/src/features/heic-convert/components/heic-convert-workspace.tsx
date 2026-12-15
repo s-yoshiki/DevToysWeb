@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 
 import { BatchFileList } from '@/components/batch-file-list';

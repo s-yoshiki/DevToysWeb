@@ -1,9 +1,11 @@
+import { diagnosticsApiUrl } from '@/libs/config';
+
 /**
  * CloudFront routes `/api` to the Lambda, so a relative base works in
  * production. Resolved per call so tests can point the client at a mock origin.
  */
 const apiBase = () => {
-  const configured = process.env.NEXT_PUBLIC_DIAGNOSTICS_API_URL?.replace(/\/$/, '');
+  const configured = diagnosticsApiUrl()?.replace(/\/$/, '');
   if (!configured) return '/api';
   return configured.endsWith('/api') ? configured : `${configured}/api`;
 };

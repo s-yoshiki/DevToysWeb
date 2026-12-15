@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/libs/navigation';
 import type { Locale } from '@/i18n/dictionaries';
 import type { ToolDefinition } from '@/libs/domain/catalog';
 import { getToolPath } from '@/libs/domain/tool-path';

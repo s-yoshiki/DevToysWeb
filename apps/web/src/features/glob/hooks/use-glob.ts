@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo, useState } from 'react';
 import { defaultGlobOptions, type GlobOptions, matchPaths } from '@/features/glob/functions/glob';
 

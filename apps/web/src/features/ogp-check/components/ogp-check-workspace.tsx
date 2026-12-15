@@ -1,5 +1,3 @@
-'use client';
-
 import { Check, ImageOff, LoaderCircle, Minus, Play, X } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';

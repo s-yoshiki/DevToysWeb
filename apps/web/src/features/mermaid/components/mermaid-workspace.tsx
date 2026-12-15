@@ -1,5 +1,3 @@
-'use client';
-
 import { CodeEditor } from '@/components/code-editor';
 import { Card, CardContent } from '@/components/ui/card';
 import { ErrorBanner, Pane, PaneHeader } from '@/components/workspace-panes';

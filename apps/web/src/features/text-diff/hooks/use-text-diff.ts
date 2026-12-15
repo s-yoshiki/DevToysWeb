@@ -1,5 +1,3 @@
-'use client';
-
 import { diffWordsWithSpace } from 'diff';
 import { useMemo, useState } from 'react';
 

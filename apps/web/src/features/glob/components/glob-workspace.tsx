@@ -1,5 +1,3 @@
-'use client';
-
 import { Check, X } from 'lucide-react';
 import { useId } from 'react';
 import { CodeEditor } from '@/components/code-editor';

@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect } from 'react';
 import { recordToolVisit } from '@/hooks/use-recent-tools';
 import { findTool } from '@/libs/domain/catalog';

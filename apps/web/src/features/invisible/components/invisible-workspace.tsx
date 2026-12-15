@@ -1,5 +1,3 @@
-'use client';
-
 import { Eye, Search, Sparkles, Trash2 } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';

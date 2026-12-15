@@ -1,8 +1,5 @@
-'use client';
-
 import { ChevronDown, History, LayoutGrid, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { Link, usePathname } from '@/libs/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Button } from '@/components/ui/button';

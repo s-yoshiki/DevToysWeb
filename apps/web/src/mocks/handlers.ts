@@ -4,7 +4,7 @@ import { diagnoseFixture, jwtVerifyFixture, whoisFixture } from './fixtures';
 /**
  * Handlers for every `apps/api` route the browser calls. Paths start with `*`
  * so they match both the relative `/api` base used behind CloudFront and an
- * absolute `NEXT_PUBLIC_DIAGNOSTICS_API_URL`.
+ * absolute `VITE_DIAGNOSTICS_API_URL`.
  */
 
 const failed = (fallback: string) => (reason: unknown) =>

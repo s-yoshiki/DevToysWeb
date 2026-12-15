@@ -1,5 +1,3 @@
-'use client';
-
 import { createContext, useContext, useEffect } from 'react';
 import type { Dictionary, Locale } from '@/i18n/dictionaries';
 

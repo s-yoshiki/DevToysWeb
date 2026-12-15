@@ -1,6 +1,6 @@
 # ADR 0007: Next.js から TanStack Router の SPA（Vite）へ移行する
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-15
 - Supersedes: AGENTS.md の「Next.js App Router の静的エクスポート」に関する記述
 

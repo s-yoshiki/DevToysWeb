@@ -1,5 +1,3 @@
-'use client';
-
 import { CodeEditor } from '@/components/code-editor';
 import { languageForFormat } from '@/components/code-editor-language';
 import { CopyButton } from '@/components/copy-button';

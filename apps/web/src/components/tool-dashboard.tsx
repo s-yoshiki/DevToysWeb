@@ -1,5 +1,3 @@
-'use client';
-
 import { ArrowRight, History, LayoutGrid, Search, TrendingUp, X } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { useLocale } from '@/components/locale-provider';

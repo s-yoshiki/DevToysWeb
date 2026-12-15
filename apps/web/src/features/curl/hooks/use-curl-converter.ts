@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo, useState } from 'react';
 import { type CurlTarget, curlToCode, parseCurl } from '@/features/curl/functions/curl';
 

@@ -1,5 +1,3 @@
-'use client';
-
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { playBeep } from '@/libs/domain/audio';
 import { toMilliseconds } from '@/libs/domain/duration';

@@ -1,5 +1,3 @@
-'use client';
-
 import { CopyButton } from '@/components/copy-button';
 import { useLocale } from '@/components/locale-provider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

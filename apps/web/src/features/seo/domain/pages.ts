@@ -1,0 +1,98 @@
+import { contentPageLinks } from '@/features/content/domain/page-slugs';
+import { locales, type Locale } from '@/i18n/dictionaries';
+import { tools } from '@/libs/domain/catalog';
+import { homeMetadata, contentPageMetadata, toolMetadata, type PageMeta } from './metadata';
+import { absoluteUrl, alternatesFor, siteUrl } from './site';
+import {
+  breadcrumbJsonLd,
+  contentPageJsonLd,
+  toolJsonLd,
+  toolListJsonLd,
+  websiteJsonLd,
+} from './structured-data';
+
+export type PageEntry = {
+  locale: Locale;
+  /** Locale-less remainder: `''` for the home page. */
+  path: string;
+  /** Site-relative URL with the trailing slash, e.g. `/ja/converters/json/`. */
+  url: string;
+  meta: PageMeta;
+  jsonLd: Record<string, unknown>[];
+};
+
+export const homePage = (locale: Locale): PageEntry => ({
+  locale,
+  path: '',
+  url: `/${locale}/`,
+  meta: homeMetadata(locale),
+  jsonLd: [websiteJsonLd(locale), toolListJsonLd(locale)],
+});
+
+export const contentPage = (locale: Locale, slug: string): PageEntry | undefined => {
+  const link = contentPageLinks.find((entry) => entry.slug === slug);
+  if (!link) return undefined;
+  return {
+    locale,
+    path: link.slug,
+    url: `/${locale}/${link.slug}/`,
+    meta: contentPageMetadata(link.slug, locale),
+    jsonLd: [contentPageJsonLd(link.slug, locale)],
+  };
+};
+
+export const toolPage = (
+  locale: Locale,
+  category: string,
+  pathSlug: string,
+): PageEntry | undefined => {
+  const tool = tools.find((entry) => entry.category === category && entry.pathSlug === pathSlug);
+  if (!tool) return undefined;
+  return {
+    locale,
+    path: `${tool.category}/${tool.pathSlug}`,
+    url: `/${locale}/${tool.category}/${tool.pathSlug}/`,
+    meta: toolMetadata(tool, locale),
+    jsonLd: [toolJsonLd(tool, locale), breadcrumbJsonLd(tool, locale)],
+  };
+};
+
+/** Every indexable page, in sitemap order: home, content pages, then tools. */
+export const allPages = (): PageEntry[] =>
+  locales
+    .flatMap((locale) => [
+      homePage(locale),
+      ...contentPageLinks.map(({ slug }) => contentPage(locale, slug)),
+      ...tools.map((tool) => toolPage(locale, tool.category, tool.pathSlug)),
+    ])
+    .filter((page): page is PageEntry => page !== undefined);
+
+const xmlEscape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+export const sitemapXml = () => {
+  const entries = allPages().map((page) => {
+    const links = Object.entries(alternatesFor(page.locale, page.path).languages)
+      .map(
+        ([lang, href]) =>
+          `    <xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(href)}"/>`,
+      )
+      .join('\n');
+    return [
+      '  <url>',
+      `    <loc>${xmlEscape(absoluteUrl(page.url))}</loc>`,
+      links,
+      '    <changefreq>monthly</changefreq>',
+      `    <priority>${page.path ? '0.8' : '1.0'}</priority>`,
+      '  </url>',
+    ].join('\n');
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...entries,
+    '</urlset>',
+    '',
+  ].join('\n');
+};
+
+export const robotsTxt = () => `User-Agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`;

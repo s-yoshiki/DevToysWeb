@@ -1,5 +1,3 @@
-'use client';
-
 import { formatTimeAnnouncement } from './time-signal';
 
 let activeUtterance: SpeechSynthesisUtterance | null = null;

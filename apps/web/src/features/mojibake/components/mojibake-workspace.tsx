@@ -1,5 +1,3 @@
-'use client';
-
 import { Sparkles, Wand2 } from 'lucide-react';
 import { CopyButton } from '@/components/copy-button';
 import { Button } from '@/components/ui/button';

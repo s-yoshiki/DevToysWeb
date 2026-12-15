@@ -1,7 +1,5 @@
-'use client';
-
 import { ArrowLeft, Braces, Compass, Home } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/libs/navigation';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { contentPageLinks } from '@/features/content/domain/page-slugs';

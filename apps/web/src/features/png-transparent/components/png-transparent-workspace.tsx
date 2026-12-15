@@ -1,5 +1,3 @@
-'use client';
-
 import { Download, Pipette } from 'lucide-react';
 import { useId } from 'react';
 import { ToggleRow } from '@/components/segmented-control';

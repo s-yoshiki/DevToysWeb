@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { type HmacAlgorithm, signHmac } from '@/features/hmac/functions/hmac';
 

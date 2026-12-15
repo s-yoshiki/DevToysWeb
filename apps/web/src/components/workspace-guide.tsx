@@ -1,5 +1,3 @@
-'use client';
-
 import { AlertTriangle, ChevronDown, ListChecks } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
 import type { ToolDefinition } from '@/libs/domain/catalog';

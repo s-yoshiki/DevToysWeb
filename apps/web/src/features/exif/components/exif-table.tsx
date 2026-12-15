@@ -1,5 +1,3 @@
-'use client';
-
 import type { ExifEntry } from '@/features/exif/functions/exif';
 import { useTranslate } from '@/hooks/use-translate';
 import styles from './exif-table.module.css';

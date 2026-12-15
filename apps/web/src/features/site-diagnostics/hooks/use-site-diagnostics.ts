@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { diagnoseSite } from '@/libs/api/diagnostics-client';
 import type { FullSiteReport } from '../types';

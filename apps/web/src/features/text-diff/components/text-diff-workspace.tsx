@@ -1,5 +1,3 @@
-'use client';
-
 import { Card, CardContent } from '@/components/ui/card';
 import { CodeArea, Pane, PaneGrid, PaneHeader } from '@/components/workspace-panes';
 import { WorkspaceShell } from '@/components/workspace-shell';

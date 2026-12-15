@@ -1,5 +1,3 @@
-'use client';
-
 import { Dices, ListChecks, Search, Sparkles } from 'lucide-react';
 import { useId, useMemo } from 'react';
 import { CopyButton } from '@/components/copy-button';

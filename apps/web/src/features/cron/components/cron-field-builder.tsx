@@ -1,5 +1,3 @@
-'use client';
-
 import { SegmentedControl } from '@/components/segmented-control';
 import { Input } from '@/components/ui/input';
 import { useTranslate } from '@/hooks/use-translate';

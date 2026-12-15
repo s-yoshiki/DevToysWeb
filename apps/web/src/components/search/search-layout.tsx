@@ -1,5 +1,3 @@
-'use client';
-
 import { ExternalLink } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
 import { Button, buttonClassName } from '@/components/ui/button';
