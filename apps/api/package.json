@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@hono/aws-lambda": "catalog:",
     "hono": "catalog:"
   },
   "devDependencies": {

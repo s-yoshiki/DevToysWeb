@@ -10,6 +10,6 @@ export const worker = setupWorker(...handlers);
 export const startWorker = () =>
   worker.start({
     serviceWorker: { url: '/mockServiceWorker.js' },
-    onUnhandledRequest: 'bypass',
+    onUnhandledFrame: 'bypass',
     quiet: false,
   });
