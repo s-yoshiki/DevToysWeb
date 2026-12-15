@@ -2,7 +2,7 @@
 
 import { ExternalLink } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button, buttonClassName } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -119,7 +119,7 @@ export const SearchPreview = ({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants(), 'w-full')}
+            className={buttonClassName({ className: 'w-full' })}
           >
             <ExternalLink className="size-4" />
             {actionLabel}

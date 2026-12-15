@@ -1,0 +1,84 @@
+/* `@layer components`: utilities passed via `className` still win during the Tailwind phase-out (ADR 0006). */
+@layer components {
+  .badge {
+    display: inline-flex;
+    width: fit-content;
+    height: 1.25rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    overflow: hidden;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 2rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast) var(--easing-standard),
+      color var(--duration-fast) var(--easing-standard);
+  }
+
+  .badge:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent);
+  }
+
+  .badge > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    pointer-events: none;
+  }
+
+  .default {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  a.default:hover {
+    background: color-mix(in srgb, var(--primary) 80%, transparent);
+  }
+
+  .secondary {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+
+  a.secondary:hover {
+    background: color-mix(in srgb, var(--secondary) 80%, transparent);
+  }
+
+  .destructive {
+    background: color-mix(in srgb, var(--destructive) 10%, transparent);
+    color: var(--destructive);
+  }
+
+  a.destructive:hover {
+    background: color-mix(in srgb, var(--destructive) 20%, transparent);
+  }
+
+  .outline {
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  a.outline:hover {
+    background: var(--muted);
+    color: var(--muted-foreground);
+  }
+
+  .ghost:hover {
+    background: var(--muted);
+    color: var(--muted-foreground);
+  }
+
+  .link {
+    color: var(--primary);
+    text-underline-offset: 4px;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+}

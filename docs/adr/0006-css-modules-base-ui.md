@@ -22,41 +22,50 @@ headless コンポーネントに寄せたい。
 
 ## Decision
 
-1. スタイルは **CSS Modules**（`*.module.css`）で書く。コンポーネントと同じフォルダに置く。
+実装の作法は、同じ作者の [s-yoshiki/yagip](https://github.com/s-yoshiki/yagip)
+（`packages/ui` の Base UI + CSS Modules）に合わせる。
+
+1. スタイルは **CSS Modules** で書く。コンポーネントと同じフォルダに `<kebab-case>.module.css` を置く
+   （既存の tsx ファイル名は変えない）。
 2. **Base UI**（`@base-ui/react`）を振る舞いの層にする。`components/ui/` の各プリミティブは
-   「Base UI + CSS Module」の薄いラッパーにし、公開 props は現状を保つ。
-3. デザイントークンは既存の CSS 変数を使い続ける。足りない値は `globals.css` に追加する:
-   スペーシング（`--space-1` … `--space-12`）、角丸、フォントサイズ、影、`--editor-*`。
-4. クラスの結合は `clsx` だけを使う。`tailwind-merge`、`class-variance-authority`、`tw-animate-css`、
-   `shadcn`、`tailwindcss`、`@tailwindcss/postcss` は最後に削除する。バリアントは `data-*` 属性
-   （例: `data-variant="outline"`）に対する CSS セレクタで表現する。
-5. レスポンシブは共通のブレークポイント（640 / 768 / 1024px）を `@media` に直接書く。値は
-   `docs/` ではなく `globals.css` の先頭コメントに 1 か所だけ記す。
-6. ダークモードは既存の `.dark` クラスを使い、`:global(.dark) .root { … }` と書く。
-7. アニメーションは `@keyframes` を `globals.css` に置いて共有する（`tw-animate-css` の代替）。
+   「Base UI + CSS Module」の薄いラッパーにし、公開 props は現状を保つ（yagip の `Button`、`Modal` と同じ形）。
+3. バリアントは props から `styles[variant]` のクラスを選んで表す。`className` は props で受け取り、
+   `[styles.root, styles[variant], className].filter(Boolean).join(' ')` で結合する。
+   `class-variance-authority` と `tailwind-merge` は使わない。
+4. テーマは **`light-dark()`** で切り替える。`:root` に `color-scheme: light dark` を置き、
+   `next-themes` が付ける `.dark` クラスには `color-scheme: dark`、ライト指定には `color-scheme: light` を当てる。
+   コンポーネントの CSS に `.dark` セレクタを書かない。
+5. トークンは `globals.css` の CSS 変数にそろえる。色は意味付けした名前（`--surface`, `--text-secondary`,
+   `--accent-strong`, `--border` など）、余白は `--space-1,2,3,4,6,8,12`、角丸は `--radius-sm,md,lg,pill`、
+   文字は `--font-size-xs…2xl`、動きは `--duration-fast` / `--easing-standard`。存在しないトークンは使わない。
+   既存の `--bg`, `--accent` などは、移行が終わるまで別名として残す。
+6. レスポンシブは `@media (max-width: 1023px)`（ペインの縦積み）と `@media (max-width: 600px)`（スマートフォン）
+   の 2 つに絞る。`prefers-reduced-motion` を尊重する。
+7. `@keyframes` は `globals.css` に置いて共有する（`tw-animate-css` の代替）。
+8. Tailwind 関連（`tailwindcss`、`@tailwindcss/postcss`、`tailwind-merge`、`class-variance-authority`、
+   `tw-animate-css`、`shadcn`、`components.json`、`postcss.config.mjs`）は、最後の段階でまとめて削除する。
 
-### 移行手順（段階的に共存させる）
+### 移行手順（低コストで段階的に）
 
-Tailwind と CSS Modules は同時に動くため、1 回の巨大な PR にはしない。
+厳密な視覚回帰テストは行わない。各段階で `pnpm verify` と `pnpm build` を通し、代表ページ
+（ホーム、JSON 整形、UUID、フォーム型のツール）を `ja` / `en`、ライト/ダーク、スマートフォン幅で目視する。
+Tailwind と CSS Modules は共存できるので、1 つのコンポーネントはどちらか一方だけで書く。
 
-| 段階 | 内容                                                                                                                                     | 完了条件                               |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| 0    | 視覚回帰の基準を作る: 代表 12 ルート × ライト/ダーク × デスクトップ/モバイルのスクリーンショットを取得するスクリプトを `scripts/` に置く | 基準画像が再現できる                   |
-| 1    | `globals.css` のトークン拡充と `@keyframes`、リセット CSS                                                                                | 既存の見た目が変わらない               |
-| 2    | `components/ui/` の 13 プリミティブを Base UI + CSS Module に置換                                                                        | 全呼び出しが無変更で動く               |
-| 3    | 共通コンポーネント（shell、panes、status-bar、app-header、sidebar、tool-card、search など）                                              |                                        |
-| 4    | ワークスペースを feature 単位で移行（1 PR あたり 5〜8 ツール）                                                                           | 各 PR で基準画像との差分を確認         |
-| 5    | Tailwind 関連の依存、`postcss.config.mjs`、`components.json`、`cn` の削除。`AGENTS.md` を更新                                            | `pnpm verify` と静的エクスポートが通る |
-
-段階 4 の間は Tailwind と CSS Modules が混在する。同じ要素に両方を当てない（どちらかに統一）。
+| 段階 | 内容                                                                                                           |
+| ---- | -------------------------------------------------------------------------------------------------------------- |
+| 1    | `globals.css` にトークン（`light-dark()` 版）、`@keyframes`、`color-scheme` を追加する。既存の見た目は変えない |
+| 2    | `components/ui/` の 13 プリミティブを Base UI + CSS Module に置換する（呼び出し側は無変更）                    |
+| 3    | 共通コンポーネント（shell、panes、status-bar、header、sidebar、tool-card、search など）                        |
+| 4    | ワークスペースを feature 単位で移行する。ADR 0005 のフェーズ 2・3 は、ここで一緒に進める                       |
+| 5    | Tailwind 関連の依存と設定を削除し、`AGENTS.md` を更新する                                                      |
 
 ## Consequences
 
 - JSX から utility class の羅列が消え、スタイルが CSS として読める。トークンの一元管理がしやすい。
-- 約 1,900 か所の書き換えになる。視覚回帰の検出手段（段階 0）が無いと見落としが出る。
+- 約 1,900 か所の書き換えになる。厳密な視覚回帰テストを行わないため、細かな見た目の差は目視で拾う。
 - shadcn の CLI で部品を追加できなくなる。新しい部品は Base UI から手で組む。
 - ADR 0005 のフェーズ 1 は Tailwind で書かれているため、段階 3 で CSS Modules に書き直す。
-  ADR 0005 のフェーズ 2・3 は、この移行と二重作業にならないよう、段階 4 に合わせて進める。
+  ADR 0005 のフェーズ 2・3 は、二重作業にならないよう段階 4 に合わせて進める。
 - CSS Modules はクラス名を局所化するので、`[data-workspace-shell] [data-slot='card']` のような
   外側からの一括上書きは使えなくなる。必要なら `:global` か、コンポーネント側の props で表現する。
 
@@ -66,4 +75,5 @@ Tailwind と CSS Modules は同時に動くため、1 回の巨大な PR には�
   ビルド設定は残るため採用しない。
 - **vanilla-extract / Panda などの CSS-in-TS**: 型付きだが新しいビルド依存が増え、静的エクスポートでの
   検証コストがかかるため採用しない。
-- **一括で書き換える**: 差分が大きすぎてレビューと視覚確認ができないため採用しない。
+- **一括で書き換える**: 差分が大きすぎてレビューと目視確認ができないため採用しない。
+- **視覚回帰のスクリーンショット基盤を先に作る**: 費用に見合わないため採用しない（目視で代替する）。
