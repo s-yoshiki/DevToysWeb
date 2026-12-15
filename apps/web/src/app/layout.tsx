@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
-import { ogImage, siteName, siteUrl } from '@/features/seo/domain/site';
+import { ogImageFor, siteName, siteUrl } from '@/features/seo/domain/site';
 import { ApiMockProvider } from '@/mocks/api-mock-provider';
 
 export const metadata: Metadata = {
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   // `.json` rather than `.webmanifest`: `aws s3 sync` only guesses a usable
   // content type for extensions it knows, and browsers accept application/json.
   manifest: '/manifest.json',
-  openGraph: { type: 'website', siteName, images: [ogImage] },
-  twitter: { card: 'summary_large_image', images: [ogImage] },
+  openGraph: { type: 'website', siteName, images: [ogImageFor('ja')] },
+  twitter: { card: 'summary_large_image', images: [ogImageFor('ja')] },
   formatDetection: { telephone: false, email: false, address: false },
 };
 
@@ -38,10 +38,10 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
       <body>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-YCXXYP9PZH"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         {/* Next uses this stable id to deduplicate the analytics script. */}
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
