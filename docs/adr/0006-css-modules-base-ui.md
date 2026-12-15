@@ -43,29 +43,34 @@ headless コンポーネントに寄せたい。
    の 2 つに絞る。`prefers-reduced-motion` を尊重する。
 7. `@keyframes` は `globals.css` に置いて共有する（`tw-animate-css` の代替）。
 8. Tailwind 関連（`tailwindcss`、`@tailwindcss/postcss`、`tailwind-merge`、`class-variance-authority`、
-   `tw-animate-css`、`shadcn`、`components.json`、`postcss.config.mjs`）は、最後の段階でまとめて削除する。
+   `tw-animate-css`、`shadcn`、`components.json`、`postcss.config.mjs`）は、codemod の完了後にまとめて削除する。
 
-### 移行手順（低コストで段階的に）
+### 移行手順（一括置換）
 
-厳密な視覚回帰テストは行わない。各段階で `pnpm verify` と `pnpm build` を通し、代表ページ
-（ホーム、JSON 整形、UUID、フォーム型のツール）を `ja` / `en`、ライト/ダーク、スマートフォン幅で目視する。
-Tailwind と CSS Modules は共存できるので、1 つのコンポーネントはどちらか一方だけで書く。
+Tailwind との共存期間は設けず、機械変換（codemod）で一度に置き換える。厳密な視覚回帰テストは行わない。
+各ステップで `pnpm typecheck`、`pnpm test`、`pnpm build` を通し、代表ページ（ホーム、JSON 整形、UUID、
+フォーム型のツール）を `ja` / `en`、ライト/ダーク、スマートフォン幅で目視する。
 
-| 段階 | 内容                                                                                                           |
-| ---- | -------------------------------------------------------------------------------------------------------------- |
-| 1    | `globals.css` にトークン（`light-dark()` 版）、`@keyframes`、`color-scheme` を追加する。既存の見た目は変えない |
-| 2    | `components/ui/` の 13 プリミティブを Base UI + CSS Module に置換する（呼び出し側は無変更）                    |
-| 3    | 共通コンポーネント（shell、panes、status-bar、header、sidebar、tool-card、search など）                        |
-| 4    | ワークスペースを feature 単位で移行する。ADR 0005 のフェーズ 2・3 は、ここで一緒に進める                       |
-| 5    | Tailwind 関連の依存と設定を削除し、`AGENTS.md` を更新する                                                      |
+1. **codemod**: Tailwind 自身のコンパイラで、ソース中の全クラス文字列から実際の CSS を生成し、
+   ファイルごとの `*.module.css` と `styles.xxx` に置き換える。`className` 属性、`cn()` / `cva()` / `clsx()` の引数、
+   `*Class*` 名の変数やプロパティを対象にし、`group` / `peer` のマーカークラスは文字列のまま残して、
+   セレクタ側は `:global()` で参照する。
+2. **グローバル CSS**: テーマ変数、リセット、`@property`、`@keyframes` は、生成結果から 1 つの通常の
+   CSS ファイルに書き出して `globals.css` から読み込む（Tailwind のランタイムには依存しない）。
+3. **レイヤー**: `components/ui/` の CSS は `@layer components`、それ以外は `@layer utilities` に置く。
+   呼び出し側の `className` による上書きが、モジュールの読み込み順に左右されないようにするため。
+4. **手作業の仕上げ**: `@apply` を含む `globals.css`、cva を使う部品、className 以外の文字列
+   （背景のチェック柄、状態バッジの色など）。
+5. **削除**: Tailwind 関連の依存と設定、`cn` の `tailwind-merge`、`AGENTS.md` の記述を更新する。
+
+ADR 0005 のフェーズ 2・3（IDE 風 UI の残り）は、この移行の後に行う。
 
 ## Consequences
 
 - JSX から utility class の羅列が消え、スタイルが CSS として読める。トークンの一元管理がしやすい。
 - 約 1,900 か所の書き換えになる。厳密な視覚回帰テストを行わないため、細かな見た目の差は目視で拾う。
 - shadcn の CLI で部品を追加できなくなる。新しい部品は Base UI から手で組む。
-- ADR 0005 のフェーズ 1 は Tailwind で書かれているため、段階 3 で CSS Modules に書き直す。
-  ADR 0005 のフェーズ 2・3 は、二重作業にならないよう段階 4 に合わせて進める。
+- ADR 0005 のフェーズ 1 のコードも一括置換の対象になる。フェーズ 2・3 は、この移行の後に行う。
 - CSS Modules はクラス名を局所化するので、`[data-workspace-shell] [data-slot='card']` のような
   外側からの一括上書きは使えなくなる。必要なら `:global` か、コンポーネント側の props で表現する。
 
