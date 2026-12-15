@@ -1,4 +1,5 @@
 import { notFound, useParams } from '@tanstack/react-router';
+import { RelatedTools } from '@/components/related-tools';
 import { ToolDashboard } from '@/components/tool-dashboard';
 import { ToolWorkspace } from '@/components/tool-workspace';
 import { ContentPage } from '@/features/content/components/content-page';
@@ -53,6 +54,7 @@ export const ToolRoute = () => {
     <>
       <Head page={page} />
       <ToolWorkspace slug={tool.slug} />
+      <RelatedTools tool={tool} />
     </>
   );
 };

@@ -2,6 +2,7 @@ import { contentPageLinks } from '@/features/content/domain/page-slugs';
 import { locales, type Locale } from '@/i18n/dictionaries';
 import { tools } from '@/libs/domain/catalog';
 import { homeMetadata, contentPageMetadata, toolMetadata, type PageMeta } from './metadata';
+import { contentBody, homeBody, toolBody } from './static-body';
 import { absoluteUrl, alternatesFor, siteUrl } from './site';
 import {
   breadcrumbJsonLd,
@@ -19,6 +20,8 @@ export type PageEntry = {
   url: string;
   meta: PageMeta;
   jsonLd: Record<string, unknown>[];
+  /** Static HTML placed in `#root` for crawlers; the client render replaces it. */
+  body: string;
 };
 
 export const homePage = (locale: Locale): PageEntry => ({
@@ -27,6 +30,7 @@ export const homePage = (locale: Locale): PageEntry => ({
   url: `/${locale}/`,
   meta: homeMetadata(locale),
   jsonLd: [websiteJsonLd(locale), toolListJsonLd(locale)],
+  body: homeBody(locale),
 });
 
 export const contentPage = (locale: Locale, slug: string): PageEntry | undefined => {
@@ -38,6 +42,7 @@ export const contentPage = (locale: Locale, slug: string): PageEntry | undefined
     url: `/${locale}/${link.slug}/`,
     meta: contentPageMetadata(link.slug, locale),
     jsonLd: [contentPageJsonLd(link.slug, locale)],
+    body: contentBody(link.slug, locale),
   };
 };
 
@@ -54,6 +59,7 @@ export const toolPage = (
     url: `/${locale}/${tool.category}/${tool.pathSlug}/`,
     meta: toolMetadata(tool, locale),
     jsonLd: [toolJsonLd(tool, locale), breadcrumbJsonLd(tool, locale)],
+    body: toolBody(tool, locale),
   };
 };
 
@@ -69,7 +75,7 @@ export const allPages = (): PageEntry[] =>
 
 const xmlEscape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export const sitemapXml = () => {
+export const sitemapXml = (lastmod = new Date().toISOString().slice(0, 10)) => {
   const entries = allPages().map((page) => {
     const links = Object.entries(alternatesFor(page.locale, page.path).languages)
       .map(
@@ -81,6 +87,7 @@ export const sitemapXml = () => {
       '  <url>',
       `    <loc>${xmlEscape(absoluteUrl(page.url))}</loc>`,
       links,
+      `    <lastmod>${lastmod}</lastmod>`,
       '    <changefreq>monthly</changefreq>',
       `    <priority>${page.path ? '0.8' : '1.0'}</priority>`,
       '  </url>',
