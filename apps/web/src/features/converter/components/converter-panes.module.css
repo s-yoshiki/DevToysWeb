@@ -1,0 +1,25 @@
+@layer utilities {
+  .span1 {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .icon1 {
+    width: calc(var(--spacing) * 3.5);
+    height: calc(var(--spacing) * 3.5);
+    color: var(--primary);
+  }
+  .badge1 {
+    font-family:
+      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+  .div1 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing);
+  }
+  .arrowLeftRight1 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+}

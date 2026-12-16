@@ -1,10 +1,9 @@
-'use client';
-
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Button } from '@/components/ui/button';
+import styles from './theme-toggle.module.css';
 
 export const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
@@ -26,8 +25,8 @@ export const ThemeToggle = () => {
     >
       {/* Swapped by CSS rather than state, so the served markup already matches
           the theme `next-themes` applies before paint. */}
-      <Sun className="hidden size-4 dark:block" />
-      <Moon className="size-4 dark:hidden" />
+      <Sun className={styles.sun1} />
+      <Moon className={styles.moon1} />
     </Button>
   );
 };

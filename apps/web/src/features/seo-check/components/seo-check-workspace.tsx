@@ -1,5 +1,3 @@
-'use client';
-
 import { Check, CircleAlert, LoaderCircle, Play, X } from 'lucide-react';
 import { useId } from 'react';
 import { useLocale } from '@/components/locale-provider';
@@ -15,11 +13,12 @@ import { useTranslate } from '@/hooks/use-translate';
 import { cn } from '@/libs/utils';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { auditSeo, type CheckLevel, countByLevel, scoreOf } from '../functions/seo-audit';
+import styles from './seo-check-workspace.module.css';
 
 const levelIcon: Record<CheckLevel, React.ReactNode> = {
-  pass: <Check className="size-4 text-success" />,
-  warn: <CircleAlert className="size-4 text-warning" />,
-  fail: <X className="size-4 text-destructive" />,
+  pass: <Check className={styles.check1} />,
+  warn: <CircleAlert className={styles.circleAlert1} />,
+  fail: <X className={styles.x1} />,
 };
 
 const groupOrder = ['basics', 'content', 'social', 'technical'] as const;
@@ -43,11 +42,11 @@ export const SeoCheckWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={page.clear}>
-      <div className="space-y-4">
-        <Card className="border-border/70">
-          <CardContent className="space-y-3 p-5">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardContent className={styles.cardContent1}>
             <Label htmlFor={`${fieldId}-seo-check-url`}>URL</Label>
-            <div className="flex gap-2">
+            <div className={styles.div2}>
               <Input
                 id={`${fieldId}-seo-check-url`}
                 value={page.url}
@@ -59,14 +58,14 @@ export const SeoCheckWorkspace = ({ tool }: WorkspaceProps) => {
               />
               <Button onClick={page.run} disabled={page.loading || !page.url.trim()}>
                 {page.loading ? (
-                  <LoaderCircle className="size-4 animate-spin" />
+                  <LoaderCircle className={styles.loaderCircle1} />
                 ) : (
-                  <Play className="size-4" />
+                  <Play className={styles.play1} />
                 )}
                 {t('診断', 'Audit')}
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className={styles.p1}>
               {t(
                 '1回のリクエストで取得できる範囲の基本的なオンページSEOを点検します。',
                 'Checks the on-page SEO signals available from a single request.',
@@ -76,31 +75,27 @@ export const SeoCheckWorkspace = ({ tool }: WorkspaceProps) => {
         </Card>
 
         {page.error && (
-          <Card className="overflow-hidden border-border/70">
+          <Card className={styles.card2}>
             <ErrorBanner message={page.error} />
           </Card>
         )}
 
         {page.report && (
           <>
-            <Card className="border-border/70">
-              <CardContent className="flex flex-wrap items-center gap-6 p-6">
-                <div className="flex items-baseline gap-1">
+            <Card className={styles.card1}>
+              <CardContent className={styles.cardContent2}>
+                <div className={styles.div3}>
                   <span
                     className={cn(
-                      'font-mono text-5xl font-semibold tabular-nums',
-                      score >= 80
-                        ? 'text-success'
-                        : score >= 60
-                          ? 'text-warning'
-                          : 'text-destructive',
+                      styles.span1,
+                      score >= 80 ? styles.span2 : score >= 60 ? styles.span3 : styles.span4,
                     )}
                   >
                     {score}
                   </span>
-                  <span className="text-sm text-muted-foreground">/ 100</span>
+                  <span className={styles.span5}>/ 100</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className={styles.div4}>
                   <Badge variant="secondary">
                     {t(`合格 ${totals.pass}`, `${totals.pass} passed`)}
                   </Badge>
@@ -111,30 +106,26 @@ export const SeoCheckWorkspace = ({ tool }: WorkspaceProps) => {
                     {t(`要修正 ${totals.fail}`, `${totals.fail} failed`)}
                   </Badge>
                 </div>
-                <p className="ml-auto min-w-0 break-all font-mono text-xs text-muted-foreground">
-                  {page.report.http.finalUrl}
-                </p>
+                <p className={styles.p2}>{page.report.http.finalUrl}</p>
               </CardContent>
             </Card>
 
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className={styles.div5}>
               {groupOrder.map((group) => {
                 const entries = checks.filter((item) => item.group === group);
                 return (
-                  <Card key={group} className="overflow-hidden border-border/70">
-                    <CardHeader className="border-b bg-muted/30 py-3">
-                      <CardTitle className="text-sm">{groupLabels[group]}</CardTitle>
+                  <Card key={group} className={styles.card2}>
+                    <CardHeader className={styles.cardHeader1}>
+                      <CardTitle className={styles.cardTitle1}>{groupLabels[group]}</CardTitle>
                     </CardHeader>
-                    <CardContent className="p-0">
-                      <ul className="divide-y">
+                    <CardContent className={styles.cardContent3}>
+                      <ul className={styles.ul1}>
                         {entries.map((item) => (
-                          <li key={item.id} className="flex items-start gap-3 px-5 py-3">
-                            <span className="mt-0.5 shrink-0">{levelIcon[item.level]}</span>
-                            <div className="min-w-0">
-                              <p className="text-sm font-medium">{item.label[locale]}</p>
-                              <p className="mt-0.5 break-words text-xs text-muted-foreground">
-                                {item.detail}
-                              </p>
+                          <li key={item.id} className={styles.li1}>
+                            <span className={styles.span6}>{levelIcon[item.level]}</span>
+                            <div className={styles.div6}>
+                              <p className={styles.p3}>{item.label[locale]}</p>
+                              <p className={styles.p4}>{item.detail}</p>
                             </div>
                           </li>
                         ))}

@@ -1,0 +1,31 @@
+@layer utilities {
+  .card1 {
+    overflow: hidden;
+    border-color: var(--border);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--border) 70%, transparent);
+    }
+  }
+  .cardContent1 {
+    display: grid;
+    min-height: 520px;
+    padding: 0px;
+  }
+  @media (width >= 64rem) {
+    .cardContent1 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .codeEditor1 {
+    min-height: calc(var(--spacing) * 64);
+  }
+  .pane1 {
+    background-color: transparent;
+  }
+  .article1 {
+    max-width: none;
+    flex: 1;
+    overflow: auto;
+    padding: calc(var(--spacing) * 6);
+  }
+}

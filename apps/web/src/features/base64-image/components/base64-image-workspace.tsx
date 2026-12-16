@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 
 import { CopyButton } from '@/components/copy-button';
@@ -11,9 +9,9 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useBase64Image } from '../hooks/use-base64-image';
+import styles from './base64-image-workspace.module.css';
 
-const checkerboard =
-  'bg-[linear-gradient(45deg,#eee_25%,transparent_25%),linear-gradient(-45deg,#eee_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#eee_75%),linear-gradient(-45deg,transparent_75%,#eee_75%)] bg-[length:20px_20px]';
+const checkerboard = styles.checkerboard1;
 
 export const Base64ImageWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -23,9 +21,9 @@ export const Base64ImageWorkspace = ({ tool }: WorkspaceProps) => {
   return (
     <WorkspaceShell tool={tool} onClear={image.clear}>
       <Card>
-        <CardContent className="grid gap-6 p-5 lg:grid-cols-2">
-          <div className="space-y-4">
-            <div className="space-y-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-base64-image-file`}>
                 {t('画像ファイル（最大5MB）', 'Image file (max 5 MB)')}
               </Label>
@@ -36,8 +34,8 @@ export const Base64ImageWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => image.loadFile(event.target.files?.[0])}
               />
             </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
+            <div className={styles.div2}>
+              <div className={styles.div3}>
                 <Label htmlFor={`${fieldId}-base64-image-data`}>Data URL</Label>
                 <CopyButton value={image.value} />
               </div>
@@ -45,18 +43,16 @@ export const Base64ImageWorkspace = ({ tool }: WorkspaceProps) => {
                 id={`${fieldId}-base64-image-data`}
                 value={image.value}
                 onChange={(event) => image.setValue(event.target.value)}
-                className="min-h-80 font-mono text-xs"
+                className={styles.textarea1}
               />
             </div>
           </div>
-          <div
-            className={`flex min-h-96 items-center justify-center rounded-xl border p-6 ${checkerboard}`}
-          >
+          <div className={`${styles.div4} ${checkerboard}`}>
             {image.valid ? (
               // the source is a client-side data URI
-              <img src={image.value} alt="Base64 preview" className="max-h-[28rem] max-w-full" />
+              <img src={image.value} alt="Base64 preview" className={styles.img1} />
             ) : (
-              <p className="text-sm text-destructive">
+              <p className={styles.p1}>
                 {t(
                   '有効なBase64画像Data URLを入力してください',
                   'Enter a valid Base64 image Data URL',

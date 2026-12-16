@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { type ExifEntry, hasLocationData, readExif } from '@/features/exif/functions/exif';
 import { useTranslate } from '@/hooks/use-translate';

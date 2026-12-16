@@ -1,0 +1,59 @@
+@layer utilities {
+  .cardContent1 {
+    padding: calc(var(--spacing) * 5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--muted-foreground);
+  }
+  .div1 {
+    display: grid;
+    gap: calc(var(--spacing) * 4);
+  }
+  @media (width >= 48rem) {
+    .div1 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .cardHeader1 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+    border-color: var(--border);
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .cardTitle1 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .cardContent2 {
+    padding: 0px;
+  }
+  .div2 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 4);
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+    border-color: var(--border);
+    padding-inline: calc(var(--spacing) * 5);
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .div2:last-child {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 0px;
+  }
+  .dt1 {
+    flex-shrink: 0;
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--muted-foreground);
+  }
+  .dd1 {
+    text-align: right;
+    font-family:
+      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    word-break: break-all;
+  }
+}

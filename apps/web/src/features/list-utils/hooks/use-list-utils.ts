@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo, useState } from 'react';
 import { defaultListOptions, formatList, type ListOptions } from '@/libs/domain/text-tools';
 

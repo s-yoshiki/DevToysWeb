@@ -1,5 +1,3 @@
-'use client';
-
 import { useLocale } from '@/components/locale-provider';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,6 +10,7 @@ import {
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import type { Bilingual } from './types';
+import styles from './fields.module.css';
 
 const Field = ({
   id,
@@ -24,10 +23,10 @@ const Field = ({
   hint?: string;
   children: React.ReactNode;
 }) => (
-  <div className="space-y-2">
+  <div className={styles.div1}>
     <Label htmlFor={id}>{label}</Label>
     {children}
-    {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+    {hint && <p className={styles.p1}>{hint}</p>}
   </div>
 );
 
@@ -107,8 +106,8 @@ export const SwitchField = ({
   checked: boolean;
   onChange: (checked: boolean) => void;
 }) => (
-  <div className="flex items-center justify-between gap-3">
-    <Label htmlFor={id} className="text-sm font-normal">
+  <div className={styles.div2}>
+    <Label htmlFor={id} className={styles.label1}>
       {label}
     </Label>
     <Switch id={id} checked={checked} onCheckedChange={onChange} />
@@ -136,7 +135,7 @@ export const SelectField = <Value extends string>({
         value={value}
         onValueChange={(next) => onChange((next as Value) ?? ('' as Value))}
       >
-        <SelectTrigger id={id} className="w-full">
+        <SelectTrigger id={id} className={styles.selectTrigger1}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

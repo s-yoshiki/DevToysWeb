@@ -1,12 +1,11 @@
-import type { Metadata } from 'next';
 import type { ContentPageSlug } from '@/features/content/domain/page-slugs';
 import { getDictionary, type Locale } from '@/i18n/dictionaries';
 import type { ToolDefinition } from '@/libs/domain/catalog';
-import { alternatesFor, ogImage, ogLocales, siteName } from './site';
+import { alternatesFor, ogImageFor, ogLocales, siteName } from './site';
 
 const baseKeywords: Record<Locale, string[]> = {
-  ja: ['開発者ツール', 'オンラインツール', 'Webツール', '無料', 'ブラウザ完結', 'DevToys'],
-  en: ['developer tools', 'online tools', 'web tools', 'free', 'browser based', 'DevToys'],
+  ja: ['開発者ツール', 'オンラインツール', 'Webツール', '無料', 'ブラウザ完結', 'DevToysWeb'],
+  en: ['developer tools', 'online tools', 'web tools', 'free', 'browser based', 'DevToysWeb'],
 };
 
 /**
@@ -22,9 +21,31 @@ export const toolDescription = (tool: ToolDefinition, locale: Locale) => {
 
 const toolKeywords = (tool: ToolDefinition, locale: Locale) => [
   tool.title[locale],
-  ...tool.pathSlug.split('-'),
   ...baseKeywords[locale],
 ];
+
+const toolTitleSuffix: Record<Locale, string> = {
+  ja: '｜無料オンラインツール',
+  en: ' – Free Online Tool',
+};
+
+export const toolTitle = (tool: ToolDefinition, locale: Locale) =>
+  `${tool.title[locale]}${toolTitleSuffix[locale]}`;
+
+export type PageMeta = {
+  /** The `<title>` text, suffixed with the site name except on home pages. */
+  title: string;
+  /** Title used for social cards, without the site-name suffix. */
+  socialTitle: string;
+  description: string;
+  keywords: string[];
+  canonical: string;
+  /** `hreflang` alternates, including `x-default`. */
+  languages: Record<string, string>;
+  ogLocale: string;
+  ogImage: ReturnType<typeof ogImageFor>;
+  noindex?: boolean;
+};
 
 type PageMetaInput = {
   locale: Locale;
@@ -43,28 +64,22 @@ const buildMetadata = ({
   description,
   keywords,
   absoluteTitle = false,
-}: PageMetaInput): Metadata => {
+}: PageMetaInput): PageMeta => {
   const alternates = alternatesFor(locale, path);
 
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: absoluteTitle ? title : `${title} · ${siteName}`,
+    socialTitle: title,
     description,
     keywords,
-    alternates,
-    openGraph: {
-      type: 'website',
-      siteName,
-      locale: ogLocales[locale],
-      url: alternates.canonical,
-      title,
-      description,
-      images: [ogImage],
-    },
-    twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
+    canonical: alternates.canonical,
+    languages: alternates.languages,
+    ogLocale: ogLocales[locale],
+    ogImage: ogImageFor(locale),
   };
 };
 
-export const homeMetadata = (locale: Locale): Metadata => {
+export const homeMetadata = (locale: Locale): PageMeta => {
   const { tagline, heroDescription } = getDictionary(locale);
   const title = `${siteName} · ${tagline}`;
 
@@ -77,16 +92,16 @@ export const homeMetadata = (locale: Locale): Metadata => {
   });
 };
 
-export const toolMetadata = (tool: ToolDefinition, locale: Locale): Metadata =>
+export const toolMetadata = (tool: ToolDefinition, locale: Locale): PageMeta =>
   buildMetadata({
     locale,
     path: `${tool.category}/${tool.pathSlug}`,
-    title: tool.title[locale],
+    title: toolTitle(tool, locale),
     description: toolDescription(tool, locale),
     keywords: toolKeywords(tool, locale),
   });
 
-export const contentPageMetadata = (slug: ContentPageSlug, locale: Locale): Metadata => {
+export const contentPageMetadata = (slug: ContentPageSlug, locale: Locale): PageMeta => {
   const page = getDictionary(locale).contentPages[slug];
 
   return buildMetadata({

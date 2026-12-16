@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="application-name" content="DevToysWeb" />
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <!-- .json rather than .webmanifest: aws s3 sync only guesses types for known extensions. -->
+    <link rel="manifest" href="/manifest.json" />
+    <!-- Applies the saved theme before first paint, matching next-themes' "class" strategy. -->
+    <script>
+      try {
+        var theme = localStorage.getItem('theme');
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.add(dark ? 'dark' : 'light');
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      } catch (error) {}
+    </script>
+    <!--head-->
+  </head>
+  <body>
+    <div id="root"><!--body--></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.addEventListener('load', function () {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-YCXXYP9PZH');
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-YCXXYP9PZH';
+        document.head.appendChild(script);
+      });
+    </script>
+  </body>
+</html>

@@ -4,13 +4,22 @@ function handler(event) {
   const request = event.request;
   const uri = request.uri;
 
+  // The SPA has no page at the root, so send visitors to the default locale.
+  if (uri === '/') {
+    return {
+      statusCode: 301,
+      statusDescription: 'Moved Permanently',
+      headers: { location: { value: '/ja/' } },
+    };
+  }
+
   if (uri.endsWith('/')) {
     request.uri = `${uri}index.html`;
     return request;
   }
 
-  // The static export writes `<route>/index.html` and Next.js runs with
-  // `trailingSlash: true`, so the canonical form always ends in a slash.
+  // The prerender writes `<route>/index.html` and the router uses
+  // `trailingSlash: 'always'`, so the canonical form always ends in a slash.
   // Without this redirect a shared or hand-typed `/en/tool` misses in S3 and
   // comes back as the 404 page.
   const lastSegment = uri.slice(uri.lastIndexOf('/') + 1);

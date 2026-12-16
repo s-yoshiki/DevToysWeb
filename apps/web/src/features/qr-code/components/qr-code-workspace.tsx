@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 
 import { SegmentedControl } from '@/components/segmented-control';
@@ -13,6 +11,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useQrCode } from '../hooks/use-qr-code';
 import { type CorrectionLevel, correctionLevels } from '../types/qr-code';
+import styles from './qr-code-workspace.module.css';
 
 const levelOptions = correctionLevels.map((value) => ({ value, label: value }));
 
@@ -24,19 +23,19 @@ export const QrCodeWorkspace = ({ tool }: WorkspaceProps) => {
   return (
     <WorkspaceShell tool={tool} onClear={qr.clear}>
       <Card>
-        <CardContent className="grid gap-6 p-5 lg:grid-cols-2">
-          <div className="space-y-4">
-            <div className="space-y-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-qr-content`}>{t('内容', 'Content')}</Label>
               <Textarea
                 id={`${fieldId}-qr-content`}
                 value={qr.input}
                 onChange={(event) => qr.setInput(event.target.value)}
-                className="min-h-40"
+                className={styles.textarea1}
               />
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className={styles.div3}>
+              <div className={styles.div2}>
                 <Label htmlFor={`${fieldId}-qr-size`}>{t('サイズ', 'Size')}</Label>
                 <Input
                   id={`${fieldId}-qr-size`}
@@ -47,7 +46,7 @@ export const QrCodeWorkspace = ({ tool }: WorkspaceProps) => {
                   onChange={(event) => qr.setSize(Number(event.target.value))}
                 />
               </div>
-              <div className="space-y-2">
+              <div className={styles.div2}>
                 <Label>{t('誤り訂正', 'Error correction')}</Label>
                 <SegmentedControl<CorrectionLevel>
                   value={qr.level}
@@ -62,9 +61,9 @@ export const QrCodeWorkspace = ({ tool }: WorkspaceProps) => {
                 {t('PNGを保存', 'Save PNG')}
               </Button>
             )}
-            {qr.error && <p className="text-sm text-destructive">{qr.error}</p>}
+            {qr.error && <p className={styles.p1}>{qr.error}</p>}
           </div>
-          <div className="flex min-h-80 items-center justify-center rounded-xl border bg-white p-6">
+          <div className={styles.div4}>
             {qr.dataUrl && (
               // the source is a client-side data URI
               <img
@@ -72,7 +71,7 @@ export const QrCodeWorkspace = ({ tool }: WorkspaceProps) => {
                 alt={t('生成されたQRコード', 'Generated QR code')}
                 width={qr.size}
                 height={qr.size}
-                className="max-h-96 max-w-full"
+                className={styles.img1}
               />
             )}
           </div>

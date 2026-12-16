@@ -1,5 +1,3 @@
-'use client';
-
 import { ExternalLink } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';
@@ -23,6 +21,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { BadgeStyle } from '@/workspaces/badge/badge';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useBadge } from './use-badge';
+import s from './badge-workspace.module.css';
 
 const styles: BadgeStyle[] = ['flat', 'flat-square', 'plastic', 'for-the-badge', 'social'];
 
@@ -39,7 +38,7 @@ const Field = ({
   placeholder?: string;
   onChange: (value: string) => void;
 }) => (
-  <div className="space-y-2">
+  <div className={s.div1}>
     <Label htmlFor={id}>{label}</Label>
     <Input
       id={id}
@@ -51,19 +50,12 @@ const Field = ({
 );
 
 const Output = ({ label, value }: { label: string; value: string }) => (
-  <div className="border-b last:border-b-0">
-    <div className="flex h-11 items-center justify-between px-5">
-      <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-        {label}
-      </span>
+  <div className={s.div2}>
+    <div className={s.div3}>
+      <span className={s.span1}>{label}</span>
       <CopyButton value={value} />
     </div>
-    <Textarea
-      readOnly
-      value={value}
-      aria-label={label}
-      className="min-h-20 resize-none rounded-none border-x-0 border-b-0 bg-muted/15 px-5 font-mono text-xs shadow-none focus-visible:ring-0"
-    />
+    <Textarea readOnly value={value} aria-label={label} className={s.textarea1} />
   </div>
 );
 
@@ -84,15 +76,13 @@ export const BadgeWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={badge.clear}>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)]">
-        <Card className="min-w-0 overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardHeader className="border-b bg-muted/30 py-4">
-            <CardTitle className="text-sm font-medium">
-              {t('バッジ設定', 'Badge settings')}
-            </CardTitle>
+      <div className={s.div4}>
+        <Card className={s.card1}>
+          <CardHeader className={s.cardHeader1}>
+            <CardTitle className={s.cardTitle1}>{t('バッジ設定', 'Badge settings')}</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-6 p-5">
-            <div className="space-y-2">
+          <CardContent className={s.cardContent1}>
+            <div className={s.div1}>
               <Label>{t('サービス', 'Service')}</Label>
               <SegmentedControl
                 value={options.provider}
@@ -105,7 +95,7 @@ export const BadgeWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className={s.div1}>
               <Label>{t('md-badges 技術プリセット', 'md-badges tech preset')}</Label>
               <Select
                 onValueChange={(value) => {
@@ -113,7 +103,7 @@ export const BadgeWorkspace = ({ tool }: WorkspaceProps) => {
                   if (preset) badge.applyPreset(preset);
                 }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className={s.selectTrigger1}>
                   <SelectValue placeholder={t('技術を選択…', 'Choose a technology…')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -131,7 +121,7 @@ export const BadgeWorkspace = ({ tool }: WorkspaceProps) => {
                   ))}
                 </SelectContent>
               </Select>
-              <p className="text-xs text-muted-foreground">
+              <p className={s.p1}>
                 {t(
                   'プリセット適用後も、すべての値を自由に編集できます。',
                   'Every value remains editable after applying a preset.',
@@ -139,7 +129,7 @@ export const BadgeWorkspace = ({ tool }: WorkspaceProps) => {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={s.div5}>
               <Field
                 id={`${fieldId}-badge-label`}
                 label={t('ラベル（左）', 'Label (left)')}
@@ -183,7 +173,7 @@ export const BadgeWorkspace = ({ tool }: WorkspaceProps) => {
             </div>
 
             {options.provider === 'shields' && (
-              <div className="space-y-2">
+              <div className={s.div1}>
                 <Label>{t('スタイル', 'Style')}</Label>
                 <SegmentedControl
                   value={options.style}
@@ -204,34 +194,29 @@ export const BadgeWorkspace = ({ tool }: WorkspaceProps) => {
           </CardContent>
         </Card>
 
-        <div className="min-w-0 space-y-6">
-          <Card className="min-w-0 overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-            <CardHeader className="border-b bg-muted/30 py-4">
-              <CardTitle className="text-sm font-medium">{t('プレビュー', 'Preview')}</CardTitle>
+        <div className={s.div6}>
+          <Card className={s.card1}>
+            <CardHeader className={s.cardHeader1}>
+              <CardTitle className={s.cardTitle1}>{t('プレビュー', 'Preview')}</CardTitle>
             </CardHeader>
-            <CardContent className="flex min-h-36 items-center justify-center p-8">
+            <CardContent className={s.cardContent2}>
               {/* The generated URL is user-controlled and intentionally loaded as an image only. */}
               {/* dynamic third-party SVG dimensions are unknown. */}
               <img src={badge.output.url} alt={options.label || options.message || 'badge'} />
             </CardContent>
           </Card>
 
-          <Card className="min-w-0 overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-            <CardHeader className="border-b bg-muted/30 py-4">
-              <div className="flex items-center justify-between gap-3">
-                <CardTitle className="text-sm font-medium">{dictionary.output}</CardTitle>
-                <a
-                  href={badge.output.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-                >
+          <Card className={s.card1}>
+            <CardHeader className={s.cardHeader1}>
+              <div className={s.div7}>
+                <CardTitle className={s.cardTitle1}>{dictionary.output}</CardTitle>
+                <a href={badge.output.url} target="_blank" rel="noreferrer" className={s.a1}>
                   {t('画像を開く', 'Open image')}
-                  <ExternalLink className="size-3" />
+                  <ExternalLink className={s.externalLink1} />
                 </a>
               </div>
             </CardHeader>
-            <CardContent className="p-0">
+            <CardContent className={s.cardContent3}>
               <Output label="Markdown" value={badge.output.markdown} />
               <Output label="HTML" value={badge.output.html} />
               <Output label="URL" value={badge.output.url} />

@@ -4,19 +4,25 @@ import { locales } from '@/i18n/dictionaries';
 // Production origin served by CloudFront. Keep in sync with `hostedZoneName`
 // in scripts/infra/bin/infra.ts.
 export const siteUrl = 'https://devtoys.ex-foundry.com';
-export const siteName = 'DevToys';
+// Distinct from Microsoft's "DevToys" so searches for this site are not ambiguous.
+export const siteName = 'DevToysWeb';
 
 export const ogLocales: Record<Locale, string> = { ja: 'ja_JP', en: 'en_US' };
 
 // A pre-rendered file rather than a `next/og` route: the static export writes
 // image routes without a file extension, and `aws s3 sync` would then serve
 // them as binary/octet-stream, which social scrapers reject.
-export const ogImage = {
+const ogImageAlt: Record<Locale, string> = {
+  ja: `${siteName} — 日々の開発を支えるブラウザ完結の開発者ツール集`,
+  en: `${siteName} — a focused toolkit for everyday development`,
+};
+
+export const ogImageFor = (locale: Locale) => ({
   url: '/og.png',
   width: 1200,
   height: 630,
-  alt: `${siteName} — a focused toolkit for everyday development`,
-};
+  alt: ogImageAlt[locale],
+});
 
 /** Absolute URL for a site-relative path, normalised to `trailingSlash: true`. */
 export const absoluteUrl = (path: string) => {

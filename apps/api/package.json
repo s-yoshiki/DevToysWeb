@@ -8,13 +8,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@hono/aws-lambda": "catalog:",
     "hono": "catalog:"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "@types/aws-lambda": "catalog:",
     "@types/node": "catalog:",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "catalog:"
   },
   "engines": {

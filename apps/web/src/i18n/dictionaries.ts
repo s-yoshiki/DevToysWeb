@@ -19,7 +19,7 @@ type ContentPageCopy = {
 
 const dictionaries = {
   ja: {
-    appName: 'DevToys',
+    appName: 'DevToysWeb',
     tagline: '毎日の開発を、もっと軽やかに。',
     heroDescription:
       'ブラウザだけで完結する小さな道具を、ひとつの静かで高速なワークスペースにまとめました。',
@@ -42,6 +42,7 @@ const dictionaries = {
     commandPalette: 'コマンドパレット',
     commandPalettePlaceholder: 'ツール名やキーワードで検索…',
     recentTools: '最近使ったツール',
+    relatedTools: '関連ツール',
     sample: 'サンプル',
     share: '共有リンク',
     shared: 'リンクをコピーしました',
@@ -72,7 +73,7 @@ const dictionaries = {
     footerNote: '毎日の開発のための、小さな道具箱。',
     sitePages: {
       aboutApp: 'アプリ紹介',
-      howToUsePage: 'DevToys使い方',
+      howToUsePage: 'DevToysWeb使い方',
       developerGuide: '開発者向け解説',
       operator: '運営者情報',
       privacy: 'プライバシーポリシー',
@@ -83,12 +84,13 @@ const dictionaries = {
       'about-app': {
         eyebrow: 'ABOUT DEVTOYS',
         title: 'アプリ紹介',
-        description: 'DevToysは、毎日の開発で使う小さな道具をブラウザに集めた無料のWebアプリです。',
+        description:
+          'DevToysWebは、毎日の開発で使う小さな道具をブラウザに集めた無料のWebアプリです。',
         sections: [
           {
-            heading: 'DevToysとは',
+            heading: 'DevToysWebとは',
             paragraphs: [
-              'DevToysは、変換・整形・生成・検証などの作業を、必要なときにすぐ使える形にまとめています。インストールやアカウント登録は必要ありません。',
+              'DevToysWebは、変換・整形・生成・検証などの作業を、必要なときにすぐ使える形にまとめています。インストールやアカウント登録は必要ありません。',
               'ひとつの大きなアプリではなく、目的ごとに集中できる小さなツールを組み合わせることで、開発中の確認作業を軽くすることを目指しています。',
             ],
           },
@@ -104,7 +106,7 @@ const dictionaries = {
           {
             heading: '大切にしていること',
             paragraphs: [
-              '画面は静かで、操作は予測しやすく、結果はその場で確認できること。DevToysは、日々の開発に何度も戻ってこられる道具箱を目指しています。',
+              '画面は静かで、操作は予測しやすく、結果はその場で確認できること。DevToysWebは、日々の開発に何度も戻ってこられる道具箱を目指しています。',
               '対応するツールや説明は少しずつ増やしています。改善のアイデアや不具合は、お問い合わせページからお知らせください。',
             ],
           },
@@ -112,9 +114,9 @@ const dictionaries = {
       },
       'how-to-use': {
         eyebrow: 'HOW TO USE',
-        title: 'DevToys使い方',
+        title: 'DevToysWeb使い方',
         description:
-          'ツールを選び、入力して、結果をコピーする。DevToysの基本的な使い方を紹介します。',
+          'ツールを選び、入力して、結果をコピーする。DevToysWebの基本的な使い方を紹介します。',
         sections: [
           {
             heading: '基本の3ステップ',
@@ -146,7 +148,7 @@ const dictionaries = {
         eyebrow: 'FOR DEVELOPERS',
         title: '開発者向け解説',
         description:
-          'DevToysを開発者の作業フローに取り入れるときの考え方と、ツールの選び方をまとめています。',
+          'DevToysWebを開発者の作業フローに取り入れるときの考え方と、ツールの選び方をまとめています。',
         sections: [
           {
             heading: 'まずは目的から選ぶ',
@@ -174,7 +176,7 @@ const dictionaries = {
           {
             heading: 'オープンな改善',
             paragraphs: [
-              'DevToysは、使い勝手やツールの追加を継続的に改善しています。再現手順、期待する結果、実際の結果を添えていただくと、問題を確認しやすくなります。',
+              'DevToysWebは、使い勝手やツールの追加を継続的に改善しています。再現手順、期待する結果、実際の結果を添えていただくと、問題を確認しやすくなります。',
             ],
           },
         ],
@@ -208,24 +210,24 @@ const dictionaries = {
         eyebrow: 'PRIVACY POLICY',
         title: 'プライバシーポリシー',
         description:
-          'DevToysにおける入力データ、アクセス情報、外部サービスの取り扱いについて説明します。',
+          'DevToysWebにおける入力データ、アクセス情報、外部サービスの取り扱いについて説明します。',
         sections: [
           {
             heading: '基本方針',
             paragraphs: [
-              'DevToysは、開発者向けツールを提供するために必要な範囲で情報を取り扱います。入力データを必要以上に収集したり、販売したりすることはありません。',
+              'DevToysWebは、開発者向けツールを提供するために必要な範囲で情報を取り扱います。入力データを必要以上に収集したり、販売したりすることはありません。',
             ],
           },
           {
             heading: 'ブラウザ内で処理する入力',
             paragraphs: [
-              '変換、整形、生成などブラウザ内で完結するツールの入力データは、原則として端末のブラウザ内で処理され、DevToysのサーバーには送信されません。',
+              '変換、整形、生成などブラウザ内で完結するツールの入力データは、原則として端末のブラウザ内で処理され、DevToysWebのサーバーには送信されません。',
             ],
           },
           {
             heading: 'サーバーに送信される情報',
             paragraphs: [
-              'サイト診断、OGP確認、WHOIS検索などネットワークアクセスが必要なツールでは、処理に必要なURLやドメインがDevToysのAPIに送信されます。機密情報やアクセス用の認証情報を入力しないでください。',
+              'サイト診断、OGP確認、WHOIS検索などネットワークアクセスが必要なツールでは、処理に必要なURLやドメインがDevToysWebのAPIに送信されます。機密情報やアクセス用の認証情報を入力しないでください。',
               'APIへのリクエストは、サービスの提供・不正利用の防止・障害調査に必要な範囲で処理されます。',
             ],
           },
@@ -247,18 +249,18 @@ const dictionaries = {
       terms: {
         eyebrow: 'TERMS OF USE',
         title: '利用規約',
-        description: 'DevToysを利用する際の基本的な条件を定めています。',
+        description: 'DevToysWebを利用する際の基本的な条件を定めています。',
         sections: [
           {
             heading: '適用',
             paragraphs: [
-              '本規約は、DevToys projectが提供するDevToysのWebサイトおよび関連ツールの利用に適用されます。利用者は、本規約に同意したうえでサービスを利用するものとします。',
+              '本規約は、DevToys projectが提供するDevToysWebのWebサイトおよび関連ツールの利用に適用されます。利用者は、本規約に同意したうえでサービスを利用するものとします。',
             ],
           },
           {
             heading: 'サービスの内容',
             paragraphs: [
-              'DevToysは、開発作業を補助する変換・生成・解析などのツールを提供します。ツールの結果は参考情報であり、利用者の環境や入力によって正確性・完全性が異なる場合があります。',
+              'DevToysWebは、開発作業を補助する変換・生成・解析などのツールを提供します。ツールの結果は参考情報であり、利用者の環境や入力によって正確性・完全性が異なる場合があります。',
             ],
           },
           {
@@ -333,7 +335,7 @@ const dictionaries = {
     },
   },
   en: {
-    appName: 'DevToys',
+    appName: 'DevToysWeb',
     tagline: 'A focused toolkit for everyday development.',
     heroDescription:
       'A collection of focused, browser-only utilities gathered in one calm and fast workspace.',
@@ -356,6 +358,7 @@ const dictionaries = {
     commandPalette: 'Command palette',
     commandPalettePlaceholder: 'Search tools by name or keyword…',
     recentTools: 'Recently used',
+    relatedTools: 'Related tools',
     sample: 'Sample',
     share: 'Share link',
     shared: 'Link copied',
@@ -386,7 +389,7 @@ const dictionaries = {
     footerNote: 'A small toolbox for everyday development.',
     sitePages: {
       aboutApp: 'About the app',
-      howToUsePage: 'How to use DevToys',
+      howToUsePage: 'How to use DevToysWeb',
       developerGuide: 'Guide for developers',
       operator: 'About the operator',
       privacy: 'Privacy policy',
@@ -396,15 +399,15 @@ const dictionaries = {
     contentPages: {
       'about-app': {
         eyebrow: 'ABOUT DEVTOYS',
-        title: 'About DevToys',
+        title: 'About DevToysWeb',
         description:
-          'DevToys is a free web app that brings small, everyday developer tools into the browser.',
+          'DevToysWeb is a free web app that brings small, everyday developer tools into the browser.',
         sections: [
           {
-            heading: 'What is DevToys?',
+            heading: 'What is DevToysWeb?',
             paragraphs: [
-              'DevToys brings together tools for conversion, formatting, generation, and inspection so you can use them whenever you need them. No installation or account is required.',
-              'Instead of one large application, DevToys focuses on small tools that each help you complete one task and keep your development flow moving.',
+              'DevToysWeb brings together tools for conversion, formatting, generation, and inspection so you can use them whenever you need them. No installation or account is required.',
+              'Instead of one large application, DevToysWeb focuses on small tools that each help you complete one task and keep your development flow moving.',
             ],
           },
           {
@@ -419,7 +422,7 @@ const dictionaries = {
           {
             heading: 'Our principles',
             paragraphs: [
-              'The interface should feel calm, the controls should be predictable, and the result should be visible right away. DevToys is designed to be a small toolbox you can return to every day.',
+              'The interface should feel calm, the controls should be predictable, and the result should be visible right away. DevToysWeb is designed to be a small toolbox you can return to every day.',
               'The tool collection and documentation will continue to grow. Please use the contact page to share ideas or report problems.',
             ],
           },
@@ -427,9 +430,9 @@ const dictionaries = {
       },
       'how-to-use': {
         eyebrow: 'HOW TO USE',
-        title: 'How to use DevToys',
+        title: 'How to use DevToysWeb',
         description:
-          'Choose a tool, enter your input, and copy the result. Here is the basic DevToys workflow.',
+          'Choose a tool, enter your input, and copy the result. Here is the basic DevToysWeb workflow.',
         sections: [
           {
             heading: 'Three basic steps',
@@ -461,7 +464,7 @@ const dictionaries = {
         eyebrow: 'FOR DEVELOPERS',
         title: 'Guide for developers',
         description:
-          'A practical overview of how to choose DevToys tools and fit them into a development workflow.',
+          'A practical overview of how to choose DevToysWeb tools and fit them into a development workflow.',
         sections: [
           {
             heading: 'Start with the task',
@@ -489,7 +492,7 @@ const dictionaries = {
           {
             heading: 'Open improvement',
             paragraphs: [
-              'DevToys is continuously improved for usability and coverage. Reproduction steps, the expected result, and the actual result make issues much easier to investigate.',
+              'DevToysWeb is continuously improved for usability and coverage. Reproduction steps, the expected result, and the actual result make issues much easier to investigate.',
             ],
           },
         ],
@@ -523,24 +526,24 @@ const dictionaries = {
         eyebrow: 'PRIVACY POLICY',
         title: 'Privacy policy',
         description:
-          'How DevToys handles tool inputs, access information, and third-party services.',
+          'How DevToysWeb handles tool inputs, access information, and third-party services.',
         sections: [
           {
             heading: 'Our approach',
             paragraphs: [
-              'DevToys handles information only to the extent necessary to provide developer tools. We do not collect or sell more input data than the service requires.',
+              'DevToysWeb handles information only to the extent necessary to provide developer tools. We do not collect or sell more input data than the service requires.',
             ],
           },
           {
             heading: 'Browser-processed inputs',
             paragraphs: [
-              'Inputs for conversion, formatting, and generation tools that run entirely in the browser are generally processed on your device and are not sent to DevToys servers.',
+              'Inputs for conversion, formatting, and generation tools that run entirely in the browser are generally processed on your device and are not sent to DevToysWeb servers.',
             ],
           },
           {
             heading: 'Information sent to the server',
             paragraphs: [
-              'Tools that need network access, such as site diagnostics, OGP checks, and WHOIS lookups, send the URL or domain needed for processing to the DevToys API. Do not submit secrets or authentication information.',
+              'Tools that need network access, such as site diagnostics, OGP checks, and WHOIS lookups, send the URL or domain needed for processing to the DevToysWeb API. Do not submit secrets or authentication information.',
               'API requests are processed only as needed to provide the service, prevent misuse, and investigate failures.',
             ],
           },
@@ -562,18 +565,18 @@ const dictionaries = {
       terms: {
         eyebrow: 'TERMS OF USE',
         title: 'Terms of use',
-        description: 'The basic conditions for using DevToys.',
+        description: 'The basic conditions for using DevToysWeb.',
         sections: [
           {
             heading: 'Scope',
             paragraphs: [
-              'These terms apply to the DevToys website and related tools provided by DevToys project. By using the service, you agree to these terms.',
+              'These terms apply to the DevToysWeb website and related tools provided by DevToys project. By using the service, you agree to these terms.',
             ],
           },
           {
             heading: 'The service',
             paragraphs: [
-              'DevToys provides tools for conversion, generation, analysis, and related development tasks. Results are provided for reference and may vary based on your environment and input.',
+              'DevToysWeb provides tools for conversion, generation, analysis, and related development tasks. Results are provided for reference and may vary based on your environment and input.',
             ],
           },
           {

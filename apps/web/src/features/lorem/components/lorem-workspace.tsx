@@ -1,5 +1,3 @@
-'use client';
-
 import { Play } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';
@@ -15,6 +13,7 @@ import type { LoremLanguage, LoremUnit } from '@/features/lorem/functions/lorem'
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useLorem } from '../hooks/use-lorem';
+import styles from './lorem-workspace.module.css';
 
 export const LoremWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -24,21 +23,21 @@ export const LoremWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={lorem.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div1}>
+            <CardTitle className={styles.cardTitle1}>
               {t('生成設定', 'Generator settings')}
             </CardTitle>
             <Button size="sm" onClick={lorem.regenerate}>
-              <Play className="size-4" />
+              <Play className={styles.play1} />
               {dictionary.generate}
             </Button>
           </div>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="grid gap-5 border-b bg-muted/20 p-5 sm:grid-cols-2">
-            <div className="space-y-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div2}>
+            <div className={styles.div3}>
               <Label>{t('単位', 'Unit')}</Label>
               <SegmentedControl<LoremUnit>
                 value={lorem.unit}
@@ -51,7 +50,7 @@ export const LoremWorkspace = ({ tool }: WorkspaceProps) => {
                 ]}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div3}>
               <Label>{t('言語', 'Language')}</Label>
               <SegmentedControl<LoremLanguage>
                 value={lorem.language}
@@ -63,7 +62,7 @@ export const LoremWorkspace = ({ tool }: WorkspaceProps) => {
                 ]}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div3}>
               <Label htmlFor={`${fieldId}-lorem-count`}>{t('個数', 'Count')}</Label>
               <Input
                 id={`${fieldId}-lorem-count`}
@@ -74,8 +73,8 @@ export const LoremWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => lorem.setCount(Number(event.target.value))}
               />
             </div>
-            <div className="flex items-end pb-1">
-              <div className="w-full">
+            <div className={styles.div4}>
+              <div className={styles.div5}>
                 <ToggleRow
                   id={`${fieldId}-lorem-start`}
                   label={t('"Lorem ipsum" で開始', 'Start with “Lorem ipsum”')}
@@ -85,18 +84,16 @@ export const LoremWorkspace = ({ tool }: WorkspaceProps) => {
               </div>
             </div>
           </div>
-          <div className="flex min-h-[380px] flex-col bg-muted/15">
-            <div className="flex h-11 items-center justify-between border-b px-5">
-              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                {dictionary.output}
-              </span>
+          <div className={styles.div6}>
+            <div className={styles.div7}>
+              <span className={styles.span1}>{dictionary.output}</span>
               <CopyButton value={lorem.output} />
             </div>
             <Textarea
               readOnly
               value={lorem.output}
               aria-label={dictionary.output}
-              className="min-h-72 flex-1 resize-none rounded-none border-0 bg-transparent p-5 text-sm leading-7 shadow-none focus-visible:ring-0"
+              className={styles.textarea1}
             />
           </div>
         </CardContent>

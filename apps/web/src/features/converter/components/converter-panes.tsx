@@ -1,5 +1,3 @@
-'use client';
-
 import { ArrowLeftRight, FileInput, FileOutput } from 'lucide-react';
 import { CodeEditor } from '@/components/code-editor';
 import { languageForFormat } from '@/components/code-editor-language';
@@ -7,31 +5,43 @@ import { CopyButton } from '@/components/copy-button';
 import { useLocale } from '@/components/locale-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Pane } from '@/components/workspace-panes';
+import { Pane, PaneHeader } from '@/components/workspace-panes';
 import { useTranslate } from '@/hooks/use-translate';
 import type { Converter } from '../hooks/use-converter';
+import styles from './converter-panes.module.css';
 
 const PaneTitle = ({ icon: Icon, label }: { icon: typeof FileInput; label: string }) => (
-  <div className="flex items-center gap-2">
-    <Icon className="size-4 text-primary" />
-    <span className="text-sm font-semibold">{label}</span>
-  </div>
+  <span className={styles.span1}>
+    <Icon className={styles.icon1} />
+    {label}
+  </span>
 );
 
-export const InputPane = ({ converter }: { converter: Converter }) => {
+export const InputPane = ({
+  converter,
+  onCursorChange,
+}: {
+  converter: Converter;
+  onCursorChange?: (position: { line: number; column: number }) => void;
+}) => {
   const { dictionary } = useLocale();
   const t = useTranslate();
   return (
     <Pane>
-      <div className="flex h-14 items-center justify-between border-b bg-background/60 px-5">
-        <PaneTitle icon={FileInput} label={dictionary.input} />
-        <Badge variant="outline" className="font-mono">
-          {converter.inputFormat}
-        </Badge>
-      </div>
+      <PaneHeader
+        title={
+          <>
+            <PaneTitle icon={FileInput} label={dictionary.input} />
+            <Badge variant="outline" className={styles.badge1}>
+              {converter.inputFormat}
+            </Badge>
+          </>
+        }
+      />
       <CodeEditor
         value={converter.input}
         onChange={(value) => converter.setInput(value)}
+        onCursorChange={onCursorChange}
         language={languageForFormat(converter.inputFormat)}
         ariaLabel={`${dictionary.input}: ${converter.inputFormat}`}
         placeholder={`${converter.inputFormat} ${t('を入力または貼り付け', '— type or paste here')}…`}
@@ -45,28 +55,32 @@ export const OutputPane = ({ converter, label }: { converter: Converter; label: 
   const t = useTranslate();
   return (
     <Pane variant="result">
-      <div className="flex h-14 items-center justify-between border-b bg-muted/30 px-5">
-        <div className="flex items-center gap-2">
-          <PaneTitle icon={FileOutput} label={dictionary.output} />
-          <Badge variant="outline" className="font-mono">
-            {label}
-          </Badge>
-        </div>
-        <div className="flex items-center gap-1">
-          {converter.supportsReverse && converter.output && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => converter.changeDirection(!converter.reverse)}
-              title={t('出力を入力へ移して逆変換', 'Move output to input and reverse')}
-            >
-              <ArrowLeftRight className="size-4" />
-              {t('入れ替え', 'Swap')}
-            </Button>
-          )}
-          <CopyButton value={converter.output} />
-        </div>
-      </div>
+      <PaneHeader
+        title={
+          <>
+            <PaneTitle icon={FileOutput} label={dictionary.output} />
+            <Badge variant="outline" className={styles.badge1}>
+              {label}
+            </Badge>
+          </>
+        }
+        actions={
+          <div className={styles.div1}>
+            {converter.supportsReverse && converter.output && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => converter.changeDirection(!converter.reverse)}
+                title={t('出力を入力へ移して逆変換', 'Move output to input and reverse')}
+              >
+                <ArrowLeftRight className={styles.arrowLeftRight1} />
+                {t('入れ替え', 'Swap')}
+              </Button>
+            )}
+            <CopyButton value={converter.output} />
+          </div>
+        }
+      />
       <CodeEditor
         readOnly
         value={converter.output}

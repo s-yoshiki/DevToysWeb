@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 
 import { CopyButton } from '@/components/copy-button';
@@ -12,6 +10,7 @@ import { type HmacAlgorithm, hmacAlgorithms } from '@/features/hmac/functions/hm
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useHmac } from '../hooks/use-hmac';
+import styles from './hmac-workspace.module.css';
 
 const algorithmOptions = hmacAlgorithms.map((value) => ({ value, label: value }));
 
@@ -23,9 +22,9 @@ export const HmacWorkspace = ({ tool }: WorkspaceProps) => {
   return (
     <WorkspaceShell tool={tool} onClear={hmac.clear}>
       <Card>
-        <CardContent className="space-y-5 p-5">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-hmac-message`}>{t('メッセージ', 'Message')}</Label>
               <Textarea
                 id={`${fieldId}-hmac-message`}
@@ -33,7 +32,7 @@ export const HmacWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => hmac.setMessage(event.target.value)}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-hmac-secret`}>Secret</Label>
               <Textarea
                 id={`${fieldId}-hmac-secret`}
@@ -48,14 +47,14 @@ export const HmacWorkspace = ({ tool }: WorkspaceProps) => {
             onChange={hmac.setAlgorithm}
             label={t('ハッシュアルゴリズム', 'Hash algorithm')}
           />
-          <div className="flex justify-end">
+          <div className={styles.div3}>
             <CopyButton value={hmac.output} />
           </div>
           <Textarea
             readOnly
             value={hmac.output}
             aria-label={t('署名', 'Signature')}
-            className="min-h-52 font-mono"
+            className={styles.textarea1}
           />
         </CardContent>
       </Card>

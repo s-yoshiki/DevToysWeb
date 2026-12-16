@@ -1,13 +1,12 @@
-'use client';
-
 import { ArrowLeft, Braces, Compass, Home } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/libs/navigation';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { contentPageLinks } from '@/features/content/domain/page-slugs';
 import { getDictionary, isLocale, type Locale } from '@/i18n/dictionaries';
 import { findTool } from '@/libs/domain/catalog';
 import { getToolPath } from '@/libs/domain/tool-path';
+import styles from './not-found-view.module.css';
 
 const suggestions = ['json-format', 'base64', 'unit-convert', 'timer', 'qr-code', 'text-diff'];
 
@@ -33,70 +32,62 @@ export const NotFoundView = () => {
   const tools = suggestions.map(findTool).filter((tool) => tool !== undefined);
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="border-b border-border">
-        <div className="mx-auto flex h-16 max-w-5xl items-center px-4 sm:px-6">
-          <Link href={`/${locale}/`} className="flex items-center gap-2 font-bold tracking-tight">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Braces className="size-4" />
+    <div className={styles.div1}>
+      <header className={styles.header1}>
+        <div className={styles.div2}>
+          <Link href={`/${locale}/`} className={styles.link1}>
+            <span className={styles.span1}>
+              <Braces className={styles.braces1} />
             </span>
             {dictionary.appName}
           </Link>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-16 sm:px-6">
-        <div className="flex flex-col items-start gap-8 sm:flex-row sm:items-center">
-          <p
-            aria-hidden="true"
-            className="font-mono text-7xl font-bold leading-none text-primary sm:text-8xl"
-          >
+      <main className={styles.main1}>
+        <div className={styles.div3}>
+          <p aria-hidden="true" className={styles.p1}>
             404
           </p>
-          <div className="min-w-0">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              {dictionary.notFoundTitle}
-            </h1>
-            <p className="mt-3 max-w-prose text-sm text-muted-foreground">
-              {dictionary.notFoundDescription}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
+          <div className={styles.div4}>
+            <h1 className={styles.h11}>{dictionary.notFoundTitle}</h1>
+            <p className={styles.p2}>{dictionary.notFoundDescription}</p>
+            <div className={styles.div5}>
               <Button
                 nativeButton={false}
                 render={<Link href={`/${locale}/`} />}
-                className="h-9 px-3"
+                className={styles.button1}
               >
-                <Home className="size-4" />
+                <Home className={styles.braces1} />
                 {dictionary.backToHome}
               </Button>
-              <Button variant="outline" onClick={() => window.history.back()} className="h-9 px-3">
-                <ArrowLeft className="size-4" />
+              <Button
+                variant="outline"
+                onClick={() => window.history.back()}
+                className={styles.button1}
+              >
+                <ArrowLeft className={styles.braces1} />
                 {dictionary.goBack}
               </Button>
             </div>
           </div>
         </div>
 
-        <section className="mt-14">
-          <h2 className="mb-3 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            <Compass className="size-3" />
+        <section className={styles.section1}>
+          <h2 className={styles.h21}>
+            <Compass className={styles.compass1} />
             {dictionary.popularDestinations}
           </h2>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={styles.ul1}>
             {tools.map((tool) => (
               <li key={tool.slug}>
-                <Link
-                  href={getToolPath(locale, tool)}
-                  className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-border-strong hover:bg-muted"
-                >
-                  <span className="text-lg" aria-hidden="true">
+                <Link href={getToolPath(locale, tool)} className={styles.link2}>
+                  <span className={styles.span2} aria-hidden="true">
                     {tool.emoji}
                   </span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium">{tool.title[locale]}</span>
-                    <span className="block truncate text-xs text-muted-foreground">
-                      {tool.description[locale]}
-                    </span>
+                  <span className={styles.div4}>
+                    <span className={styles.span3}>{tool.title[locale]}</span>
+                    <span className={styles.span4}>{tool.description[locale]}</span>
                   </span>
                 </Link>
               </li>
@@ -105,22 +96,19 @@ export const NotFoundView = () => {
         </section>
       </main>
 
-      <footer className="border-t border-border px-4 py-8 text-center text-xs text-muted-foreground">
+      <footer className={styles.footer1}>
         <nav aria-label={locale === 'ja' ? 'サイト情報' : 'Site information'}>
-          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+          <ul className={styles.ul2}>
             {contentPageLinks.map((link) => (
               <li key={link.slug}>
-                <Link
-                  href={`/${locale}/${link.slug}/`}
-                  className="transition-colors hover:text-foreground"
-                >
+                <Link href={`/${locale}/${link.slug}/`} className={styles.link3}>
                   {dictionary.sitePages[link.key]}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <p className="mt-4">
+        <p className={styles.p3}>
           {dictionary.appName} · {dictionary.footerNote}
         </p>
       </footer>

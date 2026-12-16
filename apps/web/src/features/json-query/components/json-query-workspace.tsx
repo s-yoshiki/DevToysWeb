@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 
 import { ResultCard } from '@/components/result-card';
@@ -12,6 +10,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { type JsonQueryMode, useJsonQuery } from '../hooks/use-json-query';
+import styles from './json-query-workspace.module.css';
 
 const modeOptions: { value: JsonQueryMode; label: string }[] = [
   { value: 'path', label: 'JSONPath' },
@@ -26,7 +25,7 @@ export const JsonQueryWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={jsonQuery.clear}>
-      <div className="space-y-4">
+      <div className={styles.div1}>
         <SegmentedControl
           value={jsonQuery.mode}
           options={modeOptions}
@@ -34,31 +33,31 @@ export const JsonQueryWorkspace = ({ tool }: WorkspaceProps) => {
           label={t('クエリの種類', 'Query type')}
         />
         <Card>
-          <CardContent className="grid gap-4 p-5 lg:grid-cols-2">
-            <div className="space-y-2">
+          <CardContent className={styles.cardContent1}>
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-json-query-source`}>JSON</Label>
               <Textarea
                 id={`${fieldId}-json-query-source`}
                 value={jsonQuery.json}
                 onChange={(event) => jsonQuery.setJson(event.target.value)}
-                className="min-h-64 font-mono"
+                className={styles.textarea1}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-json-query-expression`}>{queryLabel}</Label>
               {jsonQuery.mode === 'path' ? (
                 <Input
                   id={`${fieldId}-json-query-expression`}
                   value={jsonQuery.query}
                   onChange={(event) => jsonQuery.setQuery(event.target.value)}
-                  className="font-mono"
+                  className={styles.input1}
                 />
               ) : (
                 <Textarea
                   id={`${fieldId}-json-query-expression`}
                   value={jsonQuery.schema}
                   onChange={(event) => jsonQuery.setSchema(event.target.value)}
-                  className="min-h-64 font-mono"
+                  className={styles.textarea1}
                 />
               )}
             </div>

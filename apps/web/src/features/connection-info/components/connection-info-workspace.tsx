@@ -1,5 +1,3 @@
-'use client';
-
 import { RefreshCw, Wifi, WifiOff } from 'lucide-react';
 import { CopyButton } from '@/components/copy-button';
 import { Button } from '@/components/ui/button';
@@ -9,6 +7,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import { cn } from '@/libs/utils';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { type ConnectionInfo, useConnectionInfo } from '../hooks/use-connection-info';
+import styles from './connection-info-workspace.module.css';
 
 export const ConnectionInfoWorkspace = ({ tool }: WorkspaceProps) => {
   const t = useTranslate();
@@ -17,25 +16,22 @@ export const ConnectionInfoWorkspace = ({ tool }: WorkspaceProps) => {
   return (
     <WorkspaceShell tool={tool} onClear={refresh}>
       {info ? (
-        <div className="space-y-4">
-          <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-            <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5">
-              <div className="flex items-center gap-3">
-                <div
-                  className={cn(
-                    'flex size-11 items-center justify-center rounded-xl',
-                    info.online
-                      ? 'bg-success/15 text-success'
-                      : 'bg-destructive/15 text-destructive',
+        <div className={styles.div1}>
+          <Card className={styles.card1}>
+            <CardContent className={styles.cardContent1}>
+              <div className={styles.div2}>
+                <div className={cn(styles.div3, info.online ? styles.div4 : styles.div5)}>
+                  {info.online ? (
+                    <Wifi className={styles.wifi1} />
+                  ) : (
+                    <WifiOff className={styles.wifi1} />
                   )}
-                >
-                  {info.online ? <Wifi className="size-5" /> : <WifiOff className="size-5" />}
                 </div>
                 <div>
-                  <p className="text-lg font-semibold">
+                  <p className={styles.p1}>
                     {info.online ? t('オンライン', 'Online') : t('オフライン', 'Offline')}
                   </p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className={styles.p2}>
                     {info.connectionType
                       ? t(
                           `実効回線: ${info.connectionType}`,
@@ -46,7 +42,7 @@ export const ConnectionInfoWorkspace = ({ tool }: WorkspaceProps) => {
                 </div>
               </div>
               <Button variant="outline" size="sm" onClick={refresh}>
-                <RefreshCw className="size-4" />
+                <RefreshCw className={styles.refreshCw1} />
                 {t('更新', 'Refresh')}
               </Button>
             </CardContent>
@@ -92,23 +88,23 @@ export const ConnectionInfoWorkspace = ({ tool }: WorkspaceProps) => {
             />
           </Section>
 
-          <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-            <CardHeader className="flex flex-row items-center justify-between border-b bg-muted/30 py-4">
-              <CardTitle className="text-sm font-medium">User Agent</CardTitle>
+          <Card className={styles.card1}>
+            <CardHeader className={styles.cardHeader1}>
+              <CardTitle className={styles.cardTitle1}>User Agent</CardTitle>
               <CopyButton value={info.userAgent} />
             </CardHeader>
-            <CardContent className="p-5">
-              <p className="break-all font-mono text-xs text-muted-foreground">{info.userAgent}</p>
+            <CardContent className={styles.cardContent2}>
+              <p className={styles.p3}>{info.userAgent}</p>
             </CardContent>
           </Card>
 
-          <div className="flex justify-end">
+          <div className={styles.div6}>
             <CopyButton value={toJson(info)} />
           </div>
         </div>
       ) : (
-        <Card className="border-border/70">
-          <CardContent className="p-5 text-sm text-muted-foreground">
+        <Card className={styles.card2}>
+          <CardContent className={styles.cardContent3}>
             {t('接続情報を取得中…', 'Reading connection info…')}
           </CardContent>
         </Card>
@@ -120,17 +116,17 @@ export const ConnectionInfoWorkspace = ({ tool }: WorkspaceProps) => {
 const toJson = (info: ConnectionInfo) => JSON.stringify(info, null, 2);
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-    <CardHeader className="border-b bg-muted/30 py-4">
-      <CardTitle className="text-sm font-medium">{title}</CardTitle>
+  <Card className={styles.card1}>
+    <CardHeader className={styles.cardHeader2}>
+      <CardTitle className={styles.cardTitle1}>{title}</CardTitle>
     </CardHeader>
-    <CardContent className="grid gap-px bg-border/60 p-0">{children}</CardContent>
+    <CardContent className={styles.cardContent4}>{children}</CardContent>
   </Card>
 );
 
 const KV = ({ label, value }: { label: string; value: string }) => (
-  <div className="flex items-start justify-between gap-3 bg-card px-5 py-3">
-    <span className="shrink-0 text-sm text-muted-foreground">{label}</span>
-    <span className="max-w-[65%] break-words text-right text-sm font-medium">{value}</span>
+  <div className={styles.div7}>
+    <span className={styles.span1}>{label}</span>
+    <span className={styles.span2}>{value}</span>
   </div>
 );

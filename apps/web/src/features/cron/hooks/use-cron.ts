@@ -1,5 +1,3 @@
-'use client';
-
 import { CronExpressionParser } from 'cron-parser';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocale } from '@/components/locale-provider';

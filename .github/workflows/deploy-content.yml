@@ -58,7 +58,7 @@ jobs:
             exit 1
           fi
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ env.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION || 'ap-northeast-1' }}
@@ -79,7 +79,14 @@ jobs:
           echo "distribution_id=${distribution_id}" >> "${GITHUB_OUTPUT}"
 
       - name: Upload website to S3
-        run: aws s3 sync apps/web/out "s3://${{ steps.targets.outputs.bucket_name }}" --delete
+        run: |
+          bucket="s3://${{ steps.targets.outputs.bucket_name }}"
+          # Hashed bundles never change, so browsers may cache them indefinitely.
+          aws s3 sync apps/web/dist/assets "${bucket}/assets" --delete \
+            --cache-control "public,max-age=31536000,immutable"
+          # Everything else (HTML, sitemap, icons) must pick up a deploy quickly.
+          aws s3 sync apps/web/dist "${bucket}" --delete --exclude "assets/*" \
+            --cache-control "public,max-age=300"
 
       - name: Invalidate CloudFront cache
         run: >-

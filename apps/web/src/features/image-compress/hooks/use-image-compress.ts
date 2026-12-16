@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { useImageBatch } from '@/hooks/use-image-batch';
 import { useTranslate } from '@/hooks/use-translate';

@@ -1,5 +1,3 @@
-'use client';
-
 import { Download, MapPin, ShieldCheck } from 'lucide-react';
 import { useId } from 'react';
 import { Button } from '@/components/ui/button';
@@ -12,6 +10,7 @@ import { formatBytes } from '@/libs/domain/bytes';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useExif } from '../hooks/use-exif';
 import { ExifTable } from './exif-table';
+import styles from './exif-workspace.module.css';
 
 export const ExifWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -20,13 +19,13 @@ export const ExifWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={exif.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <CardTitle className="text-sm font-medium">{t('EXIFを読み取る', 'Read EXIF')}</CardTitle>
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <CardTitle className={styles.cardTitle1}>{t('EXIFを読み取る', 'Read EXIF')}</CardTitle>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="grid gap-5 border-b bg-muted/20 p-5 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div className="space-y-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-exif-file`}>
                 {t('JPEG画像（最大15MB）', 'JPEG image (max 15 MB)')}
               </Label>
@@ -38,18 +37,14 @@ export const ExifWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
             <Button variant="outline" disabled={!exif.file} onClick={exif.strip}>
-              <ShieldCheck className="size-4" />
+              <ShieldCheck className={styles.shieldCheck1} />
               {t('メタデータを削除', 'Strip metadata')}
             </Button>
           </div>
-          {exif.error && (
-            <p className="border-b border-destructive/30 bg-destructive/10 px-5 py-3 text-sm text-destructive">
-              {exif.error}
-            </p>
-          )}
+          {exif.error && <p className={styles.p1}>{exif.error}</p>}
           {exif.located && (
-            <p className="flex items-center gap-2 border-b border-warning/30 bg-warning/10 px-5 py-3 text-sm text-warning">
-              <MapPin className="size-4 shrink-0" />
+            <p className={styles.p2}>
+              <MapPin className={styles.mapPin1} />
               {t(
                 'この画像には位置情報が含まれています。共有前に削除を検討してください。',
                 'This image carries GPS coordinates. Consider stripping them before sharing.',
@@ -57,8 +52,8 @@ export const ExifWorkspace = ({ tool }: WorkspaceProps) => {
             </p>
           )}
           {exif.cleaned && (
-            <div className="flex flex-wrap items-center gap-3 border-b border-border bg-success/10 px-5 py-3 text-sm">
-              <ShieldCheck className="size-4 text-success" />
+            <div className={styles.div3}>
+              <ShieldCheck className={styles.shieldCheck2} />
               <span>
                 {t(
                   `メタデータを除去しました（${formatBytes(exif.cleaned.size)}）`,
@@ -73,12 +68,12 @@ export const ExifWorkspace = ({ tool }: WorkspaceProps) => {
                   <a href={exif.cleaned.url} download={`clean-${exif.fileName || 'image.jpg'}`} />
                 }
               >
-                <Download className="size-4" />
+                <Download className={styles.shieldCheck1} />
                 {t('保存', 'Save')}
               </Button>
             </div>
           )}
-          <div className="min-h-[340px]">
+          <div className={styles.div4}>
             <ExifTable entries={exif.entries} />
           </div>
         </CardContent>

@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 
 import { DateField, NumberField, SelectField, TextField } from '@/components/search/fields';
@@ -14,6 +12,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { fileTypes, googleLanguages, timeRanges } from '../functions/constants';
 import { useGoogleSearch } from '../hooks/use-google-search';
+import styles from './google-search-workspace.module.css';
 
 export const GoogleSearchWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -22,9 +21,9 @@ export const GoogleSearchWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={reset}>
-      <div className="grid items-start gap-6 lg:grid-cols-5">
+      <div className={styles.div1}>
         <FiltersCard>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('キーワード', 'Words')}</SectionHeading>
             <TextField
               id={`${fieldId}-g-all-words`}
@@ -54,7 +53,7 @@ export const GoogleSearchWorkspace = ({ tool }: WorkspaceProps) => {
               value={condition.noneWords}
               onChange={(value) => set('noneWords', value)}
             />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.div2}>
               <NumberField
                 id={`${fieldId}-g-number-from`}
                 label={t('数値の範囲(最小)', 'Numbers ranging from')}
@@ -71,7 +70,7 @@ export const GoogleSearchWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('キーワードの掲載場所', 'Terms appearing')}</SectionHeading>
             <TextField
               id={`${fieldId}-g-in-title`}
@@ -99,7 +98,7 @@ export const GoogleSearchWorkspace = ({ tool }: WorkspaceProps) => {
               onChange={(value) => set('inUrl', value)}
             />
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('サイトとファイル', 'Site and file')}</SectionHeading>
             <TextField
               id={`${fieldId}-g-sites`}
@@ -134,9 +133,9 @@ export const GoogleSearchWorkspace = ({ tool }: WorkspaceProps) => {
               onChange={(value) => set('relatedSite', value)}
             />
           </section>
-          <section className="space-y-4">
+          <section className={styles.section1}>
             <SectionHeading>{t('期間と言語', 'Date and language')}</SectionHeading>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.div2}>
               <DateField
                 id={`${fieldId}-g-after`}
                 label={t('次の日付以降', 'After date')}

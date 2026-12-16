@@ -20,7 +20,7 @@
     "@types/node": "catalog:",
     "aws-cdk": "catalog:",
     "esbuild": "^0.28.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "catalog:"
   },
   "engines": {

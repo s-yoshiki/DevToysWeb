@@ -5,6 +5,6 @@
   "files": [
     "base.json",
     "node.json",
-    "next.json"
+    "vite.json"
   ]
 }

@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { generateQrCode } from '../functions/generate-qr-code';
 import type { CorrectionLevel } from '../types/qr-code';

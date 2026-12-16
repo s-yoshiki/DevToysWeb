@@ -1,0 +1,31 @@
+@layer utilities {
+  .div1 {
+    display: grid;
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 6);
+  }
+  @media (width >= 64rem) {
+    .div1 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  :where(.section1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .p1 {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--muted-foreground);
+  }
+  .div2 {
+    display: grid;
+    gap: calc(var(--spacing) * 4);
+  }
+  @media (width >= 40rem) {
+    .div2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

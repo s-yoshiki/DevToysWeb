@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { useApiRequest } from '@/hooks/use-api-request';
 import { type JwtVerifyRequest, verifyJwt } from '@/libs/api/diagnostics-client';

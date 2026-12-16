@@ -1,5 +1,3 @@
-'use client';
-
 import { Clock } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';
@@ -20,6 +18,7 @@ import {
   weekday,
 } from '../functions/unix-time';
 import { useUnixTime } from '../hooks/use-unix-time';
+import styles from './unix-time-workspace.module.css';
 
 export const UnixTimeWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -46,20 +45,20 @@ export const UnixTimeWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={unix.clear}>
-      <div className="space-y-4">
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardHeader className="border-b bg-muted/30 py-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <CardTitle className="text-sm font-medium">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardHeader className={styles.cardHeader1}>
+            <div className={styles.div2}>
+              <CardTitle className={styles.cardTitle1}>
                 {t('タイムスタンプ / 日時', 'Timestamp / date')}
               </CardTitle>
               <Button variant="outline" size="sm" onClick={unix.setNow}>
-                <Clock className="size-4" />
+                <Clock className={styles.clock1} />
                 {t('現在時刻', 'Now')}
               </Button>
             </div>
           </CardHeader>
-          <CardContent className="space-y-2 p-5">
+          <CardContent className={styles.cardContent1}>
             <Label htmlFor={`${fieldId}-unix-input`}>
               {t('Unix time または日時文字列', 'Unix time or a date string')}
             </Label>
@@ -67,15 +66,15 @@ export const UnixTimeWorkspace = ({ tool }: WorkspaceProps) => {
               id={`${fieldId}-unix-input`}
               value={unix.input}
               onChange={(event) => unix.setInput(event.target.value)}
-              className="font-mono text-base"
+              className={styles.input1}
               placeholder={t(
                 '1784170800 / 2026-07-16T12:00:00+09:00',
                 '1784170800 / 2026-07-16T12:00:00Z',
               )}
             />
-            <p className="text-xs text-muted-foreground">
+            <p className={styles.p1}>
               {unix.invalid ? (
-                <span className="text-destructive">
+                <span className={styles.span1}>
                   {t('日時として解釈できません', 'Could not parse this as a date')}
                 </span>
               ) : unix.showingNow ? (
@@ -90,31 +89,22 @@ export const UnixTimeWorkspace = ({ tool }: WorkspaceProps) => {
           </CardContent>
         </Card>
 
-        <Card className="overflow-hidden border-primary/30 bg-accent/20 shadow-xl shadow-foreground/[0.03]">
-          <CardContent className="p-5 text-center">
-            <p className="font-mono text-2xl font-bold tracking-tight sm:text-3xl">
-              {date.toLocaleString(locale === 'ja' ? 'ja-JP' : 'en-US')}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
+        <Card className={styles.card2}>
+          <CardContent className={styles.cardContent2}>
+            <p className={styles.p2}>{date.toLocaleString(locale === 'ja' ? 'ja-JP' : 'en-US')}</p>
+            <p className={styles.p3}>
               {localOffsetLabel(date)} · {relativeTime(date, locale === 'ja' ? 'ja-JP' : 'en-US')}
             </p>
           </CardContent>
         </Card>
 
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardContent className="grid gap-px bg-border/60 p-0">
+        <Card className={styles.card1}>
+          <CardContent className={styles.cardContent3}>
             {rows.map((row) => (
-              <div
-                key={row.label}
-                className="flex items-center justify-between gap-3 bg-card px-5 py-2.5"
-              >
-                <span className="shrink-0 text-sm text-muted-foreground">{row.label}</span>
-                <div className="flex min-w-0 items-center gap-1">
-                  <span
-                    className={
-                      row.mono === false ? 'truncate text-sm' : 'truncate font-mono text-sm'
-                    }
-                  >
+              <div key={row.label} className={styles.div3}>
+                <span className={styles.span2}>{row.label}</span>
+                <div className={styles.div4}>
+                  <span className={row.mono === false ? styles.span3 : styles.span4}>
                     {row.value}
                   </span>
                   <CopyButton value={row.value} />

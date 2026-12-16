@@ -6,7 +6,7 @@ This file is the operating guide for coding agents working in this repository.
 
 DevToysWeb is a pnpm/Turborepo monorepo for a bilingual developer-tool website.
 
-- `apps/web`: Next.js App Router frontend, statically exported for S3/CloudFront
+- `apps/web`: Vite + TanStack Router SPA, prerendered `<head>` per route, served from S3/CloudFront
 - `apps/api`: Hono handlers deployed as an AWS Lambda
 - `scripts/infra`: AWS CDK application for S3, CloudFront, and Lambda
 - `.github/workflows`: production and content-only deployment workflows
@@ -23,7 +23,7 @@ when renaming a package.
 1. Read the nearest source files and their callers before editing.
 2. Check `git status --short`; preserve unrelated and user-authored changes.
 3. Prefer existing feature boundaries and UI primitives over introducing new patterns.
-4. Do not edit generated directories: `.next`, `out`, `.turbo`, `cdk.out`,
+4. Do not edit generated directories: `dist`, `out`, `.turbo`, `cdk.out`,
    `node_modules`, or `*.tsbuildinfo`.
 
 ## Where changes belong
@@ -70,13 +70,16 @@ secret material, or server-side trust boundaries in the API.
 
 ## Project constraints
 
-- The web application uses `output: 'export'`. Do not add Next.js features that require a
-  runtime server, such as server actions, middleware, or dynamic server rendering.
-- Routes must remain compatible with static output and `trailingSlash: true`.
+- The web application is a client-rendered SPA (Vite, `@tanstack/react-router`); there is no
+  server runtime. `pnpm build` runs `vite build` and then `scripts/prerender.mts`, which writes
+  one `index.html` per route with page-specific `<head>` tags, plus `sitemap.xml`, `robots.txt`
+  and `404.html`. New routes must also be listed in `features/seo/domain/pages.ts`.
+- Routes use `trailingSlash: 'always'`; CloudFront redirects `/` to `/ja/`.
 - Imports within `apps/web` may use the `@/` alias.
 - Follow the existing Oxlint / Oxfmt style: two spaces, single quotes, no semicolons, 100 columns.
-- Use the existing shadcn/Base UI components and Tailwind tokens before adding dependencies
-  or custom primitives.
+- Style with CSS Modules (`*.module.css` next to the component) and the CSS variables in
+  `apps/web/src/app/globals.css`; use the Base UI wrappers in `components/ui/` before adding
+  dependencies or custom primitives. Tailwind is not used (ADR 0006).
 - User-facing shared text must be supplied in both Japanese and English.
 - Network diagnostics must retain SSRF protections in `apps/api/src/network.ts`.
 - Never deploy, bootstrap CDK, change cloud resources, or add secrets unless explicitly asked.
@@ -114,7 +117,7 @@ The server-backed tools (site diagnostics, WHOIS, OGP, SEO, JWT) call `apps/api`
 answers those calls from fixtures so they can be exercised without a Lambda:
 
 ```sh
-pnpm --filter @repo/web dev:mock   # next dev with the service worker enabled
+pnpm --filter @repo/web dev:mock   # vite dev server with the service worker enabled
 ```
 
 - `src/mocks/handlers.ts` mirrors the routes in `apps/api/src/index.ts`, and
@@ -126,8 +129,7 @@ pnpm --filter @repo/web dev:mock   # next dev with the service worker enabled
   page report.
 - Node tests call `installMockApi()` from `src/mocks/node.ts`; unhandled requests fail
   the test instead of reaching the network.
-- Mocks only load when `NEXT_PUBLIC_API_MOCKS=enabled` **and** `NODE_ENV` is
-  `development`, so a production export contains no MSW code. The worker script is
+- Mocks only load when `VITE_API_MOCKS=enabled` **and** the Vite dev server runs, so a production build contains no MSW code. The worker script is
   generated into `apps/web/public/` by `dev:mock` and is git-ignored; do not deploy it.
 - When an `apps/api` route or payload changes, update the matching handler and fixture
   in the same change.

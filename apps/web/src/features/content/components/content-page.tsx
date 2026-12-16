@@ -1,70 +1,57 @@
 import { ArrowUpRight, Braces, ChevronRight } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/libs/navigation';
 import { getDictionary, type Locale } from '@/i18n/dictionaries';
 import { type ContentPageSlug, contentPageLinks } from '../domain/page-slugs';
+import styles from './content-page.module.css';
 
 export const ContentPage = ({ locale, slug }: { locale: Locale; slug: ContentPageSlug }) => {
   const dictionary = getDictionary(locale);
   const page = dictionary.contentPages[slug];
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className={styles.div1}>
       <nav aria-label={locale === 'ja' ? 'パンくずリスト' : 'Breadcrumb'}>
-        <ol className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
+        <ol className={styles.ol1}>
           <li>
-            <Link href={`/${locale}/`} className="transition-colors hover:text-foreground">
+            <Link href={`/${locale}/`} className={styles.link1}>
               {dictionary.appName}
             </Link>
           </li>
           <li aria-hidden="true">
-            <ChevronRight className="size-3.5" />
+            <ChevronRight className={styles.chevronRight1} />
           </li>
-          <li aria-current="page" className="text-foreground">
+          <li aria-current="page" className={styles.li1}>
             {page.title}
           </li>
         </ol>
       </nav>
 
-      <header className="mt-8 border-b border-border pb-8 sm:mt-10 sm:pb-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-          {page.eyebrow}
-        </p>
-        <h1 className="mt-3 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-          {page.title}
-        </h1>
-        <p className="mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-          {page.description}
-        </p>
+      <header className={styles.header1}>
+        <p className={styles.p1}>{page.eyebrow}</p>
+        <h1 className={styles.h11}>{page.title}</h1>
+        <p className={styles.p2}>{page.description}</p>
         {'action' in page && page.action && (
-          <a
-            href={page.action.href}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
+          <a href={page.action.href} target="_blank" rel="noreferrer" className={styles.a1}>
             {page.action.label}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <ArrowUpRight className={styles.arrowUpRight1} aria-hidden="true" />
           </a>
         )}
       </header>
 
-      <div className="mt-8 space-y-8 sm:mt-10 sm:space-y-10">
+      <div className={styles.div2}>
         {page.sections.map((section) => (
           <section key={section.heading}>
-            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{section.heading}</h2>
+            <h2 className={styles.h21}>{section.heading}</h2>
             {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph} className="mt-3 max-w-3xl leading-7 text-muted-foreground">
+              <p key={paragraph} className={styles.p3}>
                 {paragraph}
               </p>
             ))}
             {'items' in section && section.items && (
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              <ul className={styles.ul1}>
                 {section.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-xl border border-border bg-card p-4 text-sm leading-6 text-muted-foreground"
-                  >
-                    <span className="mr-2 text-primary" aria-hidden="true">
+                  <li key={item} className={styles.li2}>
+                    <span className={styles.span1} aria-hidden="true">
                       •
                     </span>
                     {item}
@@ -76,27 +63,19 @@ export const ContentPage = ({ locale, slug }: { locale: Locale; slug: ContentPag
         ))}
       </div>
 
-      <nav
-        className="mt-12 border-t border-border pt-8"
-        aria-label={locale === 'ja' ? '関連ページ' : 'Related pages'}
-      >
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-          {locale === 'ja' ? '関連ページ' : 'More from DevToys'}
-        </p>
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <nav className={styles.nav1} aria-label={locale === 'ja' ? '関連ページ' : 'Related pages'}>
+        <p className={styles.p4}>{locale === 'ja' ? '関連ページ' : 'More from DevToys'}</p>
+        <ul className={styles.ul2}>
           {contentPageLinks.map((link) => (
             <li key={link.slug}>
               <Link
                 href={`/${locale}/${link.slug}/`}
                 aria-current={link.slug === slug ? 'page' : undefined}
-                className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-sm transition-colors hover:border-border-strong hover:bg-muted"
+                className={styles.link2}
               >
-                <Braces className="size-3.5 text-primary" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate">{dictionary.sitePages[link.key]}</span>
-                <ChevronRight
-                  className="size-3.5 shrink-0 text-muted-foreground"
-                  aria-hidden="true"
-                />
+                <Braces className={styles.braces1} aria-hidden="true" />
+                <span className={styles.span2}>{dictionary.sitePages[link.key]}</span>
+                <ChevronRight className={styles.chevronRight2} aria-hidden="true" />
               </Link>
             </li>
           ))}

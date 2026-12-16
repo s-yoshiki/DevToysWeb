@@ -1,5 +1,3 @@
-'use client';
-
 import { RefreshCw } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';
@@ -16,6 +14,7 @@ import { cn } from '@/libs/utils';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { FIELD_DEFS, type OutputFormat, type TestDataLocale } from '../functions/test-data';
 import { useTestData } from '../hooks/use-test-data';
+import styles from './test-data-workspace.module.css';
 
 export const TestDataWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -25,23 +24,23 @@ export const TestDataWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={data.clear}>
-      <div className="space-y-4">
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardHeader className="border-b bg-muted/30 py-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <CardTitle className="text-sm font-medium">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardHeader className={styles.cardHeader1}>
+            <div className={styles.div2}>
+              <CardTitle className={styles.cardTitle1}>
                 {t('生成設定', 'Generator settings')}
               </CardTitle>
               <Button size="sm" onClick={data.regenerate}>
-                <RefreshCw className="size-4" />
+                <RefreshCw className={styles.refreshCw1} />
                 {t('再生成', 'Regenerate')}
               </Button>
             </div>
           </CardHeader>
-          <CardContent className="space-y-5 p-5">
+          <CardContent className={styles.cardContent1}>
             <div>
-              <Label className="mb-2 block">{t('フィールド', 'Fields')}</Label>
-              <div className="flex flex-wrap gap-2">
+              <Label className={styles.label1}>{t('フィールド', 'Fields')}</Label>
+              <div className={styles.div3}>
                 {FIELD_DEFS.map((field) => {
                   const active = data.selected.includes(field.key);
                   return (
@@ -50,12 +49,7 @@ export const TestDataWorkspace = ({ tool }: WorkspaceProps) => {
                       key={field.key}
                       onClick={() => data.toggleField(field.key)}
                       aria-pressed={active}
-                      className={cn(
-                        'rounded-full border px-3 py-1 text-sm transition-colors',
-                        active
-                          ? 'border-primary bg-primary text-primary-foreground'
-                          : 'border-border bg-muted/30 text-muted-foreground hover:bg-muted',
-                      )}
+                      className={cn(styles.button1, active ? styles.button2 : styles.button3)}
                     >
                       {field.label[locale]}
                     </button>
@@ -63,8 +57,8 @@ export const TestDataWorkspace = ({ tool }: WorkspaceProps) => {
                 })}
               </div>
             </div>
-            <div className="grid gap-5 sm:grid-cols-3">
-              <div className="space-y-2">
+            <div className={styles.div4}>
+              <div className={styles.div5}>
                 <Label htmlFor={`${fieldId}-td-count`}>{t('行数', 'Rows')}</Label>
                 <Input
                   id={`${fieldId}-td-count`}
@@ -77,7 +71,7 @@ export const TestDataWorkspace = ({ tool }: WorkspaceProps) => {
                   }
                 />
               </div>
-              <div className="space-y-2">
+              <div className={styles.div5}>
                 <Label>{t('言語', 'Locale')}</Label>
                 <SegmentedControl<TestDataLocale>
                   value={data.locale}
@@ -89,7 +83,7 @@ export const TestDataWorkspace = ({ tool }: WorkspaceProps) => {
                   ]}
                 />
               </div>
-              <div className="space-y-2">
+              <div className={styles.div5}>
                 <Label>{t('形式', 'Format')}</Label>
                 <SegmentedControl<OutputFormat>
                   value={data.format}
@@ -109,25 +103,22 @@ export const TestDataWorkspace = ({ tool }: WorkspaceProps) => {
         </Card>
 
         {data.selected.length > 0 && (
-          <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-            <CardHeader className="border-b bg-muted/30 py-4">
-              <CardTitle className="text-sm font-medium">
+          <Card className={styles.card1}>
+            <CardHeader className={styles.cardHeader1}>
+              <CardTitle className={styles.cardTitle1}>
                 {t('プレビュー', 'Preview')}
-                <span className="ml-2 font-mono text-xs text-muted-foreground">
+                <span className={styles.span1}>
                   {t(`先頭${data.preview.length}行`, `first ${data.preview.length} rows`)}
                 </span>
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-0">
-              <div className="max-h-80 overflow-auto">
-                <table className="w-full border-collapse text-sm">
-                  <thead className="sticky top-0 bg-muted/60 backdrop-blur">
+            <CardContent className={styles.cardContent2}>
+              <div className={styles.div6}>
+                <table className={styles.table1}>
+                  <thead className={styles.thead1}>
                     <tr>
                       {data.selected.map((key) => (
-                        <th
-                          key={key}
-                          className="whitespace-nowrap border-b border-border px-3 py-2 text-left font-medium"
-                        >
+                        <th key={key} className={styles.th1}>
                           {FIELD_DEFS.find((f) => f.key === key)?.label[locale]}
                         </th>
                       ))}
@@ -135,12 +126,9 @@ export const TestDataWorkspace = ({ tool }: WorkspaceProps) => {
                   </thead>
                   <tbody>
                     {data.preview.map((item) => (
-                      <tr key={item.key} className="odd:bg-muted/10">
+                      <tr key={item.key} className={styles.tr1}>
                         {data.selected.map((key) => (
-                          <td
-                            key={key}
-                            className="whitespace-nowrap border-b border-border/50 px-3 py-1.5 font-mono text-xs"
-                          >
+                          <td key={key} className={styles.td1}>
                             {String(item.row[key])}
                           </td>
                         ))}
@@ -153,17 +141,17 @@ export const TestDataWorkspace = ({ tool }: WorkspaceProps) => {
           </Card>
         )}
 
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardHeader className="flex flex-row items-center justify-between border-b bg-muted/30 py-4">
-            <CardTitle className="text-sm font-medium">{dictionary.output}</CardTitle>
+        <Card className={styles.card1}>
+          <CardHeader className={styles.cardHeader2}>
+            <CardTitle className={styles.cardTitle1}>{dictionary.output}</CardTitle>
             <CopyButton value={data.output} />
           </CardHeader>
-          <CardContent className="p-0">
+          <CardContent className={styles.cardContent2}>
             <Textarea
               readOnly
               value={data.output}
               aria-label={dictionary.output}
-              className="min-h-64 resize-none rounded-none border-0 bg-transparent p-5 font-mono text-xs shadow-none focus-visible:ring-0"
+              className={styles.textarea1}
             />
           </CardContent>
         </Card>

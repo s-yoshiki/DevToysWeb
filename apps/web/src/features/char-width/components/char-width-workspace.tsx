@@ -1,5 +1,3 @@
-'use client';
-
 import { Sparkles } from 'lucide-react';
 import { CopyButton } from '@/components/copy-button';
 import { useLocale } from '@/components/locale-provider';
@@ -14,6 +12,7 @@ import type { WorkspaceProps } from '@/workspaces/types';
 import type { KanaConversion, WidthDirection, WidthTarget } from '../functions/char-width';
 import { widthTargets } from '../functions/char-width';
 import { useCharWidth } from '../hooks/use-char-width';
+import styles from './char-width-workspace.module.css';
 
 const targetLabel = (target: WidthTarget, t: (ja: string, en: string) => string) => {
   const labels: Record<WidthTarget, string> = {
@@ -43,10 +42,10 @@ export const CharWidthWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={charWidth.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">{t('変換方向', 'Direction')}</CardTitle>
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div1}>
+            <CardTitle className={styles.cardTitle1}>{t('変換方向', 'Direction')}</CardTitle>
             <SegmentedControl
               value={charWidth.options.direction}
               onChange={charWidth.setDirection}
@@ -55,11 +54,11 @@ export const CharWidthWorkspace = ({ tool }: WorkspaceProps) => {
             />
           </div>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="grid gap-5 border-b bg-muted/20 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <div className="space-y-3">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div2}>
+            <div className={styles.div3}>
               <Label>{t('変換する文字種', 'Character classes to convert')}</Label>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className={styles.div4}>
                 {widthTargets.map((target) => (
                   <ToggleRow
                     key={target}
@@ -71,7 +70,7 @@ export const CharWidthWorkspace = ({ tool }: WorkspaceProps) => {
                 ))}
               </div>
             </div>
-            <div className="space-y-3">
+            <div className={styles.div3}>
               <Label>{t('ひらがな・カタカナ', 'Hiragana and katakana')}</Label>
               <SegmentedControl
                 value={charWidth.options.kana}
@@ -79,7 +78,7 @@ export const CharWidthWorkspace = ({ tool }: WorkspaceProps) => {
                 label={t('かな変換', 'Kana conversion')}
                 options={kanaOptions}
               />
-              <p className="text-xs leading-5 text-muted-foreground">
+              <p className={styles.p1}>
                 {t(
                   '幅の変換のあとに適用されます。半角カタカナは全角へ寄せてから変換されます。',
                   'Applied after the width conversion, so half-width katakana are widened first.',
@@ -93,7 +92,7 @@ export const CharWidthWorkspace = ({ tool }: WorkspaceProps) => {
                 title={dictionary.input}
                 actions={
                   <Button variant="ghost" size="sm" onClick={charWidth.loadSample}>
-                    <Sparkles className="size-4" />
+                    <Sparkles className={styles.sparkles1} />
                     {t('サンプル', 'Sample')}
                   </Button>
                 }
@@ -111,7 +110,7 @@ export const CharWidthWorkspace = ({ tool }: WorkspaceProps) => {
                 actions={<CopyButton value={charWidth.output} />}
               />
               <CodeArea readOnly value={charWidth.output} aria-label={dictionary.output} />
-              <div className="flex flex-wrap gap-x-4 gap-y-1 border-t px-5 py-3 text-xs text-muted-foreground">
+              <div className={styles.div5}>
                 <span>
                   {t('入力', 'Input')}: {charWidth.stats.inputLength}
                 </span>

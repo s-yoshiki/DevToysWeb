@@ -1,5 +1,3 @@
-'use client';
-
 import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 /**

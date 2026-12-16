@@ -7,7 +7,7 @@ pnpm install
 pnpm dev
 ```
 
-The main packages are the static Next.js frontend in `apps/web`, the Hono Lambda API in
+The main packages are the static Vite + TanStack Router frontend in `apps/web`, the Hono Lambda API in
 `apps/api`, and the AWS CDK application in `scripts/infra`. See `AGENTS.md` for the detailed
 repository map, project constraints, and guidance for adding tools.
 
@@ -22,5 +22,5 @@ pnpm build
 ```
 
 Keep pull requests focused, include tests for logic changes, and provide Japanese and English
-copy for user-facing features. Do not commit generated output such as `.next`, `out`,
+copy for user-facing features. Do not commit generated output such as `dist`, `out`,
 `.turbo`, `cdk.out`, or `*.tsbuildinfo`.

@@ -1,5 +1,3 @@
-'use client';
-
 import { CalendarClock, Info } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';
@@ -16,6 +14,7 @@ import type { WorkspaceProps } from '@/workspaces/types';
 import { cronFieldValues } from '../functions/cron';
 import { listTimeZones, useCron } from '../hooks/use-cron';
 import { CronFieldBuilder } from './cron-field-builder';
+import styles from './cron-workspace.module.css';
 
 const presets = [
   { expression: '* * * * *', ja: '毎分', en: 'Every minute' },
@@ -44,11 +43,11 @@ export const CronWorkspace = ({ tool }: WorkspaceProps) => {
         ))}
       </datalist>
 
-      <div className="space-y-4">
-        <Card className="overflow-hidden border-border/70">
-          <CardContent className="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_16rem] sm:items-end">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardContent className={styles.cardContent1}>
+            <div className={styles.div2}>
+              <div className={styles.div3}>
                 <Label htmlFor={`${fieldId}-cron-expression`}>
                   {t('Cron式', 'Cron expression')}
                 </Label>
@@ -60,10 +59,10 @@ export const CronWorkspace = ({ tool }: WorkspaceProps) => {
                 spellCheck={false}
                 autoComplete="off"
                 onChange={(event) => cron.setExpression(event.target.value)}
-                className="h-12 font-mono text-lg tracking-wider"
+                className={styles.input1}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-cron-timezone`}>{t('タイムゾーン', 'Time zone')}</Label>
               <Input
                 id={`${fieldId}-cron-timezone`}
@@ -71,50 +70,46 @@ export const CronWorkspace = ({ tool }: WorkspaceProps) => {
                 value={cron.timezone}
                 spellCheck={false}
                 onChange={(event) => cron.setTimezone(event.target.value)}
-                className="font-mono"
+                className={styles.input2}
               />
             </div>
           </CardContent>
-          <div className="flex flex-wrap gap-1.5 border-t border-border bg-muted/30 px-5 py-3">
+          <div className={styles.div4}>
             {presets.map((preset) => (
               <Button
                 key={preset.expression}
                 size="sm"
                 variant={cron.expression === preset.expression ? 'secondary' : 'ghost'}
-                className="h-7 px-2.5 text-xs"
+                className={styles.button1}
                 onClick={() => cron.setExpression(preset.expression)}
               >
                 {t(preset.ja, preset.en)}
-                <code className="ml-1.5 font-mono text-[11px] text-muted-foreground">
-                  {preset.expression}
-                </code>
+                <code className={styles.code1}>{preset.expression}</code>
               </Button>
             ))}
           </div>
         </Card>
 
-        <Card className="overflow-hidden border-border/70">
+        <Card className={styles.card1}>
           {cron.error && <ErrorBanner message={cron.error} />}
-          <CardContent className="p-5">
+          <CardContent className={styles.cardContent2}>
             {analysis ? (
               <>
-                <p className="text-lg font-medium leading-relaxed sm:text-xl">
-                  {analysis.description[locale]}
-                </p>
+                <p className={styles.p1}>{analysis.description[locale]}</p>
                 {analysis.normalized !== cron.expression.trim() && (
-                  <p className="mt-2 font-mono text-xs text-muted-foreground">
+                  <p className={styles.p2}>
                     {t('展開後', 'Expands to')}: {analysis.normalized}
                   </p>
                 )}
                 {analysis.note && (
-                  <p className="mt-3 flex items-start gap-2 text-xs text-muted-foreground">
-                    <Info className="mt-0.5 size-3.5 shrink-0" />
+                  <p className={styles.p3}>
+                    <Info className={styles.info1} />
                     {analysis.note[locale]}
                   </p>
                 )}
               </>
             ) : (
-              <p className="text-sm text-muted-foreground">
+              <p className={styles.p4}>
                 {t(
                   'Cron式を入力すると、その意味を文章で表示します。',
                   'Enter a cron expression to see what it means.',
@@ -124,41 +119,35 @@ export const CronWorkspace = ({ tool }: WorkspaceProps) => {
           </CardContent>
         </Card>
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Card className="overflow-hidden border-border/70">
-            <CardHeader className="border-b bg-muted/30 py-3">
-              <CardTitle className="text-sm">{t('フィールド', 'Fields')}</CardTitle>
+        <div className={styles.div5}>
+          <Card className={styles.card1}>
+            <CardHeader className={styles.cardHeader1}>
+              <CardTitle className={styles.cardTitle1}>{t('フィールド', 'Fields')}</CardTitle>
             </CardHeader>
-            <CardContent className="p-0">
+            <CardContent className={styles.cardContent3}>
               {analysis ? (
-                <ul className="divide-y">
+                <ul className={styles.ul1}>
                   {analysis.fields.map((field) => (
-                    <li key={field.name} className="space-y-1 px-5 py-3">
-                      <div className="flex items-start gap-2">
-                        <span className="w-16 shrink-0 pt-0.5 text-xs text-muted-foreground">
-                          {field.label[locale]}
-                        </span>
-                        <code className="shrink-0 rounded bg-muted px-2 py-0.5 font-mono text-xs">
-                          {field.token}
-                        </code>
-                        <span className="min-w-0 text-sm">{field.description[locale]}</span>
+                    <li key={field.name} className={styles.li1}>
+                      <div className={styles.div6}>
+                        <span className={styles.span1}>{field.label[locale]}</span>
+                        <code className={styles.code2}>{field.token}</code>
+                        <span className={styles.span2}>{field.description[locale]}</span>
                       </div>
-                      <p className="pl-18 font-mono text-[11px] text-muted-foreground">
-                        {cronFieldValues(field, locale)}
-                      </p>
+                      <p className={styles.p5}>{cronFieldValues(field, locale)}</p>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="px-5 py-10 text-center text-sm text-muted-foreground">—</p>
+                <p className={styles.p6}>—</p>
               )}
             </CardContent>
           </Card>
 
-          <Card className="overflow-hidden border-border/70">
-            <CardHeader className="flex flex-row items-center justify-between border-b bg-muted/30 py-3">
-              <CardTitle className="flex items-center gap-2 text-sm">
-                <CalendarClock className="size-4" />
+          <Card className={styles.card1}>
+            <CardHeader className={styles.cardHeader2}>
+              <CardTitle className={styles.cardTitle2}>
+                <CalendarClock className={styles.calendarClock1} />
                 {t('次回の実行日時', 'Next runs')}
               </CardTitle>
               <CopyButton value={cron.runs.map((run) => run.iso).join('\n')} />
@@ -172,24 +161,21 @@ export const CronWorkspace = ({ tool }: WorkspaceProps) => {
                 message={cron.scheduleError}
               />
             )}
-            <CardContent className="p-0">
+            <CardContent className={styles.cardContent3}>
               {cron.runs.length ? (
-                <ol className="divide-y">
+                <ol className={styles.ul1}>
                   {cron.runs.map((run) => (
-                    <li
-                      key={run.iso}
-                      className="flex flex-wrap items-baseline justify-between gap-x-3 px-5 py-2.5"
-                    >
-                      <div className="min-w-0">
-                        <span className="font-mono text-sm tabular-nums">{run.time}</span>
-                        <span className="ml-2 text-xs text-muted-foreground">{run.date}</span>
+                    <li key={run.iso} className={styles.li2}>
+                      <div className={styles.div7}>
+                        <span className={styles.span3}>{run.time}</span>
+                        <span className={styles.span4}>{run.date}</span>
                       </div>
-                      <span className="shrink-0 text-xs text-muted-foreground">{run.relative}</span>
+                      <span className={styles.span5}>{run.relative}</span>
                     </li>
                   ))}
                 </ol>
               ) : (
-                <p className="px-5 py-10 text-center text-sm text-muted-foreground">
+                <p className={styles.p6}>
                   {cron.ready
                     ? t('実行予定はありません', 'No upcoming runs')
                     : t('計算中…', 'Calculating…')}
@@ -199,10 +185,10 @@ export const CronWorkspace = ({ tool }: WorkspaceProps) => {
           </Card>
         </div>
 
-        <Card className="overflow-hidden border-border/70">
-          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 border-b bg-muted/30 py-3">
-            <CardTitle className="text-sm">{t('ビルダー', 'Builder')}</CardTitle>
-            <div className="w-40">
+        <Card className={styles.card1}>
+          <CardHeader className={styles.cardHeader3}>
+            <CardTitle className={styles.cardTitle1}>{t('ビルダー', 'Builder')}</CardTitle>
+            <div className={styles.div8}>
               <ToggleRow
                 id={`${fieldId}-cron-seconds`}
                 label={t('秒フィールド', 'Seconds field')}
@@ -211,7 +197,7 @@ export const CronWorkspace = ({ tool }: WorkspaceProps) => {
               />
             </div>
           </CardHeader>
-          <CardContent className="divide-y p-0">
+          <CardContent className={styles.cardContent4}>
             {cron.builder.map((field) => (
               <CronFieldBuilder key={field.name} field={field} onChange={cron.setField} />
             ))}

@@ -1,5 +1,3 @@
-'use client';
-
 import { CodeEditor } from '@/components/code-editor';
 import { Card, CardContent } from '@/components/ui/card';
 import { ErrorBanner, Pane, PaneHeader } from '@/components/workspace-panes';
@@ -7,6 +5,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useMermaid } from '../hooks/use-mermaid';
+import styles from './mermaid-workspace.module.css';
 
 export const MermaidWorkspace = ({ tool }: WorkspaceProps) => {
   const t = useTranslate();
@@ -14,26 +13,23 @@ export const MermaidWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={mermaid.clear}>
-      <Card className="overflow-hidden border-border/70">
-        <CardContent className="grid min-h-[520px] p-0 lg:grid-cols-2">
+      <Card className={styles.card1}>
+        <CardContent className={styles.cardContent1}>
           <Pane>
             <PaneHeader title="Mermaid" />
             <CodeEditor
               value={mermaid.input}
               onChange={(value) => mermaid.setInput(value)}
               ariaLabel={t('Mermaidコード', 'Mermaid code')}
-              className="min-h-64"
+              className={styles.codeEditor1}
             />
           </Pane>
-          <Pane variant="result" className="bg-transparent">
+          <Pane variant="result" className={styles.pane1}>
             <PaneHeader title={t('プレビュー', 'Preview')} />
             {mermaid.error && (
               <ErrorBanner title={t('構文エラー', 'Syntax error')} message={mermaid.error} />
             )}
-            <div
-              className="flex min-h-64 flex-1 items-center justify-center overflow-auto p-6 [&_svg]:h-auto [&_svg]:max-w-full"
-              aria-live="polite"
-            >
+            <div className={styles.div1} aria-live="polite">
               {mermaid.svg ? (
                 <div
                   // Mermaid uses strict security mode for generated SVG
@@ -41,7 +37,7 @@ export const MermaidWorkspace = ({ tool }: WorkspaceProps) => {
                 />
               ) : (
                 !mermaid.error && (
-                  <p className="text-sm text-muted-foreground">
+                  <p className={styles.p1}>
                     {t('コードを入力するとプレビューが表示されます', 'Enter code to see a preview')}
                   </p>
                 )

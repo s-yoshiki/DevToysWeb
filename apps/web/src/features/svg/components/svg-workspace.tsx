@@ -1,5 +1,3 @@
-'use client';
-
 import { CodeEditor } from '@/components/code-editor';
 import { CopyButton } from '@/components/copy-button';
 import { useLocale } from '@/components/locale-provider';
@@ -11,9 +9,9 @@ import { useTranslate } from '@/hooks/use-translate';
 import { formatBytes } from '@/libs/domain/bytes';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useSvgOptimizer } from '../hooks/use-svg-optimizer';
+import styles from './svg-workspace.module.css';
 
-const checkerboard =
-  'bg-[linear-gradient(45deg,#eee_25%,transparent_25%),linear-gradient(-45deg,#eee_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#eee_75%),linear-gradient(-45deg,transparent_75%,#eee_75%)] bg-[length:20px_20px]';
+const checkerboard = styles.checkerboard1;
 
 export const SvgWorkspace = ({ tool }: WorkspaceProps) => {
   const { dictionary } = useLocale();
@@ -22,55 +20,45 @@ export const SvgWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={svg.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">
-              {t('SVGを最適化', 'Optimise SVG')}
-            </CardTitle>
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div1}>
+            <CardTitle className={styles.cardTitle1}>{t('SVGを最適化', 'Optimise SVG')}</CardTitle>
             {svg.output && (
-              <Badge variant="secondary" className="font-mono">
+              <Badge variant="secondary" className={styles.badge1}>
                 {formatBytes(svg.input.length)} → {formatBytes(svg.output.length)} (−
                 {svg.savedRatio.toFixed(1)}%)
               </Badge>
             )}
           </div>
         </CardHeader>
-        <CardContent className="p-0">
-          {svg.error && (
-            <p className="border-b border-destructive/30 bg-destructive/10 px-5 py-3 font-mono text-xs text-destructive">
-              {svg.error}
-            </p>
-          )}
-          <div className="grid lg:grid-cols-2">
-            <Pane className="min-h-[320px]">
+        <CardContent className={styles.cardContent1}>
+          {svg.error && <p className={styles.p1}>{svg.error}</p>}
+          <div className={styles.div2}>
+            <Pane className={styles.pane1}>
               <PaneHeader title={dictionary.input} />
               <CodeEditor
                 value={svg.input}
                 onChange={(value) => svg.setInput(value)}
                 language="xml"
                 ariaLabel={dictionary.input}
-                className="min-h-72"
+                className={styles.codeEditor1}
               />
             </Pane>
-            <div
-              className={`flex min-h-[320px] items-center justify-center border-b p-6 lg:border-b-0 ${checkerboard}`}
-            >
+            <div className={`${styles.div3} ${checkerboard}`}>
               {svg.dataUri && (
                 // the source is a client-side data URI
                 <img
                   src={svg.dataUri}
                   alt={t('SVGプレビュー', 'SVG preview')}
-                  className="max-h-72 max-w-full"
+                  className={styles.img1}
                 />
               )}
             </div>
           </div>
-          <div className="border-t">
-            <div className="flex h-11 items-center justify-between border-b bg-muted/30 px-5">
-              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                {t('最適化後のSVG', 'Optimised SVG')}
-              </span>
+          <div className={styles.div4}>
+            <div className={styles.div5}>
+              <span className={styles.span1}>{t('最適化後のSVG', 'Optimised SVG')}</span>
               <CopyButton value={svg.output} />
             </div>
             <CodeEditor
@@ -78,12 +66,10 @@ export const SvgWorkspace = ({ tool }: WorkspaceProps) => {
               value={svg.output}
               language="xml"
               ariaLabel={t('最適化後のSVG', 'Optimised SVG')}
-              className="min-h-32"
+              className={styles.codeEditor2}
             />
-            <div className="flex h-11 items-center justify-between border-y bg-muted/30 px-5">
-              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                CSS data URI
-              </span>
+            <div className={styles.div6}>
+              <span className={styles.span1}>CSS data URI</span>
               <CopyButton value={svg.dataUri} />
             </div>
             <CodeEditor
@@ -91,7 +77,7 @@ export const SvgWorkspace = ({ tool }: WorkspaceProps) => {
               value={svg.dataUri}
               wordWrap
               ariaLabel="CSS data URI"
-              className="min-h-24"
+              className={styles.codeEditor3}
             />
           </div>
         </CardContent>

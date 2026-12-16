@@ -1,5 +1,3 @@
-'use client';
-
 import { ArrowRight, CalendarClock } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';
@@ -14,6 +12,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { type DurationParts, dayOfYear, formatLong, isoWeekNumber } from '../functions/date-calc';
 import { type DateCalcMode, useDateCalc } from '../hooks/use-date-calc';
+import styles from './date-calc-workspace.module.css';
 
 export const DateCalcWorkspace = ({ tool }: WorkspaceProps) => {
   const { locale } = useLocale();
@@ -22,12 +21,10 @@ export const DateCalcWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={calc.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">
-              {t('日付計算', 'Date calculation')}
-            </CardTitle>
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div1}>
+            <CardTitle className={styles.cardTitle1}>{t('日付計算', 'Date calculation')}</CardTitle>
             <SegmentedControl<DateCalcMode>
               value={calc.mode}
               onChange={calc.setMode}
@@ -39,7 +36,7 @@ export const DateCalcWorkspace = ({ tool }: WorkspaceProps) => {
             />
           </div>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent className={styles.cardContent1}>
           {calc.mode === 'difference' ? (
             <DifferenceView calc={calc} locale={locale} t={t} />
           ) : (
@@ -60,8 +57,8 @@ const DifferenceView = ({ calc, locale, t }: { calc: Calc; locale: 'ja' | 'en'; 
 
   return (
     <div>
-      <div className="grid gap-5 border-b bg-muted/20 p-5 sm:grid-cols-2">
-        <div className="space-y-2">
+      <div className={styles.div2}>
+        <div className={styles.div3}>
           <Label htmlFor={`${fieldId}-date-from`}>{t('開始日時', 'From')}</Label>
           <Input
             id={`${fieldId}-date-from`}
@@ -70,10 +67,10 @@ const DifferenceView = ({ calc, locale, t }: { calc: Calc; locale: 'ja' | 'en'; 
             onChange={(event) => calc.setFrom(event.target.value)}
           />
         </div>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
+        <div className={styles.div3}>
+          <div className={styles.div4}>
             <Label htmlFor={`${fieldId}-date-to`}>{t('終了日時', 'To')}</Label>
-            <Button variant="ghost" size="sm" className="h-6 px-2 text-xs" onClick={calc.setToNow}>
+            <Button variant="ghost" size="sm" className={styles.button1} onClick={calc.setToNow}>
               {t('現在', 'Now')}
             </Button>
           </div>
@@ -86,16 +83,14 @@ const DifferenceView = ({ calc, locale, t }: { calc: Calc; locale: 'ja' | 'en'; 
         </div>
       </div>
       {diff ? (
-        <div className="space-y-5 p-5">
-          <div className="rounded-xl border border-border bg-accent/40 p-5 text-center">
-            <p className="text-xs uppercase tracking-widest text-muted-foreground">
+        <div className={styles.div5}>
+          <div className={styles.div6}>
+            <p className={styles.p1}>
               {diff.direction < 0 ? t('過去', 'In the past') : t('期間', 'Duration')}
             </p>
-            <p className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-              {formatBreakdown(diff, locale, t)}
-            </p>
+            <p className={styles.p2}>{formatBreakdown(diff, locale, t)}</p>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className={styles.div7}>
             <Stat label={t('合計日数', 'Total days')} value={diff.totalDays.toLocaleString()} />
             <Stat label={t('合計週数', 'Total weeks')} value={diff.totalWeeks.toLocaleString()} />
             <Stat label={t('平日数', 'Weekdays')} value={diff.businessDays.toLocaleString()} />
@@ -105,7 +100,7 @@ const DifferenceView = ({ calc, locale, t }: { calc: Calc; locale: 'ja' | 'en'; 
           </div>
         </div>
       ) : (
-        <p className="p-5 text-sm text-destructive">{t('日時が不正です', 'Invalid date input')}</p>
+        <p className={styles.p3}>{t('日時が不正です', 'Invalid date input')}</p>
       )}
     </div>
   );
@@ -126,16 +121,11 @@ const AddView = ({ calc, locale, t }: { calc: Calc; locale: 'ja' | 'en'; t: T })
 
   return (
     <div>
-      <div className="space-y-5 border-b bg-muted/20 p-5">
-        <div className="space-y-2 sm:max-w-sm">
-          <div className="flex items-center justify-between">
+      <div className={styles.div8}>
+        <div className={styles.div9}>
+          <div className={styles.div4}>
             <Label htmlFor={`${fieldId}-date-base`}>{t('基準日時', 'Base date')}</Label>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-6 px-2 text-xs"
-              onClick={calc.setBaseNow}
-            >
+            <Button variant="ghost" size="sm" className={styles.button1} onClick={calc.setBaseNow}>
               {t('現在', 'Now')}
             </Button>
           </div>
@@ -146,7 +136,7 @@ const AddView = ({ calc, locale, t }: { calc: Calc; locale: 'ja' | 'en'; t: T })
             onChange={(event) => calc.setBase(event.target.value)}
           />
         </div>
-        <div className="space-y-2">
+        <div className={styles.div3}>
           <Label>{t('演算', 'Operation')}</Label>
           <SegmentedControl<'1' | '-1'>
             value={calc.sign === 1 ? '1' : '-1'}
@@ -158,10 +148,10 @@ const AddView = ({ calc, locale, t }: { calc: Calc; locale: 'ja' | 'en'; t: T })
             ]}
           />
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className={styles.div7}>
           {fields.map((field) => (
-            <div key={field.key} className="space-y-1.5">
-              <Label htmlFor={`${fieldId}-dur-${field.key}`} className="text-xs">
+            <div key={field.key} className={styles.div10}>
+              <Label htmlFor={`${fieldId}-dur-${field.key}`} className={styles.label1}>
                 {field.label}
               </Label>
               <Input
@@ -175,25 +165,23 @@ const AddView = ({ calc, locale, t }: { calc: Calc; locale: 'ja' | 'en'; t: T })
         </div>
       </div>
       {result && added ? (
-        <div className="p-5">
-          <div className="rounded-xl border border-border bg-accent/40 p-5">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
-              <CalendarClock className="size-4" />
+        <div className={styles.div11}>
+          <div className={styles.div12}>
+            <div className={styles.div13}>
+              <CalendarClock className={styles.calendarClock1} />
               {t('結果', 'Result')}
             </div>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono text-xl font-bold tracking-tight sm:text-2xl">
-                {formatLong(result, locale)}
-              </p>
+            <div className={styles.div14}>
+              <p className={styles.p4}>{formatLong(result, locale)}</p>
               <CopyButton value={formatLong(result, locale)} />
             </div>
-            <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
-              <span className="font-mono">{formatLong(added.baseDate, locale)}</span>
-              <ArrowRight className="size-4" />
-              <span className="font-mono text-foreground">{formatLong(result, locale)}</span>
+            <div className={styles.div15}>
+              <span className={styles.span1}>{formatLong(added.baseDate, locale)}</span>
+              <ArrowRight className={styles.calendarClock1} />
+              <span className={styles.span2}>{formatLong(result, locale)}</span>
             </div>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className={styles.div16}>
             <Stat label={t('曜日', 'Weekday')} value={formatLong(result, locale).slice(-2, -1)} />
             <Stat label={t('通算日', 'Day of year')} value={String(dayOfYear(result))} />
             <Stat label={t('週番号', 'ISO week')} value={String(isoWeekNumber(result))} />
@@ -201,16 +189,16 @@ const AddView = ({ calc, locale, t }: { calc: Calc; locale: 'ja' | 'en'; t: T })
           </div>
         </div>
       ) : (
-        <p className="p-5 text-sm text-destructive">{t('日時が不正です', 'Invalid date input')}</p>
+        <p className={styles.p3}>{t('日時が不正です', 'Invalid date input')}</p>
       )}
     </div>
   );
 };
 
 const Stat = ({ label, value }: { label: string; value: string }) => (
-  <div className="rounded-lg border border-border bg-muted/20 px-4 py-3">
-    <p className="text-xs text-muted-foreground">{label}</p>
-    <p className="mt-1 font-mono text-lg font-semibold tabular-nums">{value}</p>
+  <div className={styles.div17}>
+    <p className={styles.p5}>{label}</p>
+    <p className={styles.p6}>{value}</p>
   </div>
 );
 

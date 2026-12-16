@@ -1,5 +1,3 @@
-'use client';
-
 import { Sparkles } from 'lucide-react';
 import { useId } from 'react';
 import { CodeEditor } from '@/components/code-editor';
@@ -16,6 +14,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { type JsonTypeTarget, jsonTypeTargets } from '../functions/json-types';
 import { useJsonTypes } from '../hooks/use-json-types';
+import styles from './json-types-workspace.module.css';
 
 const targetLabels: Record<JsonTypeTarget, string> = {
   typescript: 'TypeScript',
@@ -37,12 +36,10 @@ export const JsonTypesWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={jsonTypes.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">
-              {t('出力言語', 'Output language')}
-            </CardTitle>
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <div className={styles.div1}>
+            <CardTitle className={styles.cardTitle1}>{t('出力言語', 'Output language')}</CardTitle>
             <SegmentedControl<JsonTypeTarget>
               value={jsonTypes.target}
               onChange={jsonTypes.setTarget}
@@ -51,9 +48,9 @@ export const JsonTypesWorkspace = ({ tool }: WorkspaceProps) => {
             />
           </div>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="flex flex-wrap items-end gap-4 border-b bg-muted/20 p-5">
-            <div className="w-full max-w-64 space-y-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div2}>
+            <div className={styles.div3}>
               <Label htmlFor={`${fieldId}-json-types-root`}>
                 {t('ルート型名', 'Root type name')}
               </Label>
@@ -64,7 +61,7 @@ export const JsonTypesWorkspace = ({ tool }: WorkspaceProps) => {
                 placeholder="Root"
               />
             </div>
-            <p className="text-xs leading-5 text-muted-foreground">
+            <p className={styles.p1}>
               {t(
                 'ネストしたオブジェクトはキー名から命名され、配列の要素は単数形になります。',
                 'Nested objects are named after their key; array element names are singularised.',
@@ -83,7 +80,7 @@ export const JsonTypesWorkspace = ({ tool }: WorkspaceProps) => {
                 title={t('JSONサンプル', 'JSON sample')}
                 actions={
                   <Button variant="ghost" size="sm" onClick={jsonTypes.loadSample}>
-                    <Sparkles className="size-4" />
+                    <Sparkles className={styles.sparkles1} />
                     {t('サンプル', 'Sample')}
                   </Button>
                 }

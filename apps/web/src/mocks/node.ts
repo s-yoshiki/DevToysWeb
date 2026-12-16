@@ -17,8 +17,8 @@ export const server = setupServer(...handlers);
  */
 export const installMockApi = () => {
   before(() => {
-    process.env.NEXT_PUBLIC_DIAGNOSTICS_API_URL = mockApiBaseUrl;
-    server.listen({ onUnhandledRequest: 'error' });
+    process.env.VITE_DIAGNOSTICS_API_URL = mockApiBaseUrl;
+    server.listen({ onUnhandledFrame: 'error' });
   });
   afterEach(() => server.resetHandlers());
   after(() => server.close());

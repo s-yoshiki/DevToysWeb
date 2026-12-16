@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 
 import { BatchFileList } from '@/components/batch-file-list';
@@ -14,6 +12,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import { type ImageFormat, imageFormatLabels } from '@/libs/domain/image';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { heicTargetFormats, useHeicConvert } from '../hooks/use-heic-convert';
+import styles from './heic-convert-workspace.module.css';
 
 const formatOptions = heicTargetFormats.map((value) => ({
   value,
@@ -27,15 +26,15 @@ export const HeicConvertWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={heic.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <CardTitle className="text-sm font-medium">
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <CardTitle className={styles.cardTitle1}>
             {t('変換設定', 'Conversion settings')}
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="grid gap-5 border-b bg-muted/20 p-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="space-y-2 sm:col-span-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-heic-files`}>
                 {t(
                   `HEIC / HEIFファイル（最大${maxBatchFiles}件・各15MBまで）`,
@@ -50,7 +49,7 @@ export const HeicConvertWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => heic.select(event.target.files)}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div3}>
               <Label>{t('出力形式', 'Output format')}</Label>
               <SegmentedControl<ImageFormat>
                 value={heic.format}
@@ -59,7 +58,7 @@ export const HeicConvertWorkspace = ({ tool }: WorkspaceProps) => {
                 label={t('出力形式', 'Output format')}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div3}>
               <Label htmlFor={`${fieldId}-heic-quality`}>
                 {t(`品質 (${heic.quality}%)`, `Quality (${heic.quality}%)`)}
               </Label>
@@ -73,7 +72,7 @@ export const HeicConvertWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => heic.setQuality(Number(event.target.value))}
               />
             </div>
-            <div className="flex items-end">
+            <div className={styles.div4}>
               <Button onClick={heic.convert} disabled={!heic.items.length || heic.busy}>
                 {heic.busy
                   ? t('変換中…', 'Converting…')
@@ -89,7 +88,7 @@ export const HeicConvertWorkspace = ({ tool }: WorkspaceProps) => {
               'Choose the HEIC photos your iPhone produced',
             )}
           />
-          <p className="border-t px-5 py-4 text-xs text-muted-foreground">
+          <p className={styles.p1}>
             {t(
               '変換はすべてブラウザ内で行われ、画像がアップロードされることはありません。最初の1件はデコーダーの読み込みに数秒かかります。',
               'Everything runs in your browser and no image is uploaded. The first file takes a few seconds while the decoder loads.',

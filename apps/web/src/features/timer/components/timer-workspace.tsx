@@ -1,5 +1,3 @@
-'use client';
-
 import { Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useId } from 'react';
 import { ToggleRow } from '@/components/segmented-control';
@@ -14,6 +12,7 @@ import { formatClock } from '@/libs/domain/duration';
 import { cn } from '@/libs/utils';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useTimer } from '../hooks/use-timer';
+import styles from './timer-workspace.module.css';
 
 const presets = [60, 180, 300, 600, 900, 1800];
 
@@ -21,15 +20,8 @@ const radius = 132;
 const circumference = 2 * Math.PI * radius;
 
 const ProgressRing = ({ progress, active }: { progress: number; active: boolean }) => (
-  <svg viewBox="0 0 300 300" className="size-full -rotate-90" aria-hidden="true">
-    <circle
-      cx="150"
-      cy="150"
-      r={radius}
-      fill="none"
-      strokeWidth="10"
-      className="stroke-muted-foreground/15"
-    />
+  <svg viewBox="0 0 300 300" className={styles.svg1} aria-hidden="true">
+    <circle cx="150" cy="150" r={radius} fill="none" strokeWidth="10" className={styles.circle1} />
     <circle
       cx="150"
       cy="150"
@@ -39,10 +31,7 @@ const ProgressRing = ({ progress, active }: { progress: number; active: boolean 
       strokeLinecap="round"
       strokeDasharray={circumference}
       strokeDashoffset={circumference * (1 - progress)}
-      className={cn(
-        'transition-[stroke-dashoffset] duration-200 ease-linear',
-        active ? 'stroke-primary' : 'stroke-muted-foreground/40',
-      )}
+      className={cn(styles.circle2, active ? styles.circle3 : styles.circle4)}
     />
   </svg>
 );
@@ -62,7 +51,7 @@ const DurationField = ({
   disabled: boolean;
   onChange: (value: number) => void;
 }) => (
-  <div className="space-y-2">
+  <div className={styles.div1}>
     <Label htmlFor={id}>{label}</Label>
     <Input
       id={id}
@@ -74,7 +63,7 @@ const DurationField = ({
       onChange={(event) =>
         onChange(Math.min(max, Math.max(0, Math.floor(Number(event.target.value) || 0))))
       }
-      className="text-center font-mono tabular-nums"
+      className={styles.input1}
     />
   </div>
 );
@@ -88,23 +77,17 @@ export const TimerWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={timer.clear}>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <Card className="border-border/70">
-          <CardContent className="flex flex-col items-center gap-6 p-6 sm:p-8">
-            <div className="relative aspect-square w-full max-w-xs">
+      <div className={styles.div2}>
+        <Card className={styles.card1}>
+          <CardContent className={styles.cardContent1}>
+            <div className={styles.div3}>
               <ProgressRing progress={timer.progress} active={timer.status === 'running'} />
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                <span
-                  className={cn(
-                    'font-mono text-5xl font-semibold tabular-nums sm:text-6xl',
-                    finished && 'text-primary',
-                  )}
-                  aria-live="polite"
-                >
+              <div className={styles.div4}>
+                <span className={cn(styles.span1, finished && styles.span2)} aria-live="polite">
                   {formatClock(timer.remaining)}
                 </span>
                 {finished && (
-                  <Badge className="animate-pulse">{t('時間になりました', "Time's up")}</Badge>
+                  <Badge className={styles.badge1}>{t('時間になりました', "Time's up")}</Badge>
                 )}
                 {timer.status === 'paused' && (
                   <Badge variant="secondary">{t('一時停止中', 'Paused')}</Badge>
@@ -112,30 +95,30 @@ export const TimerWorkspace = ({ tool }: WorkspaceProps) => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className={styles.div5}>
               {timer.status === 'running' ? (
                 <Button size="lg" onClick={timer.pause}>
-                  <Pause className="size-4" />
+                  <Pause className={styles.pause1} />
                   {t('一時停止', 'Pause')}
                 </Button>
               ) : (
                 <Button size="lg" onClick={timer.start} disabled={timer.duration <= 0}>
-                  <Play className="size-4" />
+                  <Play className={styles.pause1} />
                   {timer.status === 'paused' ? t('再開', 'Resume') : t('スタート', 'Start')}
                 </Button>
               )}
               <Button size="lg" variant="outline" onClick={timer.reset}>
-                <RotateCcw className="size-4" />
+                <RotateCcw className={styles.pause1} />
                 {t('リセット', 'Reset')}
               </Button>
             </div>
           </CardContent>
         </Card>
 
-        <div className="space-y-4">
-          <Card className="border-border/70">
-            <CardContent className="space-y-5 p-5">
-              <div className="grid grid-cols-3 gap-3">
+        <div className={styles.div6}>
+          <Card className={styles.card1}>
+            <CardContent className={styles.cardContent2}>
+              <div className={styles.div7}>
                 <DurationField
                   id={`${fieldId}-timer-hours`}
                   label={t('時', 'Hours')}
@@ -162,7 +145,7 @@ export const TimerWorkspace = ({ tool }: WorkspaceProps) => {
                 />
               </div>
               {!editing && (
-                <p className="text-xs text-muted-foreground">
+                <p className={styles.p1}>
                   {t(
                     'リセットすると時間を編集できます。',
                     'Reset the timer to edit the duration again.',
@@ -175,11 +158,11 @@ export const TimerWorkspace = ({ tool }: WorkspaceProps) => {
                 checked={timer.soundEnabled}
                 onChange={timer.setSoundEnabled}
               />
-              <p className="flex items-center gap-2 text-xs text-muted-foreground">
+              <p className={styles.p2}>
                 {timer.soundEnabled ? (
-                  <Volume2 className="size-3.5" />
+                  <Volume2 className={styles.volume21} />
                 ) : (
-                  <VolumeX className="size-3.5" />
+                  <VolumeX className={styles.volume21} />
                 )}
                 {t(
                   'ブラウザの仕様上、最初の操作のあとに音が有効になります。',
@@ -189,10 +172,10 @@ export const TimerWorkspace = ({ tool }: WorkspaceProps) => {
             </CardContent>
           </Card>
 
-          <Card className="border-border/70">
-            <CardContent className="space-y-3 p-5">
+          <Card className={styles.card1}>
+            <CardContent className={styles.cardContent3}>
               <Label>{t('プリセット', 'Presets')}</Label>
-              <div className="flex flex-wrap gap-2">
+              <div className={styles.div8}>
                 {presets.map((value) => (
                   <Button
                     key={value}

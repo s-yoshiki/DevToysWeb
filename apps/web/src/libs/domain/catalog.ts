@@ -915,7 +915,7 @@ export const tools: ToolDefinition[] = [
     pathSlug: 'cron-parser',
     category: 'converters',
     icon: Timer,
-    title: { ja: 'Cron式ジェネレーター', en: 'Cron expression editor' },
+    title: { ja: 'Cron式パーサー・ジェネレーター', en: 'Cron expression parser & editor' },
     description: {
       ja: 'Cron式を組み立て、意味と次回実行日時を確認',
       en: 'Build cron expressions and check what they mean',

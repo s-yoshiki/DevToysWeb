@@ -1,0 +1,273 @@
+@layer utilities {
+  .link1 {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    border-radius: var(--radius);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .link2 {
+    background-color: var(--accent-subtle);
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--accent-foreground);
+  }
+  .link3 {
+    color: var(--muted-foreground);
+  }
+  @media (hover: hover) {
+    .link3:hover {
+      background-color: var(--muted);
+      color: var(--foreground);
+    }
+  }
+  .span1 {
+    width: calc(var(--spacing) * 5);
+    text-align: center;
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .span2 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .span3 {
+    margin-left: auto;
+    width: calc(var(--spacing) * 1.5);
+    height: calc(var(--spacing) * 1.5);
+    border-radius: calc(infinity * 1px);
+    background-color: var(--primary);
+  }
+  .link4 {
+    display: flex;
+    width: calc(var(--spacing) * 10);
+    height: calc(var(--spacing) * 10);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .link5 {
+    background-color: var(--accent-subtle);
+    color: var(--accent-foreground);
+  }
+  .link6 {
+    color: var(--muted-foreground);
+  }
+  @media (hover: hover) {
+    .link6:hover {
+      background-color: var(--muted);
+    }
+  }
+  .aside1 {
+    position: sticky;
+    top: var(--header-height);
+    display: none;
+    height: calc(100vh - var(--header-height));
+    flex-shrink: 0;
+    overflow: hidden;
+    border-right-style: var(--tw-border-style);
+    border-right-width: 1px;
+    border-color: var(--border);
+    transition-property: width;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  @media (width >= 64rem) {
+    .aside1 {
+      display: block;
+    }
+  }
+  .aside2 {
+    width: 4.5rem;
+  }
+  .aside3 {
+    width: calc(var(--spacing) * 64);
+  }
+  .div1 {
+    display: flex;
+    height: 100%;
+    flex-shrink: 0;
+    flex-direction: column;
+    overflow-y: auto;
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .div2 {
+    width: 4.5rem;
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .div3 {
+    width: calc(var(--spacing) * 64);
+    padding-block: calc(var(--spacing) * 5);
+  }
+  .div4 {
+    margin-bottom: calc(var(--spacing) * 3);
+    display: flex;
+  }
+  .div5 {
+    justify-content: center;
+  }
+  .div6 {
+    justify-content: flex-end;
+  }
+  .panelLeftOpen1 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  .nav1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing);
+  }
+  .link7 {
+    display: flex;
+    width: calc(var(--spacing) * 10);
+    height: calc(var(--spacing) * 10);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .link8 {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .section1 {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+  .span4 {
+    margin-block: calc(var(--spacing) * 1.5);
+    height: 1px;
+    width: calc(var(--spacing) * 6);
+    background-color: var(--border);
+  }
+  .span5 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  .link9 {
+    margin-bottom: calc(var(--spacing) * 5);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    border-radius: var(--radius);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .section2 {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
+  .h21 {
+    margin-bottom: calc(var(--spacing) * 2);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 3);
+    font-size: 11px;
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    --tw-tracking: 0.16em;
+    letter-spacing: 0.16em;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+  }
+  .history1 {
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
+  }
+  :where(.div7 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.nav2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .button1 {
+    margin-bottom: var(--spacing);
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    border-radius: var(--radius);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 1.5);
+    font-size: 11px;
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    --tw-tracking: 0.16em;
+    letter-spacing: 0.16em;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  @media (hover: hover) {
+    .button1:hover {
+      color: var(--foreground);
+    }
+  }
+  .chevronDown1 {
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .chevronDown2 {
+    rotate: calc(90deg * -1);
+  }
+  .span6 {
+    margin-left: auto;
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,)
+      var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
+    opacity: 60%;
+  }
+}

@@ -1,8 +1,5 @@
-'use client';
-
 import { Braces, Languages, Menu, Search } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { Link, usePathname, useRouter } from '@/libs/navigation';
 import { useEffect, useState } from 'react';
 import { GithubIcon } from '@/components/icons/github-icon';
 import { useLocale } from '@/components/locale-provider';
@@ -13,6 +10,7 @@ import { categoryOrder as categories, type ToolDefinition, tools } from '@/libs/
 import { getToolPath, isSamePath } from '@/libs/domain/tool-path';
 import { cn } from '@/libs/utils';
 import { CommandPalette, useCommandPalette } from './command-palette';
+import styles from './app-header.module.css';
 
 /** Rendered after mount so the static export never ships a platform-specific hint. */
 const useShortcutHint = () => {
@@ -34,12 +32,10 @@ const MobileNav = ({ onNavigate }: { onNavigate: () => void }) => {
   const isActive = (tool: ToolDefinition) => isSamePath(pathname, getToolPath(locale, tool));
 
   return (
-    <nav className="space-y-5" aria-label={dictionary.mainNavigation}>
+    <nav className={styles.nav1} aria-label={dictionary.mainNavigation}>
       {categories.map((category) => (
         <section key={category}>
-          <h3 className="mb-1 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            {dictionary.categories[category]}
-          </h3>
+          <h3 className={styles.h31}>{dictionary.categories[category]}</h3>
           <ul>
             {tools
               .filter((tool) => tool.category === category)
@@ -49,17 +45,12 @@ const MobileNav = ({ onNavigate }: { onNavigate: () => void }) => {
                     href={getToolPath(locale, tool)}
                     onClick={onNavigate}
                     aria-current={isActive(tool) ? 'page' : undefined}
-                    className={cn(
-                      'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
-                      isActive(tool)
-                        ? 'bg-accent font-medium text-accent-foreground'
-                        : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
-                    )}
+                    className={cn(styles.link1, isActive(tool) ? styles.link2 : styles.link3)}
                   >
-                    <span className="w-5 shrink-0 text-center text-base" aria-hidden="true">
+                    <span className={styles.span1} aria-hidden="true">
                       {tool.emoji}
                     </span>
-                    <span className="truncate">{tool.title[locale]}</span>
+                    <span className={styles.span2}>{tool.title[locale]}</span>
                   </Link>
                 </li>
               ))}
@@ -81,36 +72,33 @@ export const AppHeader = () => {
     router.push(pathname.replace(`/${locale}`, locale === 'ja' ? '/en' : '/ja'));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+    <header className={styles.header1}>
       {/*
        * First tabbable element on the page: lets keyboard users jump past the
        * sidebar's ~60 tool links straight to the tool they opened.
        */}
-      <a
-        href="#main-content"
-        className="sr-only rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-2.5 focus:z-50"
-      >
+      <a href="#main-content" className={styles.a1}>
         {dictionary.skipToContent}
       </a>
 
-      <div className="flex h-14 items-center gap-2 px-4 sm:gap-3 sm:px-6">
+      <div className={styles.div1}>
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger
             render={
               <Button
                 variant="ghost"
                 size="icon"
-                className="lg:hidden"
+                className={styles.button1}
                 aria-label={dictionary.openMenu}
               />
             }
           >
-            <Menu className="size-5" />
+            <Menu className={styles.menu1} />
           </SheetTrigger>
-          <SheetContent side="left" className="overflow-y-auto p-5">
-            <SheetTitle className="mb-5 flex items-center gap-2 font-bold tracking-tight">
-              <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <Braces className="size-4" />
+          <SheetContent side="left" className={styles.sheetContent1}>
+            <SheetTitle className={styles.sheetTitle1}>
+              <span className={styles.span3}>
+                <Braces className={styles.braces1} />
               </span>
               {dictionary.appName}
             </SheetTitle>
@@ -118,12 +106,9 @@ export const AppHeader = () => {
           </SheetContent>
         </Sheet>
 
-        <Link
-          href={`/${locale}/`}
-          className="flex shrink-0 items-center gap-2 font-bold tracking-tight"
-        >
-          <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Braces className="size-4" />
+        <Link href={`/${locale}/`} className={styles.link4}>
+          <span className={styles.span3}>
+            <Braces className={styles.braces1} />
           </span>
           {dictionary.appName}
         </Link>
@@ -134,27 +119,23 @@ export const AppHeader = () => {
           type="button"
           onClick={() => palette.setOpen(true)}
           aria-label={dictionary.search}
-          className="ml-2 flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground sm:ml-4 sm:size-auto sm:h-9 sm:max-w-xs sm:flex-1 sm:justify-start sm:gap-2 sm:px-3 sm:text-sm"
+          className={styles.button2}
         >
-          <Search className="size-4 shrink-0" aria-hidden="true" />
-          <span className="hidden truncate sm:inline">{dictionary.search}</span>
-          {shortcutHint && (
-            <kbd className="ml-auto hidden shrink-0 rounded border border-border bg-background px-1.5 py-0.5 text-[10px] text-muted-foreground sm:block">
-              {shortcutHint}
-            </kbd>
-          )}
+          <Search className={styles.search1} aria-hidden="true" />
+          <span className={styles.span4}>{dictionary.search}</span>
+          {shortcutHint && <kbd className={styles.kbd1}>{shortcutHint}</kbd>}
         </button>
         <CommandPalette open={palette.open} onOpenChange={palette.setOpen} />
 
-        <div className="ml-auto flex items-center gap-0.5">
+        <div className={styles.div2}>
           <Button
             variant="ghost"
             size="sm"
             onClick={toggleLocale}
             aria-label={dictionary.switchLanguage}
           >
-            <Languages className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline" aria-hidden="true">
+            <Languages className={styles.braces1} aria-hidden="true" />
+            <span className={styles.span5} aria-hidden="true">
               {locale === 'ja' ? 'EN' : '日本語'}
             </span>
           </Button>
@@ -172,7 +153,7 @@ export const AppHeader = () => {
               />
             }
           >
-            <GithubIcon className="size-4" />
+            <GithubIcon className={styles.braces1} />
           </Button>
         </div>
       </div>

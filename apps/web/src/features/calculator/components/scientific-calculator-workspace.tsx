@@ -1,5 +1,3 @@
-'use client';
-
 import { SegmentedControl } from '@/components/segmented-control';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,6 +11,7 @@ import type { WorkspaceProps } from '@/workspaces/types';
 import { basicKeys, scientificKeys } from '../functions/keypads';
 import { useCalculator } from '../hooks/use-calculator';
 import { CalculatorDisplay, CalculatorHistory, CalculatorKeypad } from './calculator-panels';
+import styles from './scientific-calculator-workspace.module.css';
 
 const memoryKeys = [
   { label: 'MC', mode: 'clear' as const },
@@ -27,13 +26,13 @@ export const ScientificCalculatorWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={calculator.clearAll}>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="space-y-4">
+      <div className={styles.div1}>
+        <div className={styles.div2}>
           <CalculatorDisplay calculator={calculator} inputId="scientific-expression" />
-          <Card className="border-border/70">
-            <CardContent className="space-y-4 p-4">
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div className="space-y-2">
+          <Card className={styles.card1}>
+            <CardContent className={styles.cardContent1}>
+              <div className={styles.div3}>
+                <div className={styles.div4}>
                   <Label>{t('角度の単位', 'Angle unit')}</Label>
                   <SegmentedControl<AngleMode>
                     value={calculator.angleMode}
@@ -45,9 +44,9 @@ export const ScientificCalculatorWorkspace = ({ tool }: WorkspaceProps) => {
                     label={t('角度の単位', 'Angle unit')}
                   />
                 </div>
-                <div className="flex items-center gap-2">
+                <div className={styles.div5}>
                   {calculator.memory !== null && (
-                    <Badge variant="outline" className="font-mono text-[11px]">
+                    <Badge variant="outline" className={styles.badge1}>
                       M = {calculator.memory}
                     </Badge>
                   )}
@@ -68,19 +67,13 @@ export const ScientificCalculatorWorkspace = ({ tool }: WorkspaceProps) => {
             </CardContent>
           </Card>
         </div>
-        <div className="space-y-4">
+        <div className={styles.div2}>
           <CalculatorHistory calculator={calculator} />
-          <Card className="border-border/70">
-            <CardContent className="space-y-3 p-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                {t('使える関数と定数', 'Functions and constants')}
-              </p>
-              <p className="font-mono text-xs leading-6 text-muted-foreground">
-                {functionNames.join(' · ')}
-              </p>
-              <p className="font-mono text-xs leading-6 text-muted-foreground">
-                {constantNames.join(' · ')}
-              </p>
+          <Card className={styles.card1}>
+            <CardContent className={styles.cardContent2}>
+              <p className={styles.p1}>{t('使える関数と定数', 'Functions and constants')}</p>
+              <p className={styles.p2}>{functionNames.join(' · ')}</p>
+              <p className={styles.p2}>{constantNames.join(' · ')}</p>
             </CardContent>
           </Card>
         </div>

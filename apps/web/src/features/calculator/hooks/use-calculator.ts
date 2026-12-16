@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo, useState } from 'react';
 import { type AngleMode, evaluateExpression, formatResult } from '@/features/calculator/expression';
 

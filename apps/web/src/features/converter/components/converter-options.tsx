@@ -1,13 +1,12 @@
-'use client';
-
 import { useId } from 'react';
 
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { Converter } from '../hooks/use-converter';
+import styles from './converter-options.module.css';
 
 const OptionsRow = ({ children }: { children: React.ReactNode }) => (
-  <div className="grid gap-4 border-b bg-muted/20 p-5 sm:grid-cols-2">{children}</div>
+  <div className={styles.div1}>{children}</div>
 );
 
 const NumberOption = ({
@@ -25,7 +24,7 @@ const NumberOption = ({
   value: number;
   onChange: (value: number) => void;
 }) => (
-  <div className="space-y-2">
+  <div className={styles.div2}>
     <Label htmlFor={id}>{label}</Label>
     <Input
       id={id}

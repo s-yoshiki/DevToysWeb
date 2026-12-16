@@ -1,5 +1,3 @@
-'use client';
-
 import { CopyButton } from '@/components/copy-button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -8,11 +6,12 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useTextAnalyzer } from '../hooks/use-text-analyzer';
+import styles from './text-analyzer-workspace.module.css';
 
 const StatTile = ({ label, value }: { label: string; value: number }) => (
-  <div className="rounded-xl border bg-muted/20 p-4">
-    <div className="text-xs text-muted-foreground">{label}</div>
-    <div className="mt-1 text-2xl font-semibold">{value}</div>
+  <div className={styles.div1}>
+    <div className={styles.div2}>{label}</div>
+    <div className={styles.div3}>{value}</div>
   </div>
 );
 
@@ -28,27 +27,27 @@ export const TextAnalyzerWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={analyzer.clear}>
-      <Card className="border-border/70">
-        <CardContent className="space-y-5 p-5">
+      <Card className={styles.card1}>
+        <CardContent className={styles.cardContent1}>
           <Textarea
             value={analyzer.input}
             onChange={(event) => analyzer.setInput(event.target.value)}
             aria-label={t('テキスト', 'Text')}
-            className="min-h-40 font-mono"
+            className={styles.textarea1}
           />
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className={styles.div4}>
             {tiles.map((tile) => (
               <StatTile key={tile.label} label={tile.label} value={tile.value} />
             ))}
           </div>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className={styles.div5}>
             {Object.entries(analyzer.conversions).map(([label, value]) => (
-              <div key={label} className="rounded-xl border p-4">
-                <div className="mb-2 flex items-center justify-between">
+              <div key={label} className={styles.div6}>
+                <div className={styles.div7}>
                   <Label>{label}</Label>
                   <CopyButton value={value} />
                 </div>
-                <div className="break-all font-mono text-sm">{value}</div>
+                <div className={styles.div8}>{value}</div>
               </div>
             ))}
           </div>

@@ -1,5 +1,3 @@
-'use client';
-
 import { CodeEditor } from '@/components/code-editor';
 import { CopyButton } from '@/components/copy-button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -8,6 +6,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useMarkdownPreview } from '../hooks/use-markdown-preview';
+import styles from './markdown-workspace.module.css';
 
 export const MarkdownWorkspace = ({ tool }: WorkspaceProps) => {
   const t = useTranslate();
@@ -15,8 +14,8 @@ export const MarkdownWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={markdown.clear}>
-      <Card className="overflow-hidden border-border/70">
-        <CardContent className="grid min-h-[520px] p-0 lg:grid-cols-2">
+      <Card className={styles.card1}>
+        <CardContent className={styles.cardContent1}>
           <Pane>
             <PaneHeader title="Markdown" />
             <CodeEditor
@@ -24,16 +23,16 @@ export const MarkdownWorkspace = ({ tool }: WorkspaceProps) => {
               onChange={(value) => markdown.setInput(value)}
               language="markdown"
               ariaLabel="Markdown"
-              className="min-h-64"
+              className={styles.codeEditor1}
             />
           </Pane>
-          <Pane variant="result" className="bg-transparent">
+          <Pane variant="result" className={styles.pane1}>
             <PaneHeader
               title={t('プレビュー', 'Preview')}
               actions={<CopyButton value={markdown.html} />}
             />
             <article
-              className="prose prose-neutral max-w-none flex-1 overflow-auto p-6 dark:prose-invert"
+              className={`${styles.article1} prose prose-neutral dark:prose-invert`}
               // useMarkdownPreview runs every string through DOMPurify
               dangerouslySetInnerHTML={{ __html: markdown.html }}
             />

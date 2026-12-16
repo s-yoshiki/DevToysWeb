@@ -1,5 +1,3 @@
-'use client';
-
 import { Camera, Play, Square, SwitchCamera } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -7,6 +5,7 @@ import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useCamera } from '../hooks/use-camera';
+import styles from './camera-workspace.module.css';
 
 const errorMessages: Record<string, { ja: string; en: string }> = {
   'no-api': {
@@ -35,28 +34,28 @@ export const CameraWorkspace = ({ tool }: WorkspaceProps) => {
   return (
     <WorkspaceShell tool={tool} onClear={cam.clear}>
       <Card>
-        <CardContent className="grid gap-6 p-5 lg:grid-cols-2">
-          <div className="space-y-4">
-            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border bg-black">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
+            <div className={styles.div2}>
               <video
                 ref={cam.videoRef}
                 playsInline
                 muted
-                className="h-full w-full object-cover"
+                className={styles.video1}
                 style={{ transform: cam.facing === 'user' ? 'scaleX(-1)' : undefined }}
               />
               {cam.status !== 'live' && (
-                <span className="absolute text-sm text-white/70">
+                <span className={styles.span1}>
                   {cam.status === 'starting'
                     ? t('起動中…', 'Starting…')
                     : t('カメラは停止中です', 'Camera is off')}
                 </span>
               )}
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className={styles.div3}>
               {cam.status === 'live' ? (
                 <Button variant="outline" onClick={cam.stop}>
-                  <Square className="size-4" />
+                  <Square className={styles.square1} />
                   {t('停止', 'Stop')}
                 </Button>
               ) : (
@@ -64,21 +63,21 @@ export const CameraWorkspace = ({ tool }: WorkspaceProps) => {
                   onClick={() => void cam.start(cam.facing)}
                   disabled={cam.status === 'starting'}
                 >
-                  <Play className="size-4" />
+                  <Play className={styles.square1} />
                   {t('カメラ開始', 'Start camera')}
                 </Button>
               )}
               <Button variant="outline" onClick={cam.flip} disabled={cam.status !== 'live'}>
-                <SwitchCamera className="size-4" />
+                <SwitchCamera className={styles.square1} />
                 {t('切り替え', 'Flip')}
               </Button>
               <Button onClick={cam.capture} disabled={cam.status !== 'live'}>
-                <Camera className="size-4" />
+                <Camera className={styles.square1} />
                 {t('撮影', 'Capture')}
               </Button>
             </div>
             {cam.status === 'error' && (
-              <p className="text-sm text-destructive">
+              <p className={styles.p1}>
                 {t(
                   errorMessages[cam.errorCode]?.ja ?? errorMessages.unknown.ja,
                   errorMessages[cam.errorCode]?.en ?? errorMessages.unknown.en,
@@ -87,17 +86,17 @@ export const CameraWorkspace = ({ tool }: WorkspaceProps) => {
             )}
           </div>
 
-          <div className="space-y-3">
-            <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl border bg-muted/40">
+          <div className={styles.div4}>
+            <div className={styles.div5}>
               {cam.photo ? (
                 // the source is a client-side data URI
                 <img
                   src={cam.photo}
                   alt={t('撮影した写真', 'Captured photo')}
-                  className="h-full w-full object-contain"
+                  className={styles.img1}
                 />
               ) : (
-                <span className="text-sm text-muted-foreground">
+                <span className={styles.span2}>
                   {t('ここに撮影した写真が表示されます', 'Your captured photo appears here')}
                 </span>
               )}

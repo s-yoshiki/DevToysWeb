@@ -1,0 +1,17 @@
+@layer utilities {
+  .sun1 {
+    display: none;
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  .sun1:is(:global(.dark) *) {
+    display: block;
+  }
+  .moon1 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  .moon1:is(:global(.dark) *) {
+    display: none;
+  }
+}

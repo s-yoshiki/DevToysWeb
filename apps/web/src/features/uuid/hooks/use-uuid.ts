@@ -1,6 +1,4 @@
-'use client';
-
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   generateUuids,
   isValidUuidNamespace,
@@ -22,7 +20,12 @@ export const useUuid = () => {
   const [count, setCount] = useState(5);
   const [uppercase, setUppercase] = useState(false);
   const [hyphens, setHyphens] = useState(true);
-  const [raw, setRaw] = useState<string[]>(() => generateUuids('v4', 5));
+  // Random values must not be part of the prerendered HTML: the server and the
+  // first client render would disagree (hydration mismatch). Generate on mount.
+  const [raw, setRaw] = useState<string[]>([]);
+  useEffect(() => {
+    setRaw(generateUuids('v4', 5));
+  }, []);
 
   // Named (v3/v5) section — deterministic, so it lives on its own.
   const [namedVersion, setNamedVersion] = useState<NamedUuidVersion>('v5');

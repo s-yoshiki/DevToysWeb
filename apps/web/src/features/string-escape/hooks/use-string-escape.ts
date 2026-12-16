@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo, useState } from 'react';
 import { type EscapeTarget, escapeString, unescapeString } from '@/libs/domain/text-tools';
 

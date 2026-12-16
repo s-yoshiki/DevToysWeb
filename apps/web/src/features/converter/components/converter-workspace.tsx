@@ -1,7 +1,7 @@
-'use client';
-
+import { useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Card, CardContent } from '@/components/ui/card';
+import { StatusBar, StatusItem } from '@/components/status-bar';
 import { ErrorBanner } from '@/components/workspace-panes';
 import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
@@ -10,6 +10,7 @@ import { useConverter } from '../hooks/use-converter';
 import { GeneratorOptions } from './converter-options';
 import { InputPane, OutputPane } from './converter-panes';
 import { ConverterToolbar } from './converter-toolbar';
+import styles from './converter-workspace.module.css';
 
 /**
  * Default workspace: a single text input transformed into a single text output,
@@ -19,12 +20,13 @@ export const ConverterWorkspace = ({ tool }: WorkspaceProps) => {
   const { locale } = useLocale();
   const t = useTranslate();
   const converter = useConverter(tool);
+  const [cursor, setCursor] = useState({ line: 1, column: 1 });
 
   return (
     <WorkspaceShell tool={tool} onClear={converter.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
+      <Card className={styles.card1}>
         <ConverterToolbar converter={converter} />
-        <CardContent className="p-0">
+        <CardContent className={styles.cardContent1}>
           {converter.isGenerator && (
             <GeneratorOptions converter={converter} withLength={tool.slug === 'password'} />
           )}
@@ -34,14 +36,53 @@ export const ConverterWorkspace = ({ tool }: WorkspaceProps) => {
               message={converter.error}
             />
           )}
-          <div className={`grid min-h-[470px] ${converter.isGenerator ? '' : 'lg:grid-cols-2'}`}>
-            {!converter.isGenerator && <InputPane converter={converter} />}
+          <div className={`${styles.div1} ${converter.isGenerator ? '' : styles.div2}`}>
+            {!converter.isGenerator && (
+              <InputPane converter={converter} onCursorChange={setCursor} />
+            )}
             <OutputPane
               converter={converter}
               label={converter.isGenerator ? tool.title[locale] : converter.outputFormat}
             />
           </div>
         </CardContent>
+        <StatusBar
+          tone={converter.error ? 'error' : 'default'}
+          left={
+            <>
+              <StatusItem>
+                {converter.isGenerator
+                  ? tool.title[locale]
+                  : `${converter.inputFormat} → ${converter.outputFormat}`}
+              </StatusItem>
+              {!converter.isGenerator && (
+                <StatusItem>
+                  {t('行', 'Ln')} {cursor.line}, {t('列', 'Col')} {cursor.column}
+                </StatusItem>
+              )}
+            </>
+          }
+          right={
+            <>
+              {/* Generated output is random, so its length would differ between the
+                  prerendered HTML and the first client render (hydration mismatch). */}
+              {!converter.isGenerator && (
+                <>
+                  <StatusItem>
+                    {converter.input.length.toLocaleString('en-US')} {t('文字', 'chars')}
+                  </StatusItem>
+                  <StatusItem>
+                    {t('出力', 'Out')} {converter.output.length.toLocaleString('en-US')}{' '}
+                    {t('文字', 'chars')}
+                  </StatusItem>
+                </>
+              )}
+              <StatusItem>
+                {converter.error ? `✕ ${t('エラー', 'Error')}` : `✓ ${t('正常', 'OK')}`}
+              </StatusItem>
+            </>
+          }
+        />
       </Card>
     </WorkspaceShell>
   );

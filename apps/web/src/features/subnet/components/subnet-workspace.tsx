@@ -1,5 +1,3 @@
-'use client';
-
 import { useId } from 'react';
 
 import { CopyButton } from '@/components/copy-button';
@@ -11,6 +9,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import { cn } from '@/libs/utils';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useSubnet } from '../hooks/use-subnet';
+import styles from './subnet-workspace.module.css';
 
 export const SubnetWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
@@ -20,33 +19,33 @@ export const SubnetWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={subnet.clear}>
-      <div className="space-y-4">
-        <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-          <CardContent className="space-y-2 p-5">
+      <div className={styles.div1}>
+        <Card className={styles.card1}>
+          <CardContent className={styles.cardContent1}>
             <Label htmlFor={`${fieldId}-subnet-cidr`}>IPv4 / CIDR</Label>
             <Input
               id={`${fieldId}-subnet-cidr`}
               value={subnet.input}
               onChange={(event) => subnet.setInput(event.target.value)}
-              className="font-mono text-base"
+              className={styles.input1}
               placeholder="192.168.10.42/24"
             />
-            {subnet.error && <p className="text-sm text-destructive">{subnet.error}</p>}
+            {subnet.error && <p className={styles.p1}>{subnet.error}</p>}
           </CardContent>
         </Card>
 
         {summary && (
-          <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-            <CardHeader className="flex flex-row items-center justify-between border-b bg-muted/30 py-4">
-              <CardTitle className="text-sm font-medium">
+          <Card className={styles.card1}>
+            <CardHeader className={styles.cardHeader1}>
+              <CardTitle className={styles.cardTitle1}>
                 {t('ネットワーク情報', 'Network information')}
-                <span className="ml-2 rounded bg-accent px-1.5 py-0.5 font-mono text-xs text-primary">
+                <span className={styles.span1}>
                   {t('クラス', 'Class')} {summary.addressClass}
                 </span>
               </CardTitle>
               <CopyButton value={`${summary.network}/${summary.prefix}`} />
             </CardHeader>
-            <CardContent className="grid gap-px bg-border/60 p-0 sm:grid-cols-2">
+            <CardContent className={styles.cardContent2}>
               <Row
                 label={t('ネットワーク', 'Network')}
                 value={`${summary.network}/${summary.prefix}`}
@@ -64,11 +63,9 @@ export const SubnetWorkspace = ({ tool }: WorkspaceProps) => {
                 label={t('利用可能ホスト', 'Usable hosts')}
                 value={summary.usableHosts.toLocaleString()}
               />
-              <div className="bg-card px-5 py-3 sm:col-span-2">
-                <span className="text-sm text-muted-foreground">
-                  {t('マスク (2進数)', 'Mask (binary)')}
-                </span>
-                <p className="mt-1 break-all font-mono text-sm">{summary.maskBinary}</p>
+              <div className={styles.div2}>
+                <span className={styles.span2}>{t('マスク (2進数)', 'Mask (binary)')}</span>
+                <p className={styles.p2}>{summary.maskBinary}</p>
               </div>
             </CardContent>
           </Card>
@@ -79,10 +76,10 @@ export const SubnetWorkspace = ({ tool }: WorkspaceProps) => {
 };
 
 const Row = ({ label, value }: { label: string; value: string }) => (
-  <div className={cn('flex items-center justify-between gap-3 bg-card px-5 py-3')}>
-    <span className="shrink-0 text-sm text-muted-foreground">{label}</span>
-    <div className="flex min-w-0 items-center gap-1">
-      <span className="truncate font-mono text-sm font-medium">{value}</span>
+  <div className={cn(styles.div3)}>
+    <span className={styles.span3}>{label}</span>
+    <div className={styles.div4}>
+      <span className={styles.span4}>{value}</span>
       <CopyButton value={value} />
     </div>
   </div>

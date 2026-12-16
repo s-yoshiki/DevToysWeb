@@ -1,0 +1,33 @@
+@layer utilities {
+  :where(.cardContent1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .cardContent1 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .div1 {
+    display: grid;
+    gap: calc(var(--spacing) * 4);
+  }
+  @media (width >= 40rem) {
+    .div1 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  :where(.div2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .div3 {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .textarea1 {
+    min-height: calc(var(--spacing) * 36);
+    font-family:
+      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+}

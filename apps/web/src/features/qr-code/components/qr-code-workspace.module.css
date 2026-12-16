@@ -1,0 +1,54 @@
+@layer utilities {
+  .cardContent1 {
+    display: grid;
+    gap: calc(var(--spacing) * 6);
+    padding: calc(var(--spacing) * 5);
+  }
+  @media (width >= 64rem) {
+    .cardContent1 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  :where(.div1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.div2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .textarea1 {
+    min-height: calc(var(--spacing) * 40);
+  }
+  .div3 {
+    display: grid;
+    gap: calc(var(--spacing) * 4);
+  }
+  @media (width >= 40rem) {
+    .div3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .p1 {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--destructive);
+  }
+  .div4 {
+    display: flex;
+    min-height: calc(var(--spacing) * 80);
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    background-color: var(--color-white);
+    padding: calc(var(--spacing) * 6);
+  }
+  .img1 {
+    max-height: calc(var(--spacing) * 96);
+    max-width: 100%;
+  }
+}

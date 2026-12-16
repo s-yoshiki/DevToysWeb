@@ -1,5 +1,3 @@
-'use client';
-
 import { Moon, Plus, Sun, X } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -12,6 +10,7 @@ import { useTranslate } from '@/hooks/use-translate';
 import { cn } from '@/libs/utils';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useWorldClock } from '../hooks/use-world-clock';
+import styles from './world-clock-workspace.module.css';
 
 const zoneListId = 'world-clock-options';
 
@@ -20,7 +19,7 @@ const ShiftBadge = ({ shift }: { shift: number }) => {
   if (!shift) return null;
   const sign = shift > 0 ? '+' : '−';
   return (
-    <Badge variant="secondary" className="font-mono text-[11px]">
+    <Badge variant="secondary" className={styles.badge1}>
       {t(`${sign}${Math.abs(shift)}日`, `${sign}${Math.abs(shift)} day`)}
     </Badge>
   );
@@ -45,13 +44,18 @@ export const WorldClockWorkspace = ({ tool }: WorkspaceProps) => {
         ))}
       </datalist>
 
-      <Card className="overflow-hidden border-border/70">
-        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 border-b bg-muted/30 py-3">
-          <CardTitle className="whitespace-nowrap text-sm">
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <CardTitle className={styles.cardTitle1}>
             {t('各地の時計', 'Clocks around the world')}
           </CardTitle>
-          <div className="flex flex-1 items-center justify-end gap-2">
-            <Button variant="outline" size="sm" className="h-8" onClick={clock.toggleHour12}>
+          <div className={styles.div1}>
+            <Button
+              variant="outline"
+              size="sm"
+              className={styles.button1}
+              onClick={clock.toggleHour12}
+            >
               {clock.hour12 ? t('12時間', '12-hour') : t('24時間', '24-hour')}
             </Button>
             <Input
@@ -65,65 +69,59 @@ export const WorldClockWorkspace = ({ tool }: WorkspaceProps) => {
                 event.preventDefault();
                 submitDraft();
               }}
-              className="h-8 w-full max-w-56 font-mono text-xs"
+              className={styles.input1}
             />
             <Button variant="outline" size="icon-sm" onClick={submitDraft} disabled={!draft.trim()}>
-              <Plus className="size-4" />
-              <span className="sr-only">{t('追加', 'Add')}</span>
+              <Plus className={styles.plus1} />
+              <span className={styles.span1}>{t('追加', 'Add')}</span>
             </Button>
           </div>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent className={styles.cardContent1}>
           {clock.rows.length ? (
-            <ul className="grid gap-px bg-border/70 sm:grid-cols-2">
+            <ul className={styles.ul1}>
               {clock.rows.map((row) => (
-                <li
-                  key={row.zone}
-                  className={cn(
-                    'group relative flex items-center justify-between gap-4 bg-card px-5 py-4',
-                    row.isLocal && 'bg-accent/40',
-                  )}
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
+                <li key={row.zone} className={cn(`${styles.li1} group`, row.isLocal && styles.li2)}>
+                  <div className={styles.div2}>
+                    <div className={styles.div3}>
                       {row.isDay ? (
-                        <Sun className="size-4 shrink-0 text-amber-500" aria-hidden />
+                        <Sun className={styles.sun1} aria-hidden />
                       ) : (
-                        <Moon className="size-4 shrink-0 text-indigo-400" aria-hidden />
+                        <Moon className={styles.moon1} aria-hidden />
                       )}
-                      <span className="truncate text-sm font-medium">{row.city}</span>
+                      <span className={styles.span2}>{row.city}</span>
                       {row.isLocal && (
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className={styles.badge2}>
                           {t('現在地', 'Local')}
                         </Badge>
                       )}
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <div className={styles.div4}>
                       <span>{row.date}</span>
-                      <Badge variant="outline" className="font-mono text-[10px]">
+                      <Badge variant="outline" className={styles.badge3}>
                         {row.offset}
                       </Badge>
                       {row.abbreviation && <span>{row.abbreviation}</span>}
                       <ShiftBadge shift={row.shift} />
                     </div>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <span className="font-mono text-2xl tabular-nums">{row.time}</span>
+                  <div className={styles.div5}>
+                    <span className={styles.span3}>{row.time}</span>
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      className="opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100"
+                      className={styles.button2}
                       onClick={() => clock.removeZone(row.zone)}
                     >
-                      <X className="size-4" />
-                      <span className="sr-only">{t('削除', 'Remove')}</span>
+                      <X className={styles.plus1} />
+                      <span className={styles.span1}>{t('削除', 'Remove')}</span>
                     </Button>
                   </div>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="px-5 py-10 text-center text-sm text-muted-foreground">
+            <p className={styles.p1}>
               {clock.ready
                 ? t('タイムゾーンを追加してください', 'Add a time zone to start')
                 : t('読み込み中…', 'Loading…')}

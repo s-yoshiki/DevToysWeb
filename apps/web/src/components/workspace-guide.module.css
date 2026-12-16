@@ -1,0 +1,134 @@
+@layer utilities {
+  .details1 {
+    margin-top: calc(var(--spacing) * 6);
+    border-radius: 12px;
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--border);
+    background-color: var(--card);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .summary1 {
+    display: flex;
+    cursor: pointer;
+    list-style-type: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 2);
+    border-radius: 12px;
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--card-foreground);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @media (hover: hover) {
+    .summary1:hover {
+      background-color: var(--accent-subtle);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .summary1:hover {
+        background-color: color-mix(in oklab, var(--accent-subtle) 50%, transparent);
+      }
+    }
+  }
+  .chevronDown1 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  :is(:where(:global(.group)):is([open], :popover-open, :open) .chevronDown1) {
+    rotate: 180deg;
+  }
+  .div1 {
+    display: grid;
+    gap: calc(var(--spacing) * 6);
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+    border-color: var(--border);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 4);
+  }
+  @media (width >= 40rem) {
+    .div1 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .h21 {
+    margin-bottom: calc(var(--spacing) * 2);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+  }
+  .listChecks1 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    color: var(--primary);
+  }
+  .ol1 {
+    list-style-position: inside;
+    list-style-type: decimal;
+  }
+  :where(.ol1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .ol1 {
+    color: var(--muted-foreground);
+  }
+  .ol1 ::marker {
+    color: var(--muted-foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    }
+  }
+  .ol1::marker {
+    color: var(--muted-foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    }
+  }
+  .ol1 ::-webkit-details-marker {
+    color: var(--muted-foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    }
+  }
+  .ol1::-webkit-details-marker {
+    color: var(--muted-foreground);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    }
+  }
+  .alertTriangle1 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    color: var(--color-amber-500);
+  }
+  :where(.ul1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .ul1 {
+    color: var(--muted-foreground);
+  }
+  .li1 {
+    display: flex;
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .span1 {
+    color: var(--color-amber-500);
+  }
+}

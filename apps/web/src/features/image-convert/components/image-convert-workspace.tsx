@@ -1,5 +1,3 @@
-'use client';
-
 import { Download } from 'lucide-react';
 import { useId } from 'react';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -15,6 +13,7 @@ import { formatBytes } from '@/libs/domain/bytes';
 import { type ImageFormat, imageFormatLabels, imageFormats } from '@/libs/domain/image';
 import type { WorkspaceProps } from '@/workspaces/types';
 import { useImageConvert } from '../hooks/use-image-convert';
+import styles from './image-convert-workspace.module.css';
 
 const formatOptions = imageFormats.map((value) => ({ value, label: imageFormatLabels[value] }));
 
@@ -25,15 +24,15 @@ export const ImageConvertWorkspace = ({ tool }: WorkspaceProps) => {
 
   return (
     <WorkspaceShell tool={tool} onClear={image.clear}>
-      <Card className="overflow-hidden border-border/70 shadow-xl shadow-foreground/[0.03]">
-        <CardHeader className="border-b bg-muted/30 py-4">
-          <CardTitle className="text-sm font-medium">
+      <Card className={styles.card1}>
+        <CardHeader className={styles.cardHeader1}>
+          <CardTitle className={styles.cardTitle1}>
             {t('変換設定', 'Conversion settings')}
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="grid gap-5 border-b bg-muted/20 p-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="space-y-2 sm:col-span-2">
+        <CardContent className={styles.cardContent1}>
+          <div className={styles.div1}>
+            <div className={styles.div2}>
               <Label htmlFor={`${fieldId}-image-file`}>
                 {t('画像ファイル（最大15MB）', 'Image file (max 15 MB)')}
               </Label>
@@ -44,7 +43,7 @@ export const ImageConvertWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => image.loadFile(event.target.files?.[0])}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div3}>
               <Label>{t('出力形式', 'Output format')}</Label>
               <SegmentedControl<ImageFormat>
                 value={image.format}
@@ -53,7 +52,7 @@ export const ImageConvertWorkspace = ({ tool }: WorkspaceProps) => {
                 label={t('出力形式', 'Output format')}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div3}>
               <Label htmlFor={`${fieldId}-image-quality`}>
                 {t(`品質 (${image.quality}%)`, `Quality (${image.quality}%)`)}
               </Label>
@@ -67,7 +66,7 @@ export const ImageConvertWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => image.setQuality(Number(event.target.value))}
               />
             </div>
-            <div className="space-y-2">
+            <div className={styles.div3}>
               <Label htmlFor={`${fieldId}-image-width`}>
                 {t('最大幅 (px, 0で無効)', 'Max width (px, 0 disables)')}
               </Label>
@@ -80,39 +79,35 @@ export const ImageConvertWorkspace = ({ tool }: WorkspaceProps) => {
                 onChange={(event) => image.setMaxWidth(Number(event.target.value))}
               />
             </div>
-            <div className="flex items-end">
+            <div className={styles.div4}>
               <Button onClick={image.convert} disabled={!image.source || image.busy}>
                 {image.busy ? t('変換中…', 'Converting…') : t('変換する', 'Convert')}
               </Button>
             </div>
           </div>
-          {image.error && (
-            <p className="border-b border-destructive/30 bg-destructive/10 px-5 py-3 text-sm text-destructive">
-              {image.error}
-            </p>
-          )}
-          <PaneGrid className="min-h-[340px]">
+          {image.error && <p className={styles.p1}>{image.error}</p>}
+          <PaneGrid className={styles.paneGrid1}>
             <Pane>
               <PaneHeader
                 title={t('元画像', 'Original')}
                 actions={
                   image.source && (
-                    <Badge variant="outline" className="font-mono text-[11px]">
+                    <Badge variant="outline" className={styles.badge1}>
                       {formatBytes(image.source.file.size)}
                     </Badge>
                   )
                 }
               />
-              <div className="flex flex-1 items-center justify-center p-6">
+              <div className={styles.div5}>
                 {image.source ? (
                   // the source is a local object URL
                   <img
                     src={image.source.url}
                     alt={t('元画像', 'Original image')}
-                    className="max-h-72 max-w-full"
+                    className={styles.img1}
                   />
                 ) : (
-                  <p className="text-sm text-muted-foreground">
+                  <p className={styles.p2}>
                     {t('画像を選択してください', 'Choose an image to start')}
                   </p>
                 )}
@@ -123,8 +118,8 @@ export const ImageConvertWorkspace = ({ tool }: WorkspaceProps) => {
                 title={t('変換後', 'Converted')}
                 actions={
                   image.result && (
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="font-mono text-[11px]">
+                    <div className={styles.div6}>
+                      <Badge variant="outline" className={styles.badge1}>
                         {image.result.width}×{image.result.height} ·{' '}
                         {formatBytes(image.result.size)}
                         {image.savedRatio > 0 && ` (−${image.savedRatio.toFixed(0)}%)`}
@@ -140,23 +135,23 @@ export const ImageConvertWorkspace = ({ tool }: WorkspaceProps) => {
                           />
                         }
                       >
-                        <Download className="size-4" />
+                        <Download className={styles.download1} />
                         {t('保存', 'Save')}
                       </Button>
                     </div>
                   )
                 }
               />
-              <div className="flex flex-1 items-center justify-center p-6">
+              <div className={styles.div5}>
                 {image.result ? (
                   // the source is a local object URL
                   <img
                     src={image.result.url}
                     alt={t('変換後の画像', 'Converted image')}
-                    className="max-h-72 max-w-full"
+                    className={styles.img1}
                   />
                 ) : (
-                  <p className="text-sm text-muted-foreground">
+                  <p className={styles.p2}>
                     {t('結果がここに表示されます', 'The result will appear here')}
                   </p>
                 )}

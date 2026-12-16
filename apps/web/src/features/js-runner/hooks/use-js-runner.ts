@@ -1,5 +1,3 @@
-'use client';
-
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRunnerWorkerUrl } from '../functions/create-runner-worker';
 import { transpileTypeScript } from '../functions/transpile';

@@ -1,7 +1,5 @@
-'use client';
-
 import { CornerDownLeft, History, Search } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/libs/navigation';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
@@ -9,6 +7,7 @@ import { useRecentTools } from '@/hooks/use-recent-tools';
 import { type ToolDefinition, tools } from '@/libs/domain/catalog';
 import { getToolPath } from '@/libs/domain/tool-path';
 import { cn } from '@/libs/utils';
+import styles from './command-palette.module.css';
 
 /** Every string a tool can reasonably be searched by, in both locales. */
 const haystack = (tool: ToolDefinition) =>
@@ -89,10 +88,10 @@ export const CommandPalette = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl" onKeyDown={onKeyDown}>
-        <DialogTitle className="sr-only">{dictionary.commandPalette}</DialogTitle>
-        <div className="flex items-center gap-3 border-b px-4">
-          <Search className="size-4 shrink-0 text-muted-foreground" />
+      <DialogContent className={styles.dialogContent1} onKeyDown={onKeyDown}>
+        <DialogTitle className={styles.dialogTitle1}>{dictionary.commandPalette}</DialogTitle>
+        <div className={styles.div1}>
+          <Search className={styles.search1} />
           <input
             autoFocus
             value={query}
@@ -104,22 +103,20 @@ export const CommandPalette = ({
             aria-label={dictionary.commandPalettePlaceholder}
             aria-controls={listId}
             aria-activedescendant={activeSlug ? `${listId}-${activeSlug}` : undefined}
-            className="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
+            className={styles.input1}
           />
-          <kbd className="hidden shrink-0 rounded border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">
-            ESC
-          </kbd>
+          <kbd className={styles.kbd1}>ESC</kbd>
         </div>
         <div
           ref={listRef}
           id={listId}
           role="listbox"
           aria-label={dictionary.commandPalette}
-          className="max-h-[min(24rem,60vh)] overflow-y-auto p-2"
+          className={styles.div2}
         >
           {showingRecent && (
-            <div className="flex items-center gap-1.5 px-2 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-              <History className="size-3" />
+            <div className={styles.div3}>
+              <History className={styles.history1} />
               {dictionary.recentTools}
             </div>
           )}
@@ -133,31 +130,20 @@ export const CommandPalette = ({
               data-slug={tool.slug}
               onMouseMove={() => setActive(index)}
               onClick={() => select(tool)}
-              className={cn(
-                'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors',
-                index === active ? 'bg-accent text-accent-foreground' : 'text-muted-foreground',
-              )}
+              className={cn(styles.button1, index === active ? styles.button2 : styles.button3)}
             >
-              <span className="w-5 shrink-0 text-center text-base" aria-hidden="true">
+              <span className={styles.span1} aria-hidden="true">
                 {tool.emoji}
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-medium text-foreground">
-                  {tool.title[locale]}
-                </span>
-                <span className="block truncate text-xs">{tool.description[locale]}</span>
+              <span className={styles.span2}>
+                <span className={styles.span3}>{tool.title[locale]}</span>
+                <span className={styles.span4}>{tool.description[locale]}</span>
               </span>
-              <span className="hidden shrink-0 text-[11px] uppercase tracking-wider sm:block">
-                {dictionary.categories[tool.category]}
-              </span>
-              {index === active && <CornerDownLeft className="size-3.5 shrink-0" />}
+              <span className={styles.span5}>{dictionary.categories[tool.category]}</span>
+              {index === active && <CornerDownLeft className={styles.cornerDownLeft1} />}
             </button>
           ))}
-          {!results.length && (
-            <p className="px-3 py-10 text-center text-sm text-muted-foreground">
-              {dictionary.noToolsFound}
-            </p>
-          )}
+          {!results.length && <p className={styles.p1}>{dictionary.noToolsFound}</p>}
         </div>
       </DialogContent>
     </Dialog>
