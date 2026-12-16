@@ -85,7 +85,7 @@ export const UrlParserWorkspace = ({ tool }: WorkspaceProps) => {
                         <span className={styles.span4}>{param.name}</span>
                         <div className={styles.div4}>
                           <span className={styles.span5}>{param.value}</span>
-                          <CopyButton value={param.value} />
+                          <CopyButton value={param.value} iconOnly />
                         </div>
                       </div>
                     ))}

@@ -57,7 +57,7 @@ export const FancyTextWorkspace = ({ tool }: WorkspaceProps) => {
                   <p className={s.p1}>{result.name[locale]}</p>
                   <p className={s.p2}>{result.output}</p>
                 </div>
-                <CopyButton value={result.output} />
+                <CopyButton value={result.output} iconOnly />
               </div>
             ))}
           </CardContent>
