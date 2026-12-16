@@ -88,6 +88,8 @@
   --font-size-xl: 1.375rem;
   --duration-fast: 140ms;
   --easing-standard: ease;
+  /* Strong ease-out for enter and press feedback; built-in curves are too weak (ADR 0009). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .dark {
@@ -154,6 +156,24 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
+  }
+  /* Balanced headings and orphan-free prose (ADR 0009). */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+  /* Counters and readouts must not jitter as digits change. */
+  [data-slot='status-bar'],
+  output,
+  time {
+    font-variant-numeric: tabular-nums;
   }
   ::selection {
     background: var(--accent-subtle);

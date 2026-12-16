@@ -17,5 +17,6 @@
 | [0006](0006-css-modules-base-ui.md)          | Tailwind を廃止し CSS Modules + Base UI に移行する    | Accepted |
 | [0007](0007-tanstack-spa.md)                 | Next.js から TanStack Router の SPA（Vite）へ移行する | Accepted |
 | [0008](0008-tool-ux-and-seo-improvements.md) | ツール UI の簡素化と SEO 改善の方針                   | Proposed |
+| [0009](0009-design-skills-and-polish.md)     | デザインスキルを導入し UI の仕上げ基準を共通化する    | Accepted |
 
 テンプレート: [template.md](template.md)

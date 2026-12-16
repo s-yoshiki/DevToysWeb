@@ -8,9 +8,9 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
     border-color: transparent;
-    transition-property: all;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    transition-property: background-color, border-color, box-shadow;
+    transition-timing-function: var(--ease-out);
+    transition-duration: var(--duration-fast);
     --tw-outline-style: none;
     outline-style: none;
   }

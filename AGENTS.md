@@ -108,7 +108,8 @@ pnpm --filter @repo/infra typecheck
 pnpm --filter @repo/infra synth:dev
 ```
 
-For UI changes, inspect both `/ja/` and `/en/`, plus a representative tool route at mobile
+For UI changes, follow the `devtoys-interface-design` skill
+(`.agents/skills/devtoys-interface-design/`, intent in `.interface-design/system.md`, ADR 0009) and inspect both `/ja/` and `/en/`, plus a representative tool route at mobile
 and desktop widths. A successful typecheck alone does not validate the static export.
 
 ## Mocking the API

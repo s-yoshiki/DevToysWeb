@@ -20,7 +20,8 @@
     transition:
       background-color var(--duration-fast) var(--easing-standard),
       border-color var(--duration-fast) var(--easing-standard),
-      color var(--duration-fast) var(--easing-standard);
+      color var(--duration-fast) var(--easing-standard),
+      transform var(--duration-fast) var(--ease-out);
   }
 
   .button:focus-visible {
@@ -29,7 +30,7 @@
   }
 
   .button:active:not([aria-haspopup]) {
-    transform: translateY(1px);
+    transform: scale(0.97);
   }
 
   .button:disabled {
