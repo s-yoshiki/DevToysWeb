@@ -93,7 +93,7 @@ export const UuidWorkspace = ({ tool }: WorkspaceProps) => {
               {uuid.list.map((item) => (
                 <li key={item.key} className={styles.li1}>
                   <span className={styles.span3}>{item.value}</span>
-                  <CopyButton value={item.value} />
+                  <CopyButton value={item.value} iconOnly />
                 </li>
               ))}
             </ul>

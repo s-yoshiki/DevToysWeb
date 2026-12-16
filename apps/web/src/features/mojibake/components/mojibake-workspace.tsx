@@ -80,7 +80,7 @@ export const MojibakeWorkspace = ({ tool }: WorkspaceProps) => {
                     <p className={styles.p2}>{candidate.label}</p>
                     <p className={styles.p3}>{candidate.text}</p>
                   </div>
-                  <CopyButton value={candidate.text} />
+                  <CopyButton value={candidate.text} iconOnly />
                 </div>
               ))}
             </CardContent>

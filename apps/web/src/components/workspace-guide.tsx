@@ -1,8 +1,28 @@
+import { useEffect, useState } from 'react';
 import { AlertTriangle, ChevronDown, ListChecks } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
 import type { ToolDefinition } from '@/libs/domain/catalog';
 import { findToolGuide } from '@/libs/domain/tool-guides';
 import styles from './workspace-guide.module.css';
+
+const seenKey = 'devtoys:guide-seen';
+
+/** The guide opens on a visitor's first tool page, then stays collapsed. */
+const isFirstVisit = () => {
+  try {
+    return !localStorage.getItem(seenKey);
+  } catch {
+    return false;
+  }
+};
+
+const markSeen = () => {
+  try {
+    localStorage.setItem(seenKey, '1');
+  } catch {
+    // Storage can be unavailable (private mode); the guide then stays collapsed.
+  }
+};
 
 /**
  * Collapsible "how to use" / "notes" panel shown below every workspace. Renders
@@ -14,10 +34,15 @@ export const WorkspaceGuide = ({ tool }: { tool: ToolDefinition }) => {
   const guide = findToolGuide(tool.slug);
   const usage = guide?.usage[locale] ?? [];
   const notes = guide?.notes[locale] ?? [];
-  if (usage.length === 0 && notes.length === 0) return null;
+  const hasContent = usage.length > 0 || notes.length > 0;
+  const [initiallyOpen] = useState(() => hasContent && isFirstVisit());
+  useEffect(() => {
+    if (hasContent) markSeen();
+  }, [hasContent]);
+  if (!hasContent) return null;
 
   return (
-    <details className={`${styles.details1} group`}>
+    <details open={initiallyOpen} className={`${styles.details1} group`}>
       <summary className={styles.summary1}>
         <span>
           {dictionary.howToUse}

@@ -96,7 +96,7 @@ export const QrScannerWorkspace = ({ tool }: WorkspaceProps) => {
                   <li key={`${result.at}-${result.value}`} className={styles.li1}>
                     <div className={styles.div6}>
                       <span className={styles.span2}>{result.format}</span>
-                      <CopyButton value={result.value} />
+                      <CopyButton value={result.value} iconOnly />
                     </div>
                     {isLink(result.value) ? (
                       <a href={result.value} target="_blank" rel="noreferrer" className={styles.a1}>
