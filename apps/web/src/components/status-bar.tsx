@@ -19,6 +19,7 @@ export const StatusBar = ({
 }) => (
   <div
     role="status"
+    data-slot="status-bar"
     className={cn(styles.div1, tone === 'error' ? styles.div2 : styles.div3, className)}
   >
     <div className={styles.div4}>{left}</div>

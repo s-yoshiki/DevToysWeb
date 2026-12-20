@@ -1,0 +1,6 @@
+interface:
+  display_name: 'DevToysWeb interface design'
+  short_description: 'Craft rules for the IDE-style tool UI'
+  default_prompt: 'Use $devtoys-interface-design to design, polish, or review DevToysWeb UI.'
+policy:
+  allow_implicit_invocation: true
