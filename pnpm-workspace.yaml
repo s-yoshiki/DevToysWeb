@@ -18,7 +18,7 @@ onlyBuiltDependencies:
   - sharp
 
 catalog:
-  '@base-ui/react': '^1.9.0'
+  '@base-ui/react': '^1.10.0'
   '@tanstack/react-router': '^1.171.0'
   '@vitejs/plugin-react': '^6.3.1'
   '@monaco-editor/react': '^4.7.0'
@@ -30,7 +30,7 @@ catalog:
   '@types/react': ^19.3.4
   '@types/react-dom': '^19.3.0'
   'ajv': '^8.20.0'
-  'aws-cdk': '^2.1150.0'
+  'aws-cdk': '^2.1151.0'
   '@hono/aws-lambda': '^1.0.3'
   'aws-cdk-lib': '^2.279.0'
   'clsx': '^2.1.1'
@@ -42,13 +42,13 @@ catalog:
   'fast-xml-parser': '^5.12.1'
   'heic-to': '^1.6.7'
   'hono': '^5.0.3'
-  'js-yaml': '^5.6.0'
+  'js-yaml': '^5.6.1'
   'jsonpath-plus': '^11.3.0'
-  'lucide-react': ^1.92.0
+  'lucide-react': ^1.94.0
   'marked': ^18.4.2
   'mermaid': '^12.4.1'
   'monaco-editor': '^0.58.0'
-  'msw': ^3.0.11
+  'msw': ^3.0.12
   'next-themes': '^0.4.6'
   'oxfmt': '0.83.0'
   'oxlint': '1.98.0'
@@ -57,7 +57,7 @@ catalog:
   'react-dom': '^19.3.1'
   'smol-toml': '^1.9.1'
   'sql-formatter': '^15.10.1'
-  'turbo': '2.11.14'
+  'turbo': '2.11.17'
   'typescript': '>=7.1.2'
   'vite': '^8.4.4'
   'xml-formatter': '^3.7.1'
