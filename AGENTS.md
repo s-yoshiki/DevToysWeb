@@ -26,6 +26,15 @@ when renaming a package.
 4. Do not edit generated directories: `dist`, `out`, `.turbo`, `cdk.out`,
    `node_modules`, or `*.tsbuildinfo`.
 
+## Working rules
+
+- Keep the standard root script names (`check`, `check:fix`, `format`, `format:check`, `lint`,
+  `typecheck`, `test`, `build`, `verify`); GitHub Actions validates through `pnpm verify`.
+- Shared lint and format settings live in `configs/oxlint/` and `configs/oxfmt/`; the root
+  `oxlint.config.ts` and `oxfmt.config.ts` are the entry points.
+- Shared TypeScript settings live in `configs/tsconfig/` (`@repo/typescript-config`); keep
+  app-specific paths, includes, and overrides in the consuming `tsconfig.json`.
+
 ## Where changes belong
 
 - Tool metadata, paths, categories, and localized names:

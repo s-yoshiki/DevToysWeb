@@ -6,7 +6,6 @@
 
 - [Architecture Decision Records](adr/README.md)
 - [Repository instructions](../AGENTS.md)
-- [Coding-agent skill](../.agents/skills/ex-foundry-maintainer/SKILL.md)
 
 ## Verification
 
