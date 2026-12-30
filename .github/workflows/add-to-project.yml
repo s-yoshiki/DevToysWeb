@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   add-to-project:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.ACTIONS_RUNNER || 'ubicloud-standard-2' }}
     steps:
       - uses: actions/add-to-project@v2.0.1
         with:

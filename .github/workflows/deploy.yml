@@ -5,6 +5,15 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      runner:
+        description: Runner for Ubuntu jobs. Automatic runs use Ubicloud by default; set ACTIONS_RUNNER to override them.
+        required: true
+        type: choice
+        options:
+          - ubicloud-standard-2
+          - ubicloud-standard-4
+          - ubuntu-latest
+        default: ubicloud-standard-2
       environment:
         description: Environment to deploy
         required: true
@@ -24,7 +33,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || vars.ACTIONS_RUNNER || 'ubicloud-standard-2' }}
     environment: ${{ github.event_name == 'push' && 'prd' || inputs.environment }}
     env:
       DEPLOY_ENV: ${{ github.event_name == 'push' && 'prd' || inputs.environment }}
