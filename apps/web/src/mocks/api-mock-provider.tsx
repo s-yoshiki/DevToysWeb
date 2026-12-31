@@ -7,6 +7,8 @@ import { apiMocksEnabled } from '@/libs/config';
  */
 const enabled = import.meta.env.DEV && apiMocksEnabled();
 
+let started = false;
+
 /**
  * Starts the mock service worker so the server-backed tools (site diagnostics,
  * WHOIS, OGP, SEO, JWT) can be exercised without `apps/api`. Children always
@@ -14,7 +16,9 @@ const enabled = import.meta.env.DEV && apiMocksEnabled();
  */
 export const ApiMockProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
-    if (!enabled) return;
+    // StrictMode runs effects twice, and the worker rejects a second start.
+    if (!enabled || started) return;
+    started = true;
     void import('./browser').then(({ startWorker }) => startWorker());
   }, []);
 

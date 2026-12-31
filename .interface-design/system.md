@@ -11,6 +11,10 @@ blue-grey neutrals, one indigo accent, flat panes. Quiet structure: the input/ou
 - Domain: editor tab, gutter, status bar, diff, snippet, clipboard, terminal, regex, hash.
 - Signature: the tool tab + status bar frame (`WorkspaceShell`, `StatusBar`) in the same position on
   every tool, so state is always found in the same place.
+- Navigation (ADR 0012): home is search, favorites, recents, then a dense list per group; the sidebar
+  opens only the current group. Cards with descriptions are for search results and group pages.
+- Icons: lucide line icons only, muted until hover or active. No emoji as interface icons.
+- Narrow screens: two-pane tools switch panes with tabs (`PaneGrid tabs`) instead of stacking.
 - Rejected defaults: card-per-section dashboards, hero headers, gradient/glow accents.
 
 ## Depth and spacing

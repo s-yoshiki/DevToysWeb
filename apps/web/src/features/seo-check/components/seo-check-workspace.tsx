@@ -2,6 +2,7 @@ import { Check, CircleAlert, LoaderCircle, Play, X } from 'lucide-react';
 import { useId } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Badge } from '@/components/ui/badge';
+import { HandoffMenu } from '@/components/handoff-menu';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -27,7 +28,7 @@ export const SeoCheckWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
   const t = useTranslate();
   const { locale } = useLocale();
-  const page = usePageReport('SEO check failed');
+  const page = usePageReport(tool.slug, 'SEO check failed');
 
   const checks = page.report ? auditSeo(page.report) : [];
   const totals = countByLevel(checks);
@@ -64,6 +65,7 @@ export const SeoCheckWorkspace = ({ tool }: WorkspaceProps) => {
                 )}
                 {t('診断', 'Audit')}
               </Button>
+              <HandoffMenu from={tool.slug} kind="url" value={page.url.trim()} />
             </div>
             <p className={styles.p1}>
               {t(

@@ -6,10 +6,8 @@ import { useLocale } from '@/components/locale-provider';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { categoryOrder as categories, type ToolDefinition, tools } from '@/libs/domain/catalog';
-import { getToolPath, isSamePath } from '@/libs/domain/tool-path';
-import { cn } from '@/libs/utils';
 import { CommandPalette, useCommandPalette } from './command-palette';
+import { ToolNav } from './tool-nav';
 import styles from './app-header.module.css';
 
 /** Rendered after mount so the static export never ships a platform-specific hint. */
@@ -19,46 +17,6 @@ const useShortcutHint = () => {
     setHint(/mac|iphone|ipad/i.test(navigator.userAgent) ? '⌘K' : 'Ctrl K');
   }, []);
   return hint;
-};
-
-/**
- * Tool list for the mobile drawer. It mirrors the desktop sidebar's category
- * grouping — a flat list of every tool is unusable at this width — and closes
- * the drawer on selection so the destination is not left hidden behind it.
- */
-const MobileNav = ({ onNavigate }: { onNavigate: () => void }) => {
-  const { locale, dictionary } = useLocale();
-  const pathname = usePathname();
-  const isActive = (tool: ToolDefinition) => isSamePath(pathname, getToolPath(locale, tool));
-
-  return (
-    <nav className={styles.nav1} aria-label={dictionary.mainNavigation}>
-      {categories.map((category) => (
-        <section key={category}>
-          <h3 className={styles.h31}>{dictionary.categories[category]}</h3>
-          <ul>
-            {tools
-              .filter((tool) => tool.category === category)
-              .map((tool) => (
-                <li key={tool.slug}>
-                  <Link
-                    href={getToolPath(locale, tool)}
-                    onClick={onNavigate}
-                    aria-current={isActive(tool) ? 'page' : undefined}
-                    className={cn(styles.link1, isActive(tool) ? styles.link2 : styles.link3)}
-                  >
-                    <span className={styles.span1} aria-hidden="true">
-                      {tool.emoji}
-                    </span>
-                    <span className={styles.span2}>{tool.title[locale]}</span>
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </section>
-      ))}
-    </nav>
-  );
 };
 
 export const AppHeader = () => {
@@ -75,7 +33,7 @@ export const AppHeader = () => {
     <header className={styles.header1}>
       {/*
        * First tabbable element on the page: lets keyboard users jump past the
-       * sidebar's ~60 tool links straight to the tool they opened.
+       * sidebar's links straight to the tool they opened.
        */}
       <a href="#main-content" className={styles.a1}>
         {dictionary.skipToContent}
@@ -102,7 +60,7 @@ export const AppHeader = () => {
               </span>
               {dictionary.appName}
             </SheetTitle>
-            <MobileNav onNavigate={() => setMenuOpen(false)} />
+            <ToolNav onNavigate={() => setMenuOpen(false)} />
           </SheetContent>
         </Sheet>
 

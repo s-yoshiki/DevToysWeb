@@ -1,8 +1,12 @@
 import { diffWordsWithSpace } from 'diff';
 import { useMemo, useState } from 'react';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
 
 export const useTextDiff = () => {
-  const [before, setBefore] = useState('const version = 1\nconsole.log("DevToys")');
+  const [before, setBefore] = useHandoffInput(
+    'text-diff',
+    'const version = 1\nconsole.log("DevToys")',
+  );
   const [after, setAfter] = useState('const version = 2\nconsole.log("DevToys Web")');
 
   const changes = useMemo(() => diffWordsWithSpace(before, after), [after, before]);

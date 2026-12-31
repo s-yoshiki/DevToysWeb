@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
 
 export type UrlParts = {
   href: string;
@@ -41,7 +42,8 @@ const describeUrl = (value: string): UrlParts => {
 };
 
 export const useUrlParser = () => {
-  const [input, setInput] = useState(
+  const [input, setInput] = useHandoffInput(
+    'url-parser',
     'https://user:pass@example.com:8080/path/to/page?q=devtoys&lang=ja#result',
   );
 

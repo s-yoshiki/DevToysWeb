@@ -123,4 +123,37 @@
   .p2 {
     margin-top: calc(var(--spacing) * 0.5);
   }
+  .paneTabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--editor-bar);
+  }
+  .paneTab {
+    flex: 1;
+    min-height: 2.5rem;
+    border-bottom: 2px solid transparent;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .paneTab[aria-pressed='true'] {
+    border-bottom-color: var(--accent);
+    color: var(--text);
+  }
+  @media (width < 64rem) {
+    .switched[data-active-pane='0'] > :nth-child(2),
+    .switched[data-active-pane='1'] > :nth-child(1) {
+      display: none;
+    }
+  }
+  @media (width >= 64rem) {
+    .paneTabs {
+      display: none;
+    }
+  }
+  .paneActions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
 }

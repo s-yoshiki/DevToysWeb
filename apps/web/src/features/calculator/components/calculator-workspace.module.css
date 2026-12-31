@@ -1,31 +1,63 @@
 @layer utilities {
-  .div1 {
+  .layout {
     display: grid;
-    gap: calc(var(--spacing) * 4);
+    gap: var(--space-4);
   }
   @media (width >= 64rem) {
-    .div1 {
+    .layout {
       grid-template-columns: minmax(0, 1fr) 320px;
     }
   }
-  :where(.div2 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  .column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--space-4);
   }
-  .card1 {
-    border-color: var(--border);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--border) 70%, transparent);
-    }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
   }
-  .cardContent1 {
-    padding: calc(var(--spacing) * 4);
+  .pad {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4);
   }
-  .p1 {
-    margin-top: calc(var(--spacing) * 4);
-    font-size: var(--text-xs);
-    line-height: var(--tw-leading, var(--text-xs--line-height));
-    color: var(--muted-foreground);
+  .memory {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+  .memoryValue {
+    margin-right: auto;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .hint {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+  }
+  .reference {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+  .referenceTitle {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .referenceList {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    line-height: var(--space-6);
+    color: var(--text-muted);
   }
 }

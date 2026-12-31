@@ -40,11 +40,45 @@ describe('computeCidr (IPv4)', () => {
     assert.equal(result.addressType, 'Private (RFC 1918)');
   });
 
-  it('handles /31 point-to-point links with no usable hosts', () => {
+  it('handles /31 point-to-point links where both addresses are usable', () => {
     const p2p = computeCidr(parse('192.168.1.0/31'));
-    assert.equal(p2p.usableHosts, '0');
+    assert.equal(p2p.usableHosts, '2');
     assert.equal(p2p.firstHost, '192.168.1.0');
     assert.equal(p2p.lastHost, '192.168.1.1');
+  });
+});
+
+describe('computeCidr (IPv4 mask and class)', () => {
+  it('treats a /32 as one usable host', () => {
+    const host = computeCidr(parse('10.0.0.1/32'));
+    assert.equal(host.usableHosts, '1');
+    assert.equal(host.firstHost, '10.0.0.1');
+    assert.equal(host.lastHost, '10.0.0.1');
+  });
+
+  it('formats the netmask in dotted binary', () => {
+    assert.equal(
+      computeCidr(parse('10.0.0.0/20')).maskBinary,
+      '11111111.11111111.11110000.00000000',
+    );
+    assert.equal(
+      computeCidr(parse('10.0.0.0/0')).maskBinary,
+      '00000000.00000000.00000000.00000000',
+    );
+  });
+
+  it('classifies the entered address at each class boundary', () => {
+    const cases = [
+      ['127.255.255.255', 'A'],
+      ['128.0.0.0', 'B'],
+      ['192.0.0.0', 'C'],
+      ['224.0.0.0', 'D (multicast)'],
+      ['240.0.0.0', 'E (reserved)'],
+    ];
+    for (const [address, expected] of cases) {
+      assert.equal(computeCidr(parse(address)).addressClass, expected, address);
+    }
+    assert.equal(computeCidr(parse('192.168.1.1/0')).addressClass, 'C');
   });
 });
 
@@ -55,6 +89,8 @@ describe('computeCidr (IPv6)', () => {
     assert.equal(result.network, '2001:db8:abcd:12::');
     assert.equal(result.addressType, 'Documentation (2001:db8::/32)');
     assert.equal(result.totalAddresses, '18,446,744,073,709,551,616');
+    assert.equal(result.addressClass, null);
+    assert.equal(result.maskBinary, null);
   });
 });
 

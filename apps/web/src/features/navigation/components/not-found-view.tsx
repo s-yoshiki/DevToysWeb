@@ -83,7 +83,7 @@ export const NotFoundView = () => {
               <li key={tool.slug}>
                 <Link href={getToolPath(locale, tool)} className={styles.link2}>
                   <span className={styles.span2} aria-hidden="true">
-                    {tool.emoji}
+                    <tool.icon className={styles.braces1} />
                   </span>
                   <span className={styles.div4}>
                     <span className={styles.span3}>{tool.title[locale]}</span>

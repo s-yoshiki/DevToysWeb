@@ -15,7 +15,9 @@ import {
   Cpu,
   Crop,
   Earth,
+  FileBadge,
   FileCode2,
+  FileDiff,
   FileImage,
   FileSearch,
   FileText,
@@ -28,6 +30,7 @@ import {
   Hourglass,
   Images,
   KeyRound,
+  KeySquare,
   Layers,
   Link2,
   ListChecks,
@@ -37,7 +40,6 @@ import {
   type LucideIcon,
   Mail,
   MapPin,
-  Minimize2,
   Network,
   Paintbrush,
   Palette,
@@ -58,7 +60,6 @@ import {
   Smile,
   Sparkles,
   SquareCode,
-  SquareFunction,
   TableProperties,
   Terminal,
   TextQuote,
@@ -82,27 +83,37 @@ export type ToolCategory =
   | 'images'
   | 'network'
   | 'device';
+export type ToolGroup =
+  | 'data'
+  | 'encoding'
+  | 'text'
+  | 'development'
+  | 'web'
+  | 'media'
+  | 'time-math'
+  | 'generate';
 export type ToolDefinition = {
   slug: string;
   pathSlug: string;
-  emoji: string;
+  /** URL segment only (`/ja/<category>/<pathSlug>/`); never shown. See `group`. */
   category: ToolCategory;
+  /** Where the tool is listed. Independent of the URL, so regrouping never moves a page. */
+  group: ToolGroup;
   icon: LucideIcon;
   title: Record<Locale, string>;
   description: Record<Locale, string>;
+  /** The input is sent to `apps/api`, so the page must not claim it stays on the device. */
+  server?: true;
   mode: 'convert' | 'generate' | 'inspect';
   workspace?:
     | 'default'
     | 'calculator'
-    | 'scientific-calculator'
     | 'number-base'
     | 'unit-convert'
     | 'timezone'
     | 'timer'
     | 'stopwatch'
     | 'time-signal'
-    | 'image-format'
-    | 'image-compress'
     | 'drawing'
     | 'png-transparent'
     | 'heic-convert'
@@ -112,7 +123,6 @@ export type ToolDefinition = {
     | 'markdown'
     | 'mermaid'
     | 'cron'
-    | 'subnet'
     | 'json-query'
     | 'qr-code'
     | 'base64-image'
@@ -153,20 +163,22 @@ export type ToolDefinition = {
     | 'invisible'
     | 'test-data'
     | 'unix-time'
-    | 'connection-info'
     | 'kaomoji'
     | 'char-width'
     | 'json-types'
     | 'fancy-text'
-    | 'http-status';
+    | 'http-status'
+    | 'json-diff'
+    | 'jwt-generator'
+    | 'certificate';
 };
 
 export const tools: ToolDefinition[] = [
   {
     slug: 'curl',
-    emoji: '🌐',
     pathSlug: 'curl-code-converter',
     category: 'converters',
+    group: 'development',
     icon: Terminal,
     title: { ja: 'cURL・コード変換', en: 'cURL to code' },
     description: { ja: 'cURLを各言語のHTTPコードへ変換', en: 'Convert cURL to HTTP client code' },
@@ -175,9 +187,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'json-csv',
-    emoji: '📊',
     pathSlug: 'json-csv-converter',
     category: 'converters',
+    group: 'data',
     icon: TableProperties,
     title: { ja: 'JSON ↔ CSV', en: 'JSON ↔ CSV' },
     description: { ja: 'JSON配列とCSVを相互変換', en: 'Convert between JSON arrays and CSV' },
@@ -185,9 +197,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'yaml-json',
-    emoji: '🔄',
     pathSlug: 'yaml-to-json',
     category: 'converters',
+    group: 'data',
     icon: Braces,
     title: { ja: 'YAML ↔ JSON', en: 'YAML ↔ JSON' },
     description: { ja: 'YAMLとJSONを相互変換', en: 'Convert between YAML and JSON' },
@@ -195,9 +207,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'json-toml',
-    emoji: '🧾',
     pathSlug: 'json-toml-converter',
     category: 'converters',
+    group: 'data',
     icon: FileCode2,
     title: { ja: 'JSON ↔ TOML', en: 'JSON ↔ TOML' },
     description: { ja: 'TOML設定とJSONを相互変換', en: 'Convert between TOML config and JSON' },
@@ -205,9 +217,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'json-xml',
-    emoji: '🧷',
     pathSlug: 'json-xml-converter',
     category: 'converters',
+    group: 'data',
     icon: SquareCode,
     title: { ja: 'JSON ↔ XML', en: 'JSON ↔ XML' },
     description: { ja: 'XML文書とJSONを相互変換', en: 'Convert between XML documents and JSON' },
@@ -215,9 +227,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'json-types',
-    emoji: '🧬',
     pathSlug: 'json-to-type-definition',
     category: 'converters',
+    group: 'data',
     icon: FileCode2,
     title: { ja: 'JSON → 型定義', en: 'JSON to type definitions' },
     description: {
@@ -229,9 +241,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'color',
-    emoji: '🎨',
     pathSlug: 'color-converter',
     category: 'converters',
+    group: 'media',
     icon: Palette,
     title: { ja: 'カラー変換・コントラスト', en: 'Color converter & contrast' },
     description: {
@@ -243,9 +255,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'number-base',
-    emoji: '🔢',
     pathSlug: 'number-base-converter',
     category: 'converters',
+    group: 'time-math',
     icon: Sigma,
     title: { ja: '基数変換', en: 'Number base' },
     description: {
@@ -257,9 +269,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'unit-convert',
-    emoji: '📏',
     pathSlug: 'unit-converter',
     category: 'converters',
+    group: 'time-math',
     icon: Ruler,
     title: { ja: '単位変換', en: 'Unit converter' },
     description: {
@@ -271,9 +283,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'date-time',
-    emoji: '🕐',
     pathSlug: 'unix-time-converter',
     category: 'converters',
+    group: 'time-math',
     icon: CalendarClock,
     title: { ja: 'Unix時間変換', en: 'Unix time converter' },
     description: {
@@ -285,9 +297,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'timezone',
-    emoji: '🌏',
     pathSlug: 'timezone-converter',
     category: 'converters',
+    group: 'time-math',
     icon: Earth,
     title: { ja: 'タイムゾーン変換', en: 'Time zone converter' },
     description: {
@@ -299,37 +311,26 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'calculator',
-    emoji: '🧮',
     pathSlug: 'calculator',
     category: 'calculators',
+    group: 'time-math',
     icon: Calculator,
-    title: { ja: '電卓', en: 'Calculator' },
+    title: {
+      ja: '電卓・関数電卓',
+      en: 'Calculator',
+    },
     description: {
-      ja: '式のまま計算して履歴を残す電卓',
-      en: 'Evaluate expressions and keep the history',
+      ja: '履歴を残せる電卓。三角関数や対数、度数法・弧度法にも対応',
+      en: 'Calculate with history, plus trigonometry, logarithms and degrees or radians',
     },
     mode: 'inspect',
     workspace: 'calculator',
   },
   {
-    slug: 'scientific-calculator',
-    emoji: '📐',
-    pathSlug: 'scientific-calculator',
-    category: 'calculators',
-    icon: SquareFunction,
-    title: { ja: '関数電卓', en: 'Scientific calculator' },
-    description: {
-      ja: '三角関数や対数、度数法・弧度法に対応',
-      en: 'Trigonometry, logarithms, degrees and radians',
-    },
-    mode: 'inspect',
-    workspace: 'scientific-calculator',
-  },
-  {
     slug: 'timer',
-    emoji: '⏳',
     pathSlug: 'timer',
     category: 'time',
+    group: 'time-math',
     icon: Hourglass,
     title: { ja: 'タイマー', en: 'Timer' },
     description: {
@@ -341,9 +342,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'stopwatch',
-    emoji: '⏱️',
     pathSlug: 'stopwatch',
     category: 'time',
+    group: 'time-math',
     icon: TimerReset,
     title: { ja: 'ストップウォッチ', en: 'Stopwatch' },
     description: {
@@ -355,9 +356,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'time-signal',
-    emoji: '🔔',
     pathSlug: 'time-signal',
     category: 'time',
+    group: 'time-math',
     icon: BellRing,
     title: { ja: '時報', en: 'Time signal' },
     description: {
@@ -369,9 +370,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'world-clock',
-    emoji: '🕰️',
     pathSlug: 'world-clock',
     category: 'time',
+    group: 'time-math',
     icon: Globe,
     title: { ja: '世界時計', en: 'World clock' },
     description: {
@@ -383,9 +384,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'date-calc',
-    emoji: '📆',
     pathSlug: 'date-calculator',
     category: 'time',
+    group: 'time-math',
     icon: CalendarDays,
     title: { ja: '日付計算', en: 'Date calculator' },
     description: {
@@ -397,9 +398,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'base64',
-    emoji: '🧬',
     pathSlug: 'base64-encoder-decoder',
     category: 'encoders',
+    group: 'encoding',
     icon: LockKeyhole,
     title: { ja: 'Base64', en: 'Base64' },
     description: {
@@ -410,9 +411,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'url',
-    emoji: '🔗',
     pathSlug: 'url-encoder-decoder',
     category: 'encoders',
+    group: 'encoding',
     icon: Link2,
     title: { ja: 'URL', en: 'URL' },
     description: {
@@ -423,9 +424,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'html',
-    emoji: '🏷️',
     pathSlug: 'html-escape',
     category: 'encoders',
+    group: 'encoding',
     icon: TextQuote,
     title: { ja: 'HTMLエスケープ', en: 'HTML escape' },
     description: {
@@ -436,23 +437,24 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'jwt',
-    emoji: '🎫',
     pathSlug: 'jwt-decoder',
     category: 'encoders',
+    group: 'encoding',
     icon: KeyRound,
     title: { ja: 'JWT署名検証', en: 'JWT verifier' },
     description: {
       ja: 'JWTの署名と標準claimを検証',
       en: 'Verify JWT signatures and standard claims',
     },
+    server: true,
     mode: 'inspect',
     workspace: 'jwt',
   },
   {
     slug: 'hmac',
-    emoji: '✍️',
     pathSlug: 'hmac-generator',
     category: 'encoders',
+    group: 'encoding',
     icon: Hash,
     title: { ja: 'HMAC生成', en: 'HMAC generator' },
     description: { ja: 'Secret付きメッセージ署名を生成', en: 'Sign messages with a shared secret' },
@@ -461,9 +463,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'basic-auth',
-    emoji: '🔐',
     pathSlug: 'basic-auth-generator',
     category: 'encoders',
+    group: 'encoding',
     icon: LockKeyhole,
     title: { ja: 'Basic認証', en: 'Basic authentication' },
     description: {
@@ -475,9 +477,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'string-escape',
-    emoji: '🔤',
     pathSlug: 'string-escape-unescape',
     category: 'encoders',
+    group: 'encoding',
     icon: Quote,
     title: { ja: '文字列エスケープ', en: 'String escape' },
     description: {
@@ -489,9 +491,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'json-format',
-    emoji: '📘',
     pathSlug: 'json-formatter',
     category: 'formatters',
+    group: 'data',
     icon: Braces,
     title: { ja: 'JSON整形', en: 'JSON formatter' },
     description: {
@@ -502,9 +504,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'sql-format',
-    emoji: '🗃️',
     pathSlug: 'sql-formatter',
     category: 'formatters',
+    group: 'data',
     icon: Code2,
     title: { ja: 'SQL整形', en: 'SQL formatter' },
     description: {
@@ -515,9 +517,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'xml-format',
-    emoji: '🧹',
     pathSlug: 'xml-formatter',
     category: 'formatters',
+    group: 'data',
     icon: Code2,
     title: { ja: 'XML整形', en: 'XML formatter' },
     description: {
@@ -528,9 +530,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'yaml-format',
-    emoji: '🧵',
     pathSlug: 'yaml-formatter',
     category: 'formatters',
+    group: 'data',
     icon: Layers,
     title: { ja: 'YAML整形', en: 'YAML formatter' },
     description: { ja: 'YAMLを正規化して整形', en: 'Normalise and re-indent YAML' },
@@ -538,9 +540,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'css-format',
-    emoji: '💅',
     pathSlug: 'css-formatter',
     category: 'formatters',
+    group: 'data',
     icon: Paintbrush,
     title: { ja: 'CSS整形', en: 'CSS formatter' },
     description: { ja: 'CSSのブロックを読みやすく整形', en: 'Re-indent CSS blocks for reading' },
@@ -548,9 +550,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'html-format',
-    emoji: '📰',
     pathSlug: 'html-formatter',
     category: 'formatters',
+    group: 'data',
     icon: FileType,
     title: { ja: 'HTML整形', en: 'HTML formatter' },
     description: { ja: 'HTMLをインデントして整形', en: 'Indent HTML markup' },
@@ -558,9 +560,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'uuid',
-    emoji: '🆔',
     pathSlug: 'uuid-generator',
     category: 'generators',
+    group: 'generate',
     icon: Fingerprint,
     title: { ja: 'UUID・ULID生成', en: 'UUID & ULID generator' },
     description: {
@@ -572,9 +574,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'test-data',
-    emoji: '🧪',
     pathSlug: 'test-data-generator',
     category: 'generators',
+    group: 'generate',
     icon: TableProperties,
     title: { ja: 'テストデータ生成', en: 'Test data generator' },
     description: {
@@ -586,9 +588,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'password',
-    emoji: '🔑',
     pathSlug: 'password-generator',
     category: 'generators',
+    group: 'encoding',
     icon: Sparkles,
     title: { ja: 'パスワード生成', en: 'Password generator' },
     description: {
@@ -599,9 +601,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'lorem',
-    emoji: '📄',
     pathSlug: 'lorem-ipsum-generator',
     category: 'generators',
+    group: 'generate',
     icon: Pilcrow,
     title: { ja: 'ダミーテキスト生成', en: 'Lorem Ipsum generator' },
     description: {
@@ -613,9 +615,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'badge',
-    emoji: '🏷️',
     pathSlug: 'badge-generator',
     category: 'generators',
+    group: 'generate',
     icon: Shield,
     title: { ja: 'バッジ生成', en: 'Badge generator' },
     description: {
@@ -627,9 +629,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'emoji',
-    emoji: '😀',
     pathSlug: 'emoji-list-generator',
     category: 'generators',
+    group: 'generate',
     icon: Sparkles,
     title: { ja: '絵文字一覧・生成', en: 'Emoji list & generator' },
     description: {
@@ -641,9 +643,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'kaomoji',
-    emoji: '🙂',
     pathSlug: 'kaomoji-generator',
     category: 'generators',
+    group: 'generate',
     icon: Smile,
     title: { ja: '顔文字一覧・生成', en: 'Kaomoji list & generator' },
     description: {
@@ -655,9 +657,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'fancy-text',
-    emoji: '✨',
     pathSlug: 'fancy-text-generator',
     category: 'generators',
+    group: 'generate',
     icon: Type,
     title: { ja: '装飾文字生成', en: 'Fancy text generator' },
     description: {
@@ -669,9 +671,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'hash',
-    emoji: '#️⃣',
     pathSlug: 'hash-generator',
     category: 'generators',
+    group: 'encoding',
     icon: Hash,
     title: { ja: 'ハッシュ', en: 'Hash' },
     description: {
@@ -682,9 +684,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'x-search',
-    emoji: '🔎',
     pathSlug: 'x-advanced-search',
     category: 'search',
+    group: 'generate',
     icon: Search,
     title: { ja: 'X高度な検索', en: 'X advanced search' },
     description: {
@@ -696,9 +698,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'google-search',
-    emoji: '🌎',
     pathSlug: 'google-advanced-search',
     category: 'search',
+    group: 'generate',
     icon: Globe,
     title: { ja: 'Google高度な検索', en: 'Google advanced search' },
     description: {
@@ -710,9 +712,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'gmail-search',
-    emoji: '📮',
     pathSlug: 'gmail-search-builder',
     category: 'search',
+    group: 'generate',
     icon: Mail,
     title: { ja: 'Gmail検索ビルダー', en: 'Gmail search builder' },
     description: {
@@ -724,9 +726,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'github-search',
-    emoji: '🐙',
     pathSlug: 'github-advanced-search',
     category: 'search',
+    group: 'generate',
     icon: GitPullRequest,
     title: { ja: 'GitHub高度な検索', en: 'GitHub advanced search' },
     description: {
@@ -738,9 +740,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'js-runner',
-    emoji: '▶️',
     pathSlug: 'javascript-typescript-runner',
     category: 'testers',
+    group: 'development',
     icon: Code2,
     title: { ja: 'JS・TS実行', en: 'JS & TS runner' },
     description: {
@@ -752,9 +754,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'regex',
-    emoji: '🧪',
     pathSlug: 'regular-expression-tester',
     category: 'testers',
+    group: 'development',
     icon: Regex,
     title: { ja: '正規表現テスター', en: 'Regular expression tester' },
     description: {
@@ -766,9 +768,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'json-query',
-    emoji: '🔍',
     pathSlug: 'jsonpath-schema-validator',
     category: 'testers',
+    group: 'data',
     icon: Route,
     title: { ja: 'JSONPath・Schema検証', en: 'JSONPath & Schema' },
     description: {
@@ -780,9 +782,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'selector-tester',
-    emoji: '🎯',
     pathSlug: 'css-selector-xpath-tester',
     category: 'testers',
+    group: 'development',
     icon: ListTree,
     title: { ja: 'セレクタ・XPathテスター', en: 'Selector & XPath tester' },
     description: {
@@ -794,9 +796,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'glob-tester',
-    emoji: '✳️',
     pathSlug: 'glob-pattern-tester',
     category: 'testers',
+    group: 'development',
     icon: Asterisk,
     title: { ja: 'globパターンテスター', en: 'Glob pattern tester' },
     description: {
@@ -808,9 +810,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'mojibake',
-    emoji: '🩹',
     pathSlug: 'mojibake-restore',
     category: 'text',
+    group: 'text',
     icon: Wand2,
     title: { ja: '文字化け解析・復元', en: 'Mojibake restorer' },
     description: {
@@ -822,9 +824,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'invisible',
-    emoji: '🫥',
     pathSlug: 'invisible-character-inspector',
     category: 'text',
+    group: 'text',
     icon: ScanLine,
     title: { ja: '見えない文字検出', en: 'Invisible character inspector' },
     description: {
@@ -836,9 +838,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'char-width',
-    emoji: '↔️',
     pathSlug: 'fullwidth-halfwidth-converter',
     category: 'text',
+    group: 'text',
     icon: ArrowLeftRight,
     title: { ja: '全角・半角変換', en: 'Full-width & half-width converter' },
     description: {
@@ -850,9 +852,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'text-analyzer',
-    emoji: '🔠',
     pathSlug: 'text-analyzer-case-converter',
     category: 'text',
+    group: 'text',
     icon: CaseSensitive,
     title: { ja: 'テキスト解析・ケース変換', en: 'Text analyzer & case converter' },
     description: { ja: '文字数を解析してケースを変換', en: 'Analyze text and convert its case' },
@@ -861,9 +863,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'text-diff',
-    emoji: '🆚',
     pathSlug: 'text-diff',
     category: 'text',
+    group: 'text',
     icon: GitCompareArrows,
     title: { ja: 'テキストDiff', en: 'Text diff' },
     description: { ja: '2つのテキストの差分を比較', en: 'Compare differences between two texts' },
@@ -872,9 +874,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'list-utils',
-    emoji: '📋',
     pathSlug: 'list-formatter',
     category: 'text',
+    group: 'text',
     icon: ListOrdered,
     title: { ja: 'リスト整形', en: 'List formatter' },
     description: {
@@ -886,9 +888,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'markdown',
-    emoji: '📝',
     pathSlug: 'markdown-preview',
     category: 'text',
+    group: 'text',
     icon: FileText,
     title: { ja: 'Markdownプレビュー', en: 'Markdown preview' },
     description: { ja: 'Markdownを安全にプレビュー', en: 'Safely preview Markdown' },
@@ -897,9 +899,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'mermaid',
-    emoji: '🧜',
     pathSlug: 'mermaid-editor',
     category: 'text',
+    group: 'text',
     icon: GitPullRequest,
     title: { ja: 'Mermaidエディタ', en: 'Mermaid editor' },
     description: {
@@ -911,9 +913,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'cron',
-    emoji: '⏱️',
     pathSlug: 'cron-parser',
     category: 'converters',
+    group: 'development',
     icon: Timer,
     title: { ja: 'Cron式パーサー・ジェネレーター', en: 'Cron expression parser & editor' },
     description: {
@@ -925,9 +927,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'qr-code',
-    emoji: '📱',
     pathSlug: 'qr-code-generator',
     category: 'generators',
+    group: 'generate',
     icon: QrCode,
     title: { ja: 'QRコード生成', en: 'QR code generator' },
     description: {
@@ -939,9 +941,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'base64-image',
-    emoji: '🖼️',
     pathSlug: 'base64-image-converter',
     category: 'images',
+    group: 'media',
     icon: FileImage,
     title: { ja: 'Base64画像変換', en: 'Base64 image converter' },
     description: {
@@ -953,9 +955,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'svg-tools',
-    emoji: '🖌️',
     pathSlug: 'svg-optimizer',
     category: 'images',
+    group: 'media',
     icon: Blend,
     title: { ja: 'SVG最適化・プレビュー', en: 'SVG optimizer & preview' },
     description: {
@@ -967,51 +969,26 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'image-convert',
-    emoji: '🗜️',
     pathSlug: 'image-converter',
     category: 'images',
+    group: 'media',
     icon: Crop,
-    title: { ja: '画像リサイズ・圧縮', en: 'Image resize & compress' },
+    title: {
+      ja: '画像変換・圧縮',
+      en: 'Image converter & compressor',
+    },
     description: {
-      ja: 'WebP/AVIF等へ変換しサイズを削減',
-      en: 'Convert to WebP/AVIF and shrink the file',
+      ja: 'WebP・AVIF・JPEG・PNGへの変換、圧縮、リサイズを20枚までまとめて実行',
+      en: 'Convert, compress and resize up to 20 images to WebP, AVIF, JPEG or PNG',
     },
     mode: 'convert',
     workspace: 'image-convert',
   },
   {
-    slug: 'image-format',
-    emoji: '🖼',
-    pathSlug: 'image-format-converter',
-    category: 'images',
-    icon: Images,
-    title: { ja: '画像フォーマット変換', en: 'Image format converter' },
-    description: {
-      ja: 'PNG/JPEG/WebP/AVIFへまとめて変換',
-      en: 'Batch convert to PNG, JPEG, WebP or AVIF',
-    },
-    mode: 'convert',
-    workspace: 'image-format',
-  },
-  {
-    slug: 'image-compress',
-    emoji: '📉',
-    pathSlug: 'image-compressor',
-    category: 'images',
-    icon: Minimize2,
-    title: { ja: '画像圧縮', en: 'Image compressor' },
-    description: {
-      ja: '形式はそのままに複数画像をまとめて軽量化',
-      en: 'Shrink several images at once, keeping their format',
-    },
-    mode: 'convert',
-    workspace: 'image-compress',
-  },
-  {
     slug: 'drawing',
-    emoji: '🖍️',
     pathSlug: 'drawing-tool',
     category: 'images',
+    group: 'media',
     icon: Pencil,
     title: { ja: 'お絵描きツール', en: 'Drawing tool' },
     description: {
@@ -1023,9 +1000,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'png-transparent',
-    emoji: '🫧',
     pathSlug: 'png-transparency-maker',
     category: 'images',
+    group: 'media',
     icon: Wand2,
     title: { ja: 'PNG透過', en: 'PNG transparency' },
     description: {
@@ -1037,9 +1014,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'heic-convert',
-    emoji: '📱',
     pathSlug: 'heic-converter',
     category: 'images',
+    group: 'media',
     icon: Smartphone,
     title: { ja: 'HEIC変換', en: 'HEIC converter' },
     description: {
@@ -1051,9 +1028,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'exif',
-    emoji: '📸',
     pathSlug: 'exif-viewer',
     category: 'images',
+    group: 'media',
     icon: Aperture,
     title: { ja: 'EXIF確認・削除', en: 'EXIF viewer & remover' },
     description: {
@@ -1064,35 +1041,27 @@ export const tools: ToolDefinition[] = [
     workspace: 'exif',
   },
   {
-    slug: 'subnet',
-    emoji: '🕸️',
-    pathSlug: 'ipv4-subnet-calculator',
-    category: 'network',
-    icon: Network,
-    title: { ja: 'IPv4サブネット計算', en: 'IPv4 subnet calculator' },
-    description: { ja: 'IPv4/CIDRのネットワーク範囲を計算', en: 'Calculate IPv4 network ranges' },
-    mode: 'inspect',
-    workspace: 'subnet',
-  },
-  {
     slug: 'cidr',
-    emoji: '🧮',
     pathSlug: 'cidr-calculator',
     category: 'network',
+    group: 'web',
     icon: Binary,
-    title: { ja: 'CIDR計算', en: 'CIDR calculator' },
+    title: {
+      ja: 'CIDR・サブネット計算',
+      en: 'CIDR & subnet calculator',
+    },
     description: {
-      ja: 'IPv4/IPv6のCIDRを計算し包含判定・分割',
-      en: 'Calculate IPv4/IPv6 CIDR ranges, containment and splits',
+      ja: 'IPv4/IPv6のCIDRからマスクやホスト範囲を計算し、包含判定・分割',
+      en: 'Work out masks and host ranges for IPv4/IPv6 CIDRs, test containment and split',
     },
     mode: 'inspect',
     workspace: 'cidr',
   },
   {
     slug: 'url-parser',
-    emoji: '🧭',
     pathSlug: 'url-parser',
     category: 'network',
+    group: 'web',
     icon: Link2,
     title: { ja: 'URL解析', en: 'URL parser' },
     description: {
@@ -1104,79 +1073,69 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'site-diagnostics',
-    emoji: '🩺',
     pathSlug: 'dns-tls-http-ogp-diagnostics',
     category: 'network',
+    group: 'web',
     icon: Network,
     title: { ja: 'DNS・TLS・HTTP診断', en: 'DNS, TLS & HTTP diagnostics' },
     description: {
       ja: 'ドメインとWebページをまとめて診断',
       en: 'Inspect a domain and web page in one request',
     },
+    server: true,
     mode: 'inspect',
     workspace: 'site-diagnostics',
   },
   {
     slug: 'whois',
-    emoji: '🗂️',
     pathSlug: 'whois-lookup',
     category: 'network',
+    group: 'web',
     icon: Server,
     title: { ja: 'WHOIS検索', en: 'WHOIS lookup' },
     description: {
       ja: 'ドメインの登録者・期限・ステータスを照会',
       en: 'Look up a domain registrar, dates and status',
     },
+    server: true,
     mode: 'inspect',
     workspace: 'whois',
   },
   {
     slug: 'ogp-check',
-    emoji: '🪪',
     pathSlug: 'ogp-checker',
     category: 'network',
+    group: 'web',
     icon: Share2,
     title: { ja: 'OGPチェック', en: 'OGP checker' },
     description: {
       ja: 'OGPとX Cardの設定をプレビューで確認',
       en: 'Preview Open Graph and X Card tags for a page',
     },
+    server: true,
     mode: 'inspect',
     workspace: 'ogp-check',
   },
   {
     slug: 'seo-check',
-    emoji: '🔬',
     pathSlug: 'seo-checker',
     category: 'network',
+    group: 'web',
     icon: FileSearch,
     title: { ja: 'SEOチェック', en: 'SEO checker' },
     description: {
       ja: 'タイトルや見出し、canonicalなどを点検',
       en: 'Audit titles, headings, canonical tags and more',
     },
+    server: true,
     mode: 'inspect',
     workspace: 'seo-check',
   },
   {
-    slug: 'network-info',
-    emoji: '📡',
-    pathSlug: 'connection-info',
-    category: 'network',
-    icon: Network,
-    title: { ja: 'ネットワーク情報', en: 'Network info' },
-    description: {
-      ja: 'ブラウザが公開する接続情報を確認',
-      en: 'Inspect the connection details your browser exposes',
-    },
-    mode: 'inspect',
-    workspace: 'connection-info',
-  },
-  {
     slug: 'http-status',
-    emoji: '🚦',
     pathSlug: 'http-status-code-list',
     category: 'network',
+    group: 'web',
     icon: ListChecks,
     title: { ja: 'HTTPステータスコード一覧', en: 'HTTP status code list' },
     description: {
@@ -1188,9 +1147,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'geolocation',
-    emoji: '📍',
     pathSlug: 'geolocation',
     category: 'device',
+    group: 'web',
     icon: MapPin,
     title: { ja: '位置情報', en: 'Geolocation' },
     description: {
@@ -1202,9 +1161,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'camera-capture',
-    emoji: '📷',
     pathSlug: 'camera-capture',
     category: 'device',
+    group: 'media',
     icon: Camera,
     title: { ja: 'カメラ撮影', en: 'Camera capture' },
     description: {
@@ -1216,9 +1175,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'qr-scanner',
-    emoji: '🔎',
     pathSlug: 'qr-scanner',
     category: 'device',
+    group: 'media',
     icon: ScanLine,
     title: { ja: 'QR・バーコード読取', en: 'QR & barcode scanner' },
     description: {
@@ -1230,38 +1189,90 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: 'device-info',
-    emoji: '🖥️',
     pathSlug: 'device-info',
     category: 'device',
+    group: 'web',
     icon: Cpu,
-    title: { ja: 'デバイス情報', en: 'Device info' },
+    title: {
+      ja: 'デバイス・接続情報',
+      en: 'Device & connection info',
+    },
     description: {
-      ja: '画面・バッテリー・CPU・ネットワークなどのブラウザ情報を一覧',
-      en: 'Inspect screen, battery, CPU and other browser details',
+      ja: '画面・CPU・バッテリー・回線などブラウザが公開する情報を一覧',
+      en: 'List the screen, CPU, battery and connection details your browser exposes',
     },
     mode: 'inspect',
     workspace: 'device-info',
   },
+  {
+    slug: 'json-diff',
+    pathSlug: 'json-diff',
+    category: 'testers',
+    group: 'data',
+    icon: FileDiff,
+    title: { ja: 'JSON構造Diff', en: 'JSON diff' },
+    description: {
+      ja: '2つのJSONをキー単位で比較し、追加・削除・変更をパス付きで表示',
+      en: 'Compare two JSON documents by key and list changes with their paths',
+    },
+    mode: 'inspect',
+    workspace: 'json-diff',
+  },
+  {
+    slug: 'jwt-generator',
+    pathSlug: 'jwt-generator',
+    category: 'encoders',
+    group: 'encoding',
+    icon: KeySquare,
+    title: { ja: 'JWT生成', en: 'JWT generator' },
+    description: {
+      ja: 'ペイロードとSecretからHS256/384/512の署名付きJWTを生成',
+      en: 'Sign a payload into an HS256/384/512 JWT',
+    },
+    mode: 'generate',
+    workspace: 'jwt-generator',
+  },
+  {
+    slug: 'certificate',
+    pathSlug: 'pem-certificate-decoder',
+    category: 'encoders',
+    group: 'encoding',
+    icon: FileBadge,
+    title: { ja: '証明書（PEM）解析', en: 'PEM certificate decoder' },
+    description: {
+      ja: 'X.509証明書の発行者・有効期限・SAN・フィンガープリントを表示',
+      en: 'Read the issuer, validity, SANs and fingerprints of an X.509 certificate',
+    },
+    mode: 'inspect',
+    workspace: 'certificate',
+  },
 ];
 
-/** Display order for every surface that lists categories. */
-export const categoryOrder: ToolCategory[] = [
-  'converters',
-  'calculators',
-  'time',
-  'encoders',
-  'formatters',
-  'generators',
-  'testers',
-  'search',
+/** Display order for every surface that lists tool groups. */
+export const groupOrder: ToolGroup[] = [
+  'data',
+  'encoding',
   'text',
-  'images',
-  'network',
-  'device',
+  'development',
+  'web',
+  'media',
+  'time-math',
+  'generate',
 ];
+export const groupIcons: Record<ToolGroup, LucideIcon> = {
+  data: Braces,
+  encoding: LockKeyhole,
+  text: Type,
+  development: Terminal,
+  web: Globe,
+  media: Images,
+  'time-math': Calculator,
+  generate: Wand2,
+};
+export const isToolGroup = (value: string): value is ToolGroup =>
+  (groupOrder as string[]).includes(value);
 
 export const findTool = (slug: string) => tools.find((tool) => tool.slug === slug);
 export const findToolByPath = (category: string, pathSlug: string) =>
   tools.find((tool) => tool.category === category && tool.pathSlug === pathSlug);
-export const toolsByCategory = (category: ToolCategory) =>
-  tools.filter((tool) => tool.category === category);
+export const toolsByGroup = (group: ToolGroup) => tools.filter((tool) => tool.group === group);

@@ -1,5 +1,11 @@
 import { useMemo, useState } from 'react';
-import { generateTypeDefinitions, type JsonTypeTarget } from '../functions/json-types';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
+import { useShareableSetting } from '@/hooks/use-shareable-setting';
+import {
+  generateTypeDefinitions,
+  type JsonTypeTarget,
+  jsonTypeTargets,
+} from '../functions/json-types';
 
 const SAMPLE = JSON.stringify(
   {
@@ -21,8 +27,10 @@ const SAMPLE = JSON.stringify(
 const DEFAULT_ROOT_NAME = 'Root';
 
 export const useJsonTypes = () => {
-  const [input, setInput] = useState('');
-  const [target, setTarget] = useState<JsonTypeTarget>('typescript');
+  const [input, setInput] = useHandoffInput('json-types', '');
+  const [target, setTarget] = useShareableSetting<JsonTypeTarget>('target', 'typescript', (value) =>
+    jsonTypeTargets.includes(value),
+  );
   const [rootName, setRootName] = useState(DEFAULT_ROOT_NAME);
 
   const result = useMemo(

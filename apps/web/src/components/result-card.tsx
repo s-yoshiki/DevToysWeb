@@ -9,15 +9,20 @@ export const ResultCard = ({
   title,
   value,
   error = false,
+  actions,
 }: {
   title: string;
   value: string;
   error?: boolean;
+  actions?: React.ReactNode;
 }) => (
   <Card className={styles.card1}>
     <CardHeader className={styles.cardHeader1}>
       <CardTitle className={styles.cardTitle1}>{title}</CardTitle>
-      <CopyButton value={value} />
+      <div className={styles.actions}>
+        {actions}
+        <CopyButton value={value} />
+      </div>
     </CardHeader>
     <CardContent className={styles.cardContent1}>
       <Textarea

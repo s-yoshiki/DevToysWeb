@@ -74,7 +74,7 @@ export const JsonTypesWorkspace = ({ tool }: WorkspaceProps) => {
               message={jsonTypes.error}
             />
           )}
-          <PaneGrid>
+          <PaneGrid tabs={['JSON', dictionary.output]}>
             <Pane>
               <PaneHeader
                 title={t('JSONサンプル', 'JSON sample')}

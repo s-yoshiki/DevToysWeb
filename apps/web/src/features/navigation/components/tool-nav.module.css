@@ -1,0 +1,103 @@
+@layer utilities {
+  .tool,
+  .group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    min-height: 2rem;
+    border-radius: var(--radius-sm);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+  .group {
+    flex: 1;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .active {
+    background-color: var(--accent-subtle);
+    font-weight: 600;
+    color: var(--accent-foreground);
+  }
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+  .smallIcon {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+  }
+  .saved {
+    margin-top: var(--space-4);
+  }
+  .savedTitle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2) var(--space-1);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .groups {
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-3);
+  }
+  .groupRow {
+    display: flex;
+    align-items: center;
+  }
+  .toggle {
+    display: flex;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+  }
+  .chevron {
+    transition: rotate var(--duration-fast) var(--ease-out);
+  }
+  .closed {
+    rotate: -90deg;
+  }
+  /* The rule ties an open group's tools to its heading. */
+  .nested {
+    margin: 0 0 var(--space-2) 0.9375rem;
+    border-left: 1px solid var(--border);
+    padding-left: var(--space-1);
+  }
+  @media (hover: hover) {
+    .tool:not(.active):hover,
+    .group:not(.active):hover,
+    .toggle:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+    }
+  }
+  @media (pointer: coarse) {
+    .tool,
+    .group {
+      min-height: 2.75rem;
+    }
+    .toggle {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+}

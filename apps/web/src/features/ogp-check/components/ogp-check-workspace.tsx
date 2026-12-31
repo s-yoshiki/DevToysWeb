@@ -2,6 +2,7 @@ import { Check, ImageOff, LoaderCircle, Minus, Play, X } from 'lucide-react';
 import { useId } from 'react';
 import { CopyButton } from '@/components/copy-button';
 import { Badge } from '@/components/ui/badge';
+import { HandoffMenu } from '@/components/handoff-menu';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -52,7 +53,7 @@ const FieldTable = ({ title, fields }: { title: string; fields: OgpField[] }) =>
 export const OgpCheckWorkspace = ({ tool }: WorkspaceProps) => {
   const fieldId = useId();
   const t = useTranslate();
-  const page = usePageReport('OGP check failed');
+  const page = usePageReport(tool.slug, 'OGP check failed');
 
   const metadata = page.report?.page ?? {};
   const preview = sharePreview(metadata);
@@ -85,6 +86,7 @@ export const OgpCheckWorkspace = ({ tool }: WorkspaceProps) => {
                 )}
                 {t('確認', 'Check')}
               </Button>
+              <HandoffMenu from={tool.slug} kind="url" value={page.url.trim()} />
             </div>
             <p className={styles.p1}>
               {t(

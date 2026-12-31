@@ -1,0 +1,81 @@
+@layer utilities {
+  .root {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    overflow: hidden;
+  }
+  .options {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+  .result {
+    border-top: 1px solid var(--border);
+  }
+  .resultHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--editor-bar);
+    border-bottom: 1px solid var(--border);
+  }
+  .heading {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+  }
+  .counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .empty {
+    padding: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+  }
+  .list > * + * {
+    border-top: 1px solid var(--border);
+  }
+  .entry {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-sm);
+  }
+  .marker {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+  .added {
+    color: var(--success);
+  }
+  .removed {
+    color: var(--destructive);
+  }
+  .changed {
+    color: var(--warning);
+  }
+  .detail {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .path {
+    font-weight: 600;
+  }
+  .kind {
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+  }
+  .values {
+    white-space: pre-wrap;
+    color: var(--text-muted);
+  }
+}

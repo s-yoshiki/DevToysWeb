@@ -1,16 +1,47 @@
 import { CircleAlert } from 'lucide-react';
+import { useState } from 'react';
+import { useLocale } from '@/components/locale-provider';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/libs/utils';
 import styles from './workspace-panes.module.css';
 
-/** Two-up editor layout: source on the left, result on the right. */
+/**
+ * Two-up editor layout: source on the left, result on the right. With `tabs`,
+ * narrow screens show one pane at a time behind a switcher instead of stacking.
+ */
 export const PaneGrid = ({
   className,
+  tabs,
   children,
 }: {
   className?: string;
+  tabs?: readonly [string, string];
   children: React.ReactNode;
-}) => <div className={cn(styles.div1, className)}>{children}</div>;
+}) => {
+  const [active, setActive] = useState(0);
+  const { dictionary } = useLocale();
+  if (!tabs) return <div className={cn(styles.div1, className)}>{children}</div>;
+  return (
+    <>
+      <fieldset className={styles.paneTabs} aria-label={dictionary.switchPane}>
+        {tabs.map((label, index) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={active === index}
+            onClick={() => setActive(index)}
+            className={styles.paneTab}
+          >
+            {label}
+          </button>
+        ))}
+      </fieldset>
+      <div data-active-pane={active} className={cn(styles.div1, styles.switched, className)}>
+        {children}
+      </div>
+    </>
+  );
+};
 
 export const Pane = ({
   variant = 'source',
@@ -37,6 +68,11 @@ export const PaneHeader = ({
     <span className={styles.span1}>{title}</span>
     {actions}
   </div>
+);
+
+/** Groups several controls on the right of a pane header. */
+export const PaneActions = ({ children }: { children: React.ReactNode }) => (
+  <div className={styles.paneActions}>{children}</div>
 );
 
 /** Borderless monospace editor that fills the remaining height of a pane. */

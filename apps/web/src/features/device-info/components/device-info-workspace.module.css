@@ -1,59 +1,70 @@
 @layer utilities {
-  .cardContent1 {
-    padding: calc(var(--spacing) * 5);
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-    color: var(--muted-foreground);
+  .loading {
+    padding: var(--space-4);
+    font-size: var(--font-size-md);
+    color: var(--text-muted);
   }
-  .div1 {
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--space-3);
+  }
+  .groups {
     display: grid;
-    gap: calc(var(--spacing) * 4);
+    align-items: start;
+    gap: var(--space-4);
   }
   @media (width >= 48rem) {
-    .div1 {
+    .groups {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  .cardHeader1 {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-    border-color: var(--border);
-    padding-block: calc(var(--spacing) * 3);
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding-block: var(--space-3);
   }
-  .cardTitle1 {
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
+  .title {
+    font-size: var(--font-size-md);
   }
-  .cardContent2 {
-    padding: 0px;
+  .content {
+    padding: 0;
   }
-  .div2 {
+  .row {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: calc(var(--spacing) * 4);
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-    border-color: var(--border);
-    padding-inline: calc(var(--spacing) * 5);
-    padding-block: calc(var(--spacing) * 2.5);
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-4);
   }
-  .div2:last-child {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 0px;
+  .row + .row {
+    border-top: 1px solid var(--border);
   }
-  .dt1 {
+  .rowStacked {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: 0;
+  }
+  .label {
     flex-shrink: 0;
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-    color: var(--muted-foreground);
+    font-size: var(--font-size-md);
+    color: var(--text-muted);
   }
-  .dd1 {
+  .value {
+    min-width: 0;
+    overflow-wrap: anywhere;
     text-align: right;
-    font-family:
-      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-    word-break: break-all;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-md);
+    font-variant-numeric: tabular-nums;
+  }
+  .rowStacked .value {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: left;
+  }
+  .copy {
+    grid-column: 2;
+    grid-row: 1;
   }
 }

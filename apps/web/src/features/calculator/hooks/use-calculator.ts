@@ -1,18 +1,21 @@
 import { useMemo, useState } from 'react';
 import { type AngleMode, evaluateExpression, formatResult } from '@/features/calculator/expression';
+import { useShareableSetting } from '@/hooks/use-shareable-setting';
+import { type CalculatorMode, isAngleMode, isCalculatorMode } from '../functions/settings';
 
 export type HistoryEntry = { id: string; expression: string; result: string };
 
 const historyLimit = 20;
 
 /**
- * Shared by the basic and scientific calculators: one expression string that
- * both the keypad and the keyboard edit, evaluated on every change so the
+ * Shared by the basic and scientific modes: one expression string that both
+ * the keypad and the keyboard edit, evaluated on every change so the
  * result is a preview until `commit` moves it into the history.
  */
 export const useCalculator = (initialExpression = '') => {
   const [expression, setExpression] = useState(initialExpression);
-  const [angleMode, setAngleMode] = useState<AngleMode>('deg');
+  const [mode, setMode] = useShareableSetting<CalculatorMode>('mode', 'basic', isCalculatorMode);
+  const [angleMode, setAngleMode] = useShareableSetting<AngleMode>('angle', 'deg', isAngleMode);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [memory, setMemory] = useState<number | null>(null);
 
@@ -49,17 +52,19 @@ export const useCalculator = (initialExpression = '') => {
   };
 
   /** `M+` and `M−` fold the current result into the stored value. */
-  const applyMemory = (mode: 'add' | 'subtract' | 'recall' | 'clear') => {
-    if (mode === 'clear') return setMemory(null);
-    if (mode === 'recall') return memory === null ? undefined : insert(formatResult(memory));
+  const applyMemory = (operation: 'add' | 'subtract' | 'recall' | 'clear') => {
+    if (operation === 'clear') return setMemory(null);
+    if (operation === 'recall') return memory === null ? undefined : insert(formatResult(memory));
     if (!evaluation.result) return;
     const value = Number(evaluation.result);
-    setMemory((previous) => (previous ?? 0) + (mode === 'add' ? value : -value));
+    setMemory((previous) => (previous ?? 0) + (operation === 'add' ? value : -value));
   };
 
   return {
     expression,
     setExpression,
+    mode,
+    setMode,
     angleMode,
     setAngleMode,
     result: evaluation.result,

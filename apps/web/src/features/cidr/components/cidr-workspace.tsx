@@ -56,7 +56,7 @@ export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
                 <CopyButton value={result.networkCidr} />
               </CardHeader>
               <CardContent className={styles.cardContent2}>
-                <Row label={t('ネットワーク', 'Network')} value={result.networkCidr} />
+                <Row label={t('ネットワーク', 'Network')} value={result.networkCidr} wide />
                 <Row label={t('種別', 'Type')} value={result.addressType} mono={false} />
                 <Row label={t('サブネットマスク', 'Netmask')} value={result.netmask} />
                 <Row label={t('ワイルドカード', 'Wildcard')} value={result.wildcard} />
@@ -68,6 +68,16 @@ export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
                 <Row label={t('末尾ホスト', 'Last host')} value={result.lastHost} />
                 <Row label={t('総アドレス数', 'Total addresses')} value={result.totalAddresses} />
                 <Row label={t('利用可能ホスト', 'Usable hosts')} value={result.usableHosts} />
+                {result.addressClass && (
+                  <Row label={t('アドレスクラス', 'Address class')} value={result.addressClass} />
+                )}
+                {result.maskBinary && (
+                  <Row
+                    label={t('マスク (2進数)', 'Mask (binary)')}
+                    value={result.maskBinary}
+                    wide
+                  />
+                )}
               </CardContent>
             </Card>
 
@@ -157,9 +167,21 @@ export const CidrWorkspace = ({ tool }: WorkspaceProps) => {
   );
 };
 
-const Row = ({ label, value, mono = true }: { label: string; value: string; mono?: boolean }) => (
-  <div className={styles.div8}>
-    <span className={styles.span5}>{label}</span>
-    <span className={cn(styles.span6, mono && styles.input2)}>{value}</span>
+const Row = ({
+  label,
+  value,
+  mono = true,
+  wide = false,
+}: {
+  label: string;
+  value: string;
+  mono?: boolean;
+  /** Spans both columns, keeping the half-width rows in pairs. */
+  wide?: boolean;
+}) => (
+  <div className={cn(styles.resultRow, wide && styles.resultRowWide)}>
+    <span className={styles.resultLabel}>{label}</span>
+    <span className={cn(styles.resultValue, mono && styles.resultValueMono)}>{value}</span>
+    <CopyButton value={value} iconOnly />
   </div>
 );

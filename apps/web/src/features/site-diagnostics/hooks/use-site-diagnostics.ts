@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
 import { diagnoseSite } from '@/libs/api/diagnostics-client';
 import type { FullSiteReport } from '../types';
 
 export const useSiteDiagnostics = () => {
-  const [url, setUrl] = useState('https://example.com');
+  const [url, setUrl] = useHandoffInput('site-diagnostics', 'https://example.com');
   const [report, setReport] = useState<FullSiteReport | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);

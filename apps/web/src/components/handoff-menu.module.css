@@ -1,0 +1,16 @@
+@layer utilities {
+  .icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+  .menu {
+    min-width: 13rem;
+  }
+  /* The pane header is narrow on phones; the icon keeps its accessible name. */
+  @media (width < 40rem) {
+    .label {
+      display: none;
+    }
+  }
+}

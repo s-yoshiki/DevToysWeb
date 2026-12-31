@@ -1,6 +1,7 @@
 import Ajv from 'ajv';
 import { JSONPath } from 'jsonpath-plus';
 import { useMemo, useState } from 'react';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
 
 export type JsonQueryMode = 'path' | 'schema';
 
@@ -10,7 +11,7 @@ const sampleSchema =
 
 export const useJsonQuery = () => {
   const [mode, setMode] = useState<JsonQueryMode>('path');
-  const [json, setJson] = useState(sampleJson);
+  const [json, setJson] = useHandoffInput('json-query', sampleJson);
   const [query, setQuery] = useState('$.users[?(@.active)].name');
   const [schema, setSchema] = useState(sampleSchema);
 

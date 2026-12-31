@@ -20,12 +20,10 @@ export const workspaces: Record<WorkspaceKey, ComponentType<WorkspaceProps>> = {
   'basic-auth': lazy(() => import('@/features/basic-auth').then((m) => m.BasicAuthWorkspace)),
   calculator: lazy(() => import('@/features/calculator').then((m) => m.CalculatorWorkspace)),
   camera: lazy(() => import('@/features/camera').then((m) => m.CameraWorkspace)),
+  certificate: lazy(() => import('@/features/certificate').then((m) => m.CertificateWorkspace)),
   'char-width': lazy(() => import('@/features/char-width').then((m) => m.CharWidthWorkspace)),
   cidr: lazy(() => import('@/features/cidr').then((m) => m.CidrWorkspace)),
   color: lazy(() => import('@/features/color').then((m) => m.ColorWorkspace)),
-  'connection-info': lazy(() =>
-    import('@/features/connection-info').then((m) => m.ConnectionInfoWorkspace),
-  ),
   cron: lazy(() => import('@/features/cron').then((m) => m.CronWorkspace)),
   'date-calc': lazy(() => import('@/features/date-calc').then((m) => m.DateCalcWorkspace)),
   curl: lazy(() => import('@/features/curl').then((m) => m.CurlWorkspace)),
@@ -46,18 +44,18 @@ export const workspaces: Record<WorkspaceKey, ComponentType<WorkspaceProps>> = {
   'heic-convert': lazy(() => import('@/features/heic-convert').then((m) => m.HeicConvertWorkspace)),
   hmac: lazy(() => import('@/features/hmac').then((m) => m.HmacWorkspace)),
   'http-status': lazy(() => import('@/features/http-status').then((m) => m.HttpStatusWorkspace)),
-  'image-compress': lazy(() =>
-    import('@/features/image-compress').then((m) => m.ImageCompressWorkspace),
-  ),
   'image-convert': lazy(() =>
     import('@/features/image-convert').then((m) => m.ImageConvertWorkspace),
   ),
-  'image-format': lazy(() => import('@/features/image-format').then((m) => m.ImageFormatWorkspace)),
   invisible: lazy(() => import('@/features/invisible').then((m) => m.InvisibleWorkspace)),
+  'json-diff': lazy(() => import('@/features/json-diff').then((m) => m.JsonDiffWorkspace)),
   'json-query': lazy(() => import('@/features/json-query').then((m) => m.JsonQueryWorkspace)),
   'json-types': lazy(() => import('@/features/json-types').then((m) => m.JsonTypesWorkspace)),
   'js-runner': lazy(() => import('@/features/js-runner').then((m) => m.JsRunnerWorkspace)),
   jwt: lazy(() => import('@/features/jwt').then((m) => m.JwtWorkspace)),
+  'jwt-generator': lazy(() =>
+    import('@/features/jwt-generator').then((m) => m.JwtGeneratorWorkspace),
+  ),
   kaomoji: lazy(() => import('@/features/kaomoji').then((m) => m.KaomojiWorkspace)),
   'list-utils': lazy(() => import('@/features/list-utils').then((m) => m.ListUtilsWorkspace)),
   lorem: lazy(() => import('@/features/lorem').then((m) => m.LoremWorkspace)),
@@ -72,9 +70,6 @@ export const workspaces: Record<WorkspaceKey, ComponentType<WorkspaceProps>> = {
   'qr-code': lazy(() => import('@/features/qr-code').then((m) => m.QrCodeWorkspace)),
   'qr-scanner': lazy(() => import('@/features/qr-scanner').then((m) => m.QrScannerWorkspace)),
   regex: lazy(() => import('@/features/regex').then((m) => m.RegexWorkspace)),
-  'scientific-calculator': lazy(() =>
-    import('@/features/calculator').then((m) => m.ScientificCalculatorWorkspace),
-  ),
   selector: lazy(() => import('@/features/selector').then((m) => m.SelectorWorkspace)),
   'seo-check': lazy(() => import('@/features/seo-check').then((m) => m.SeoCheckWorkspace)),
   'site-diagnostics': lazy(() =>
@@ -84,7 +79,6 @@ export const workspaces: Record<WorkspaceKey, ComponentType<WorkspaceProps>> = {
   'string-escape': lazy(() =>
     import('@/features/string-escape').then((m) => m.StringEscapeWorkspace),
   ),
-  subnet: lazy(() => import('@/features/subnet').then((m) => m.SubnetWorkspace)),
   svg: lazy(() => import('@/features/svg').then((m) => m.SvgWorkspace)),
   'test-data': lazy(() => import('@/features/test-data').then((m) => m.TestDataWorkspace)),
   'text-analyzer': lazy(() =>

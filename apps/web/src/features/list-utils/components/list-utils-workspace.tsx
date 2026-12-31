@@ -1,7 +1,8 @@
 import { CopyButton } from '@/components/copy-button';
+import { HandoffMenu } from '@/components/handoff-menu';
 import { useLocale } from '@/components/locale-provider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CodeArea, Pane, PaneGrid, PaneHeader } from '@/components/workspace-panes';
+import { CodeArea, Pane, PaneActions, PaneGrid, PaneHeader } from '@/components/workspace-panes';
 import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
@@ -24,7 +25,7 @@ export const ListUtilsWorkspace = ({ tool }: WorkspaceProps) => {
         </CardHeader>
         <CardContent className={styles.cardContent1}>
           <ListOptionsPanel options={list.options} update={list.update} />
-          <PaneGrid>
+          <PaneGrid tabs={[dictionary.input, dictionary.output]}>
             <Pane>
               <PaneHeader title={dictionary.input} />
               <CodeArea
@@ -36,7 +37,12 @@ export const ListUtilsWorkspace = ({ tool }: WorkspaceProps) => {
             <Pane variant="result">
               <PaneHeader
                 title={`${dictionary.output} (${list.lineCount})`}
-                actions={<CopyButton value={list.output} />}
+                actions={
+                  <PaneActions>
+                    <HandoffMenu from={tool.slug} kind="text" value={list.output} />
+                    <CopyButton value={list.output} />
+                  </PaneActions>
+                }
               />
               <CodeArea readOnly value={list.output} aria-label={dictionary.output} />
             </Pane>

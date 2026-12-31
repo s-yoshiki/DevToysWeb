@@ -37,43 +37,41 @@ when renaming a package.
 
 ## Where changes belong
 
-- Tool metadata, paths, categories, and localized names:
-  `apps/web/src/features/tools/domain/catalog.ts`
-- Pure text conversions and generators:
-  `apps/web/src/features/tools/domain/transformers.ts`
-- Other framework-free logic (parsers, formatters, encoders):
-  `apps/web/src/features/tools/domain/`
-- One flat folder per tool interface, colocating its component(s), hook, and any
-  constants (files named `*-workspace.tsx` / `use-*.ts`, not split into subfolders):
-  `apps/web/src/features/tools/workspaces/<workspace>/`; the `workspace` value on a
-  catalog entry is mapped to its component in
-  `apps/web/src/features/tools/workspaces/registry.ts`, and tools without one fall back
-  to `workspaces/converter/`
-- UI shared by several workspaces (shell, panes, copy button, search fields):
-  `apps/web/src/features/tools/components/`
-- Hooks shared by several workspaces: `apps/web/src/features/tools/hooks/`
-- Browser-side clients for `apps/api`: `apps/web/src/features/tools/api/`
+- Tool metadata, paths, groups, and localized names: `apps/web/src/libs/domain/catalog.ts`.
+  `category` is only the URL segment and must not change for a published tool; `group` decides
+  where the tool is listed (ADR 0012). Set `server: true` when input is sent to `apps/api`.
+- Usage guides shown on every tool page: `apps/web/src/libs/domain/tool-guides.ts`
+- Retired tool paths: `apps/web/src/libs/domain/legacy-paths.ts`, mirrored by hand in
+  `scripts/infra/functions/index-document-rewrite.js` (a test compares the two)
+- Framework-free logic shared by several tools: `apps/web/src/libs/domain/`
+- One folder per tool interface: `apps/web/src/features/<tool>/`, with `components/`, `hooks/`,
+  `functions/` (pure logic and its tests) and an `index.ts`. The `workspace` value on a catalog
+  entry is mapped to its component in `apps/web/src/workspaces/registry.ts`; tools without one
+  fall back to `features/converter/`
+- UI shared by several tools (shell, panes, copy button, send-to menu):
+  `apps/web/src/components/`
+- Browser-side clients for `apps/api`: `apps/web/src/libs/api/`
 - MSW handlers and fixtures for those clients: `apps/web/src/mocks/`
 - Shared UI primitives: `apps/web/src/components/ui/`
 - Cross-cutting components and hooks used by more than one feature
   (locale/theme providers, `useTranslate`): `apps/web/src/components/` and
   `apps/web/src/hooks/`
 - Japanese and English shared copy: `apps/web/src/i18n/dictionaries.ts`
-- Canonical URLs, `hreflang`, Open Graph, and JSON-LD:
-  `apps/web/src/features/seo/`; the sitemap and robots routes live in
-  `apps/web/src/app/sitemap.ts` and `apps/web/src/app/robots.ts`
+- Canonical URLs, `hreflang`, Open Graph, JSON-LD, sitemap and prerendered bodies:
+  `apps/web/src/features/seo/`
 - Server endpoints: `apps/api/src/`; keep the `/api` prefix because CloudFront routes it
 - AWS resources and routing: `scripts/infra/lib/devtoys-stack.ts`
 - GitHub Actions OIDC and deployment roles are managed centrally in
   `s-yoshiki/aws-terraform`; this repository only consumes their ARNs through
   GitHub Environment Variables.
 
-When adding a tool, update the catalog and both locales together. Reuse an existing
-workspace when possible; otherwise extend the `workspace` union, add a flat
-`workspaces/<workspace>/` folder (`<workspace>-workspace.tsx` plus `use-<workspace>.ts`),
-and register the component in `workspaces/registry.ts`. Keep state and derivation in the
-workspace's hook so its component stays declarative, and push framework-free logic down
-into `domain/`.
+When adding a tool, add its catalog entry, both locales and its usage guide together. Reuse an
+existing workspace when possible; otherwise extend the `workspace` union, add
+`features/<tool>/`, and register the component in `workspaces/registry.ts`. Keep state and
+derivation in the workspace's hook so its component stays declarative, and push framework-free
+logic down into `functions/`.
+Use `useShareableSetting` for settings a link may restore and `useHandoffInput` for input another
+tool can send. Input, keys and secrets must never reach a URL.
 Keep browser-only transformations in the web app. Put operations requiring network access,
 secret material, or server-side trust boundaries in the API.
 
@@ -85,7 +83,7 @@ secret material, or server-side trust boundaries in the API.
   and `404.html`. New routes must also be listed in `features/seo/domain/pages.ts`.
 - Routes use `trailingSlash: 'always'`; CloudFront redirects `/` to `/ja/`.
 - Imports within `apps/web` may use the `@/` alias.
-- Follow the existing Oxlint / Oxfmt style: two spaces, single quotes, no semicolons, 100 columns.
+- Follow the existing Oxlint / Oxfmt style: two spaces, single quotes, semicolons, 100 columns.
 - Style with CSS Modules (`*.module.css` next to the component) and the CSS variables in
   `apps/web/src/app/globals.css`; use the Base UI wrappers in `components/ui/` before adding
   dependencies or custom primitives. Tailwind is not used (ADR 0006).
@@ -101,10 +99,10 @@ hand-off when the scope warrants it.
 ```sh
 pnpm verify             # check and test in CI order
 pnpm typecheck          # all TypeScript packages
-pnpm lint               # Oxlint / Oxfmt lint
+pnpm lint               # Oxlint
 pnpm format:check       # formatting without modifying files
 pnpm test               # repository tests
-pnpm build              # production build and static export
+pnpm build              # production build and prerender
 ```
 
 Package-scoped equivalents are faster for focused work:
@@ -119,7 +117,7 @@ pnpm --filter @repo/infra synth:dev
 
 For UI changes, follow the `devtoys-interface-design` skill
 (`.agents/skills/devtoys-interface-design/`, intent in `.interface-design/system.md`, ADR 0009) and inspect both `/ja/` and `/en/`, plus a representative tool route at mobile
-and desktop widths. A successful typecheck alone does not validate the static export.
+and desktop widths. A successful typecheck alone does not validate the prerendered output.
 
 ## Mocking the API
 
@@ -148,7 +146,7 @@ pnpm --filter @repo/web dev:mock   # vite dev server with the service worker ena
 
 - Add or update focused tests for pure logic and API security boundaries.
 - Place API tests beside the source as `*.test.ts`; the package's `tsx` runner executes them.
-- Avoid broad formatting churn. Run `pnpm exec Oxlint / Oxfmt check --write <changed-files>` for
+- Avoid broad formatting churn. Run `pnpm exec oxfmt <changed-files>` for
   targeted fixes when useful.
 - Do not commit generated build output or local environment files.
 - Summarize changed behavior and list the validation commands actually run.

@@ -88,4 +88,19 @@
     line-height: var(--tw-leading, var(--text-xs--line-height));
     color: var(--destructive);
   }
+  .selectedItem {
+    background-color: var(--accent-subtle);
+  }
+  .selectButton {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    border-radius: var(--radius-sm);
+    text-align: left;
+  }
+  .selectName,
+  .selectSizes {
+    display: block;
+  }
 }

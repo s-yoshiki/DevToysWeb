@@ -301,48 +301,6 @@ export const toolGuides: Record<string, ToolGuide> = {
       ],
     },
   },
-  calculator: {
-    usage: {
-      ja: [
-        '数式をそのまま入力します（例: (1+2)*3）。',
-        'Enter で計算結果を確定します。',
-        '計算履歴から過去の結果を再利用できます。',
-      ],
-      en: [
-        'Type an expression as-is (e.g. (1+2)*3).',
-        'Press Enter to evaluate.',
-        'Reuse earlier results from the history.',
-      ],
-    },
-    notes: {
-      ja: ['浮動小数点演算のため、ごく小さな丸め誤差が出ることがあります。'],
-      en: ['Floating-point arithmetic can introduce tiny rounding errors.'],
-    },
-  },
-  'scientific-calculator': {
-    usage: {
-      ja: [
-        '角度の単位（度数法 / 弧度法）を選択します。',
-        '三角関数・対数・べき乗などの関数ボタンで式を組み立てます。',
-        'Enter で計算結果を確定します。',
-      ],
-      en: [
-        'Choose the angle mode (degrees or radians).',
-        'Build the expression with trig, log and power functions.',
-        'Press Enter to evaluate.',
-      ],
-    },
-    notes: {
-      ja: [
-        '角度の単位設定を取り違えると三角関数の結果が変わります。',
-        '定義域外の入力（負数の平方根など）は NaN になります。',
-      ],
-      en: [
-        'The wrong angle mode changes trigonometric results.',
-        'Out-of-domain inputs (e.g. square root of a negative) yield NaN.',
-      ],
-    },
-  },
   timer: {
     usage: {
       ja: [
@@ -548,13 +506,13 @@ export const toolGuides: Record<string, ToolGuide> = {
     },
     notes: {
       ja: [
-        '検証はブラウザ内で行われ、トークンや鍵が外部へ送信されることはありません。',
-        '本番の秘密鍵を共有端末で貼り付けないでください。',
+        '検証のため、トークンと鍵を DevToysWeb のサーバー API へ送信します。保存はしません。',
+        '本番のトークンや Secret、秘密鍵は入力しないでください。',
         'JWT のペイロードは暗号化されていないため、誰でも内容を読めます。',
       ],
       en: [
-        'Verification runs in the browser; tokens and keys are never sent anywhere.',
-        'Do not paste production secrets on a shared machine.',
+        'Tokens and keys are sent to the DevToysWeb server API for verification, and are not stored.',
+        'Do not enter production tokens, secrets or private keys.',
         'JWT payloads are not encrypted—anyone can read their contents.',
       ],
     },
@@ -1525,80 +1483,6 @@ export const toolGuides: Record<string, ToolGuide> = {
       ],
     },
   },
-  'image-convert': {
-    usage: {
-      ja: [
-        '画像ファイルを読み込みます。',
-        '出力形式（WebP / AVIF など）とサイズ・品質を設定します。',
-        '変換された画像をダウンロードします。',
-      ],
-      en: [
-        'Load an image file.',
-        'Set the output format (WebP/AVIF) plus size and quality.',
-        'Download the converted image.',
-      ],
-    },
-    notes: {
-      ja: [
-        '処理はブラウザ内で完結し、画像は外部へアップロードされません。',
-        '非可逆形式へ変換すると画質が劣化します。品質設定で調整してください。',
-        '大きな画像や AVIF への変換は時間がかかることがあります。',
-      ],
-      en: [
-        'Processing runs in the browser; images are never uploaded.',
-        'Lossy formats degrade quality—tune the quality setting.',
-        'Large images or AVIF conversion can take a while.',
-      ],
-    },
-  },
-  'image-format': {
-    usage: {
-      ja: [
-        '複数の画像ファイルをまとめて読み込みます。',
-        '出力形式（PNG / JPEG / WebP / AVIF）を選びます。',
-        '変換結果を個別またはまとめてダウンロードします。',
-      ],
-      en: [
-        'Load several image files at once.',
-        'Choose the output format (PNG/JPEG/WebP/AVIF).',
-        'Download the results individually or together.',
-      ],
-    },
-    notes: {
-      ja: [
-        '処理はブラウザ内で完結し、画像は外部へアップロードされません。',
-        'JPEG は透過をサポートしません。透過部分は背景色で塗りつぶされます。',
-      ],
-      en: [
-        'Processing runs in the browser; images are never uploaded.',
-        'JPEG has no transparency—transparent areas are filled with a background colour.',
-      ],
-    },
-  },
-  'image-compress': {
-    usage: {
-      ja: [
-        '圧縮したい画像を複数読み込みます。',
-        '品質や圧縮の強さを調整します。',
-        '元より軽くなった画像をダウンロードします。',
-      ],
-      en: [
-        'Load one or more images to compress.',
-        'Adjust the quality or compression strength.',
-        'Download the smaller images.',
-      ],
-    },
-    notes: {
-      ja: [
-        '処理はブラウザ内で完結し、画像は外部へアップロードされません。',
-        '形式は維持したまま軽量化します。過度な圧縮は画質低下を招きます。',
-      ],
-      en: [
-        'Processing runs in the browser; images are never uploaded.',
-        'It keeps the format while shrinking—over-compression hurts quality.',
-      ],
-    },
-  },
   'png-transparent': {
     usage: {
       ja: [
@@ -1671,40 +1555,6 @@ export const toolGuides: Record<string, ToolGuide> = {
         'Processing runs in the browser; images are never uploaded.',
         'Photos can embed location (e.g. your home)—consider stripping it before sharing.',
       ],
-    },
-  },
-  subnet: {
-    usage: {
-      ja: [
-        'IPv4 アドレスと CIDR プレフィックス（例: 192.168.1.0/24）を入力します。',
-        'ネットワークアドレス・ブロードキャスト・利用可能ホスト範囲を確認します。',
-      ],
-      en: [
-        'Enter an IPv4 address and CIDR prefix (e.g. 192.168.1.0/24).',
-        'Read the network, broadcast and usable host range.',
-      ],
-    },
-    notes: {
-      ja: ['/31 や /32 など特殊なプレフィックスでは利用可能ホスト数の扱いが異なります。'],
-      en: ['Special prefixes like /31 and /32 handle usable-host counts differently.'],
-    },
-  },
-  cidr: {
-    usage: {
-      ja: [
-        'IPv4 または IPv6 の CIDR を入力します。',
-        'アドレス範囲や総数を確認します。',
-        '包含判定やサブネット分割を行います。',
-      ],
-      en: [
-        'Enter an IPv4 or IPv6 CIDR.',
-        'Read the address range and count.',
-        'Test containment or split into subnets.',
-      ],
-    },
-    notes: {
-      ja: ['IPv6 は範囲が膨大になるため、総数は概算表示になることがあります。'],
-      en: ['IPv6 ranges are vast, so totals may be shown approximately.'],
     },
   },
   'url-parser': {
@@ -1826,28 +1676,6 @@ export const toolGuides: Record<string, ToolGuide> = {
       ],
     },
   },
-  'network-info': {
-    usage: {
-      ja: [
-        'ページを開くと、ブラウザが把握している接続情報が表示されます。',
-        '回線種別や実効速度などの値を確認します。',
-      ],
-      en: [
-        'Open the page to see the connection info the browser exposes.',
-        'Read values like connection type and effective speed.',
-      ],
-    },
-    notes: {
-      ja: [
-        '表示される情報はブラウザの推定値で、正確な回線速度とは限りません。',
-        '一部のブラウザではこの情報が提供されません。',
-      ],
-      en: [
-        'Values are browser estimates and may not reflect real link speed.',
-        'Some browsers do not expose this information.',
-      ],
-    },
-  },
   geolocation: {
     usage: {
       ja: [
@@ -1920,25 +1748,169 @@ export const toolGuides: Record<string, ToolGuide> = {
       ],
     },
   },
-  'device-info': {
+  calculator: {
     usage: {
       ja: [
-        'ページを開くと、ブラウザが把握するデバイス情報が一覧表示されます。',
-        '画面・バッテリー・CPU・ネットワークなどの項目を確認します。',
+        '「標準」か「関数」を選びます。',
+        '数式をそのまま入力します（例: (1+2)*3、sin(30)）。',
+        'Enter で確定し、履歴から過去の計算を再利用できます。',
       ],
       en: [
-        'Open the page to list the device details the browser exposes.',
-        'Review screen, battery, CPU and network entries.',
+        'Choose Basic or Scientific.',
+        'Type an expression as-is, such as (1+2)*3 or sin(30).',
+        'Press Enter to commit it, and reuse earlier results from the history.',
       ],
     },
     notes: {
       ja: [
-        '表示される情報はブラウザが公開する範囲に限られ、外部へは送信されません。',
-        'バッテリー情報など一部の項目は対応していないブラウザがあります。',
+        '角度の単位（度・ラジアン）で三角関数の結果が変わります。',
+        '浮動小数点演算のため、ごく小さな丸め誤差が出ることがあります。',
       ],
       en: [
-        'Only what the browser exposes is shown, and nothing is sent anywhere.',
-        'Some entries (e.g. battery) are unsupported in certain browsers.',
+        'The angle unit (degrees or radians) changes trigonometric results.',
+        'Floating-point arithmetic can introduce tiny rounding errors.',
+      ],
+    },
+  },
+  'image-convert': {
+    usage: {
+      ja: [
+        '画像ファイルを選びます（最大20枚、各15MBまで）。',
+        '出力形式・品質・最大幅を設定して変換します。',
+        '一覧から画像を選ぶと変換前後を見比べられます。結果は1枚ずつ保存します。',
+      ],
+      en: [
+        'Choose image files (up to 20, 15 MB each).',
+        'Set the output format, quality and maximum width, then convert.',
+        'Pick an image in the list to compare before and after, and save each result.',
+      ],
+    },
+    notes: {
+      ja: [
+        '処理はブラウザ内で完結し、画像は外部へアップロードされません。',
+        'JPEG は透過に対応しないため、透過部分は塗りつぶされます。',
+        'AVIF など、ブラウザによっては出力できない形式があります。',
+      ],
+      en: [
+        'Processing runs in the browser; images are never uploaded.',
+        'JPEG has no transparency, so transparent areas are filled in.',
+        'Some browsers cannot encode every format, AVIF in particular.',
+      ],
+    },
+  },
+  cidr: {
+    usage: {
+      ja: [
+        'IPv4 または IPv6 の CIDR を入力します（例: 192.168.1.0/24）。',
+        'マスク、ブロードキャスト、ホスト範囲、アドレス数を確認します。',
+        'IP アドレスの包含判定や、サブネットへの分割を行います。',
+      ],
+      en: [
+        'Enter an IPv4 or IPv6 CIDR, such as 192.168.1.0/24.',
+        'Read the mask, broadcast address, host range and address counts.',
+        'Test whether an address is inside, or split the network into subnets.',
+      ],
+    },
+    notes: {
+      ja: ['/31 は RFC 3021 に従い 2 ホスト、/32 は 1 ホストとして数えます。'],
+      en: ['Following RFC 3021, a /31 counts as 2 hosts and a /32 as 1.'],
+    },
+  },
+  'device-info': {
+    usage: {
+      ja: [
+        'ページを開くと、ブラウザが公開する端末と接続の情報が表示されます。',
+        '必要な値をコピーするか、すべてを JSON でコピーします。',
+      ],
+      en: [
+        'Open the page to list the device and connection details your browser exposes.',
+        'Copy a single value, or everything as JSON.',
+      ],
+    },
+    notes: {
+      ja: [
+        '情報は端末内で読み取るだけで、外部へは送信されません。',
+        '回線速度はブラウザの推定値です。回線やバッテリーの情報に対応しないブラウザもあります。',
+      ],
+      en: [
+        'Everything is read on your device and nothing is sent anywhere.',
+        'Connection speed is an estimate, and some browsers expose no connection or battery details.',
+      ],
+    },
+  },
+  'json-diff': {
+    usage: {
+      ja: [
+        '比較したい 2 つの JSON を貼り付けます。',
+        '追加・削除・変更された値がパス付きで一覧になります。',
+        '配列の並び順を無視して比較することもできます。',
+      ],
+      en: [
+        'Paste the two JSON documents to compare.',
+        'Added, removed and changed values are listed with their paths.',
+        'Optionally ignore the order of array items.',
+      ],
+    },
+    notes: {
+      ja: [
+        'キーの並び順の違いは差分になりません。',
+        '比較はブラウザ内で行われ、JSON は送信されません。',
+      ],
+      en: [
+        'Key order never counts as a difference.',
+        'The comparison runs in the browser; your JSON is not sent anywhere.',
+      ],
+    },
+  },
+  'jwt-generator': {
+    usage: {
+      ja: [
+        'ペイロードを JSON で入力します。',
+        'Secret とアルゴリズム（HS256 / HS384 / HS512）を指定します。',
+        '生成されたトークンをコピーします。',
+      ],
+      en: [
+        'Enter the payload as JSON.',
+        'Set the secret and algorithm (HS256, HS384 or HS512).',
+        'Copy the generated token.',
+      ],
+    },
+    notes: {
+      ja: [
+        '署名はブラウザ内で行われ、Secret は送信も保存もされません。',
+        '動作確認用です。本番の Secret は入力しないでください。',
+        'JWT のペイロードは暗号化されず、誰でも読めます。',
+      ],
+      en: [
+        'Signing runs in the browser; the secret is neither sent nor stored.',
+        'This is for testing. Do not enter production secrets.',
+        'JWT payloads are not encrypted, so anyone can read them.',
+      ],
+    },
+  },
+  certificate: {
+    usage: {
+      ja: [
+        'PEM 形式の証明書（-----BEGIN CERTIFICATE-----）を貼り付けます。',
+        '発行者、有効期限、SAN、フィンガープリントなどを確認します。',
+        '証明書チェーンをまとめて貼り付けることもできます。',
+      ],
+      en: [
+        'Paste a PEM certificate (-----BEGIN CERTIFICATE-----).',
+        'Check the issuer, validity, SANs, fingerprints and more.',
+        'You can also paste a whole certificate chain.',
+      ],
+    },
+    notes: {
+      ja: [
+        '解析はブラウザ内で行われ、証明書は送信されません。',
+        '署名やチェーンの正当性、失効状態は検証しません。',
+        '秘密鍵は貼り付けないでください。',
+      ],
+      en: [
+        'Decoding runs in the browser; certificates are not sent anywhere.',
+        'Signatures, chain trust and revocation are not verified.',
+        'Do not paste private keys.',
       ],
     },
   },

@@ -4,11 +4,18 @@ import { ToolDashboard } from '@/components/tool-dashboard';
 import { ToolWorkspace } from '@/components/tool-workspace';
 import { ContentPage } from '@/features/content/components/content-page';
 import type { ContentPageSlug } from '@/features/content/domain/page-slugs';
+import { GroupPage } from '@/features/navigation/components/group-page';
 import { NotFoundView } from '@/features/navigation/components/not-found-view';
 import { useHead, useNoindexHead } from '@/features/seo/components/use-head';
-import { contentPage, homePage, type PageEntry, toolPage } from '@/features/seo/domain/pages';
+import {
+  contentPage,
+  groupPage,
+  homePage,
+  type PageEntry,
+  toolPage,
+} from '@/features/seo/domain/pages';
 import { isLocale, type Locale } from '@/i18n/dictionaries';
-import { findToolByPath } from '@/libs/domain/catalog';
+import { findToolByPath, isToolGroup } from '@/libs/domain/catalog';
 
 const useLocaleParam = (): Locale => {
   const { locale } = useParams({ strict: false });
@@ -27,6 +34,18 @@ export const HomePage = () => {
     <>
       <Head page={homePage(locale)} />
       <ToolDashboard />
+    </>
+  );
+};
+
+export const GroupRoute = () => {
+  const locale = useLocaleParam();
+  const { group } = useParams({ strict: false });
+  if (!group || !isToolGroup(group)) throw notFound();
+  return (
+    <>
+      <Head page={groupPage(locale, group)} />
+      <GroupPage group={group} />
     </>
   );
 };

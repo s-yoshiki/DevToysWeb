@@ -1,10 +1,11 @@
 import { CodeEditor } from '@/components/code-editor';
 import { languageForFormat } from '@/components/code-editor-language';
 import { CopyButton } from '@/components/copy-button';
+import { HandoffMenu } from '@/components/handoff-menu';
 import { useLocale } from '@/components/locale-provider';
 import { SegmentedControl } from '@/components/segmented-control';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Pane, PaneGrid, PaneHeader } from '@/components/workspace-panes';
+import { Pane, PaneActions, PaneGrid, PaneHeader } from '@/components/workspace-panes';
 import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import { type EscapeTarget, escapeTargets } from '@/libs/domain/text-tools';
@@ -55,7 +56,7 @@ export const StringEscapeWorkspace = ({ tool }: WorkspaceProps) => {
             />
           </div>
           {escaper.error && <p className={styles.p1}>{escaper.error}</p>}
-          <PaneGrid>
+          <PaneGrid tabs={[dictionary.input, dictionary.output]}>
             <Pane>
               <PaneHeader title={dictionary.input} />
               <CodeEditor
@@ -68,7 +69,12 @@ export const StringEscapeWorkspace = ({ tool }: WorkspaceProps) => {
             <Pane variant="result">
               <PaneHeader
                 title={dictionary.output}
-                actions={<CopyButton value={escaper.output} />}
+                actions={
+                  <PaneActions>
+                    <HandoffMenu from={tool.slug} kind="text" value={escaper.output} />
+                    <CopyButton value={escaper.output} />
+                  </PaneActions>
+                }
               />
               <CodeEditor
                 readOnly

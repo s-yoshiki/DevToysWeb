@@ -1,5 +1,5 @@
 /**
- * Key layouts for both calculators. Labels carry the printed glyph while
+ * Key layouts for both calculator modes. Labels carry the printed glyph while
  * `insert` carries the text appended to the expression, which the evaluator
  * normalises back (`×` → `*`, `√` → `sqrt(`).
  */

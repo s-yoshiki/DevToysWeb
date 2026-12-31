@@ -20,6 +20,10 @@ export type CidrResult = {
   totalAddresses: string;
   usableHosts: string;
   addressType: string;
+  /** Classful category of the entered address; IPv4 only. */
+  addressClass: string | null;
+  /** Dotted binary netmask; IPv4 only. */
+  maskBinary: string | null;
 };
 
 const V4_BITS = 32;
@@ -50,6 +54,21 @@ const formatIpv4 = (value: bigint): string => {
   const octets: number[] = [];
   for (let i = 3; i >= 0; i--) octets.push(Number((value >> BigInt(i * 8)) & 0xffn));
   return octets.join('.');
+};
+
+const formatIpv4Binary = (value: bigint): string =>
+  formatIpv4(value)
+    .split('.')
+    .map((octet) => Number(octet).toString(2).padStart(8, '0'))
+    .join('.');
+
+const ipv4Class = (address: bigint): string => {
+  const first = Number(address >> 24n);
+  if (first < 128) return 'A';
+  if (first < 192) return 'B';
+  if (first < 224) return 'C';
+  if (first < 240) return 'D (multicast)';
+  return 'E (reserved)';
 };
 
 // ---- IPv6 ----
@@ -174,7 +193,8 @@ export const computeCidr = (parsed: ParsedCidr): CidrResult => {
 
   if (version === 4) {
     const hasHosts = prefix <= 30;
-    const usable = prefix >= 31 ? 0n : total - 2n;
+    // RFC 3021: both addresses of a /31 are usable; a /32 is the single host itself.
+    const usable = hasHosts ? total - 2n : total;
     return {
       version,
       prefix,
@@ -188,6 +208,8 @@ export const computeCidr = (parsed: ParsedCidr): CidrResult => {
       totalAddresses: total.toLocaleString('en-US'),
       usableHosts: usable.toLocaleString('en-US'),
       addressType: ipv4Type(network),
+      addressClass: ipv4Class(address),
+      maskBinary: formatIpv4Binary(mask),
     };
   }
 
@@ -204,6 +226,8 @@ export const computeCidr = (parsed: ParsedCidr): CidrResult => {
     totalAddresses: total.toLocaleString('en-US'),
     usableHosts: total.toLocaleString('en-US'),
     addressType: ipv6Type(network),
+    addressClass: null,
+    maskBinary: null,
   };
 };
 

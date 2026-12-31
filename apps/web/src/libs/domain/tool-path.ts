@@ -1,8 +1,10 @@
 import type { Locale } from '@/i18n/dictionaries';
-import type { ToolDefinition } from './catalog';
+import type { ToolDefinition, ToolGroup } from './catalog';
 
 export const getToolPath = (locale: Locale, tool: ToolDefinition) =>
   `/${locale}/${tool.category}/${tool.pathSlug}/`;
+
+export const getGroupPath = (locale: Locale, group: ToolGroup) => `/${locale}/categories/${group}/`;
 
 /**
  * Compares two route paths ignoring a trailing slash.
