@@ -1,11 +1,56 @@
-import { Expand, Maximize2, Minimize2, RotateCcw, Shrink } from 'lucide-react';
+import { Check, Expand, Link2, Maximize2, Minimize2, RotateCcw, Shrink, Star } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
 import { Button } from '@/components/ui/button';
 import { WorkspaceGuide } from '@/components/workspace-guide';
+import { useCopy } from '@/hooks/use-copy';
 import { useFullscreen } from '@/hooks/use-fullscreen';
+import { toggleFavorite, useFavoriteTools } from '@/hooks/use-saved-tools';
+import { useSettingsQuery } from '@/hooks/use-shareable-setting';
 import type { ToolDefinition } from '@/libs/domain/catalog';
+import { getGroupPath } from '@/libs/domain/tool-path';
+import { Link } from '@/libs/navigation';
 import { cn } from '@/libs/utils';
 import styles from './workspace-shell.module.css';
+
+const FavoriteButton = ({ slug }: { slug: string }) => {
+  const { dictionary } = useLocale();
+  const favorite = useFavoriteTools().some((tool) => tool.slug === slug);
+  const label = favorite ? dictionary.removeFavorite : dictionary.addFavorite;
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className={styles.button1}
+      onClick={() => toggleFavorite(slug)}
+      aria-pressed={favorite}
+      aria-label={label}
+      title={label}
+    >
+      <Star className={cn(styles.minimize21, favorite && styles.favorite)} />
+    </Button>
+  );
+};
+
+/** Shown only once a setting differs from its default; otherwise the page URL is enough. */
+const ShareSettingsButton = () => {
+  const { dictionary } = useLocale();
+  const query = useSettingsQuery();
+  const { copied, copy } = useCopy();
+  if (!query) return null;
+  const label = copied ? dictionary.shared : dictionary.shareSettings;
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className={styles.button1}
+      onClick={() => void copy(`${window.location.origin}${window.location.pathname}?${query}`)}
+      aria-label={label}
+      title={label}
+    >
+      {copied ? <Check className={styles.minimize21} /> : <Link2 className={styles.minimize21} />}
+    </Button>
+  );
+};
 
 /**
  * Page frame shared by every workspace: an editor-style tab for the tool's
@@ -17,7 +62,8 @@ export const WorkspaceShell = ({
   children,
 }: {
   tool: ToolDefinition;
-  onClear: () => void;
+  /** Omit for read-only tools, which have nothing to clear. */
+  onClear?: () => void;
   children: React.ReactNode;
 }) => {
   const { locale, dictionary } = useLocale();
@@ -40,12 +86,16 @@ export const WorkspaceShell = ({
           </div>
           {!maximized && (
             <p className={styles.p1}>
-              <span className={styles.span1}>{dictionary.categories[tool.category]}</span>
+              <Link href={getGroupPath(locale, tool.group)} className={styles.span1}>
+                {dictionary.groups[tool.group].title}
+              </Link>
               {tool.description[locale]}
             </p>
           )}
         </div>
         <div className={styles.div6}>
+          <FavoriteButton slug={tool.slug} />
+          <ShareSettingsButton />
           <Button
             variant="ghost"
             size="icon"
@@ -64,7 +114,7 @@ export const WorkspaceShell = ({
           <Button
             variant="ghost"
             size="icon"
-            className={styles.button1}
+            className={cn(styles.button1, styles.wideOnly)}
             onClick={toggleBrowserFullscreen}
             aria-pressed={browserFullscreen}
             aria-label={fullscreenLabel}
@@ -76,10 +126,18 @@ export const WorkspaceShell = ({
               <Expand className={styles.minimize21} />
             )}
           </Button>
-          <Button variant="ghost" size="sm" onClick={onClear} className={styles.button2}>
-            <RotateCcw className={styles.minimize21} />
-            {dictionary.clear}
-          </Button>
+          {onClear && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onClear}
+              aria-label={dictionary.clear}
+              className={styles.button2}
+            >
+              <RotateCcw className={styles.minimize21} />
+              <span className={styles.wideOnly}>{dictionary.clear}</span>
+            </Button>
+          )}
         </div>
       </header>
       {children}

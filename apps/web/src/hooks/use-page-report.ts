@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
 import { inspectPage, type SiteReport } from '@/libs/api/diagnostics-client';
 
 /**
  * Fetches one page report from `/api/diagnose`. The OGP and SEO checkers read
  * different parts of the same response, so they share the request plumbing.
  */
-export const usePageReport = (fallbackMessage: string) => {
-  const [url, setUrl] = useState('https://example.com');
+export const usePageReport = (slug: string, fallbackMessage: string) => {
+  const [url, setUrl] = useHandoffInput(slug, 'https://example.com');
   const [report, setReport] = useState<SiteReport | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);

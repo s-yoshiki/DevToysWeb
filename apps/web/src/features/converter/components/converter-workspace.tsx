@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Card, CardContent } from '@/components/ui/card';
 import { StatusBar, StatusItem } from '@/components/status-bar';
-import { ErrorBanner } from '@/components/workspace-panes';
+import { ErrorBanner, PaneGrid } from '@/components/workspace-panes';
 import { WorkspaceShell } from '@/components/workspace-shell';
 import { useTranslate } from '@/hooks/use-translate';
 import type { WorkspaceProps } from '@/workspaces/types';
@@ -17,7 +17,7 @@ import styles from './converter-workspace.module.css';
  * shared by every catalog entry without a bespoke interface.
  */
 export const ConverterWorkspace = ({ tool }: WorkspaceProps) => {
-  const { locale } = useLocale();
+  const { locale, dictionary } = useLocale();
   const t = useTranslate();
   const converter = useConverter(tool);
   const [cursor, setCursor] = useState({ line: 1, column: 1 });
@@ -36,15 +36,16 @@ export const ConverterWorkspace = ({ tool }: WorkspaceProps) => {
               message={converter.error}
             />
           )}
-          <div className={`${styles.div1} ${converter.isGenerator ? '' : styles.div2}`}>
-            {!converter.isGenerator && (
+          {converter.isGenerator ? (
+            <div className={styles.div1}>
+              <OutputPane converter={converter} label={tool.title[locale]} slug={tool.slug} />
+            </div>
+          ) : (
+            <PaneGrid tabs={[dictionary.input, dictionary.output]} className={styles.panes}>
               <InputPane converter={converter} onCursorChange={setCursor} />
-            )}
-            <OutputPane
-              converter={converter}
-              label={converter.isGenerator ? tool.title[locale] : converter.outputFormat}
-            />
-          </div>
+              <OutputPane converter={converter} label={converter.outputFormat} slug={tool.slug} />
+            </PaneGrid>
+          )}
         </CardContent>
         <StatusBar
           tone={converter.error ? 'error' : 'default'}

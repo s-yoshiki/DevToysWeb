@@ -1,131 +1,93 @@
 @layer utilities {
-  .card1 {
+  .card {
     overflow: hidden;
-    border-color: var(--border);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--border) 70%, transparent);
-    }
-    --tw-shadow:
-      0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
-      0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow:
-      var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
-      var(--tw-ring-shadow), var(--tw-shadow);
-    --tw-shadow-color: var(--foreground);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-shadow-color: color-mix(
-        in oklab,
-        color-mix(in oklab, var(--foreground) 3%, transparent) var(--tw-shadow-alpha),
-        transparent
-      );
-    }
+    border: 1px solid var(--border);
   }
-  .cardHeader1 {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-    background-color: var(--muted);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--muted) 30%, transparent);
-    }
-    padding-block: calc(var(--spacing) * 4);
+  .header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    border-bottom: 1px solid var(--border);
+    background-color: var(--surface-subtle);
+    padding-block: var(--space-3);
   }
-  .cardTitle1 {
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-    --tw-font-weight: var(--font-weight-medium);
-    font-weight: var(--font-weight-medium);
+  .title {
+    font-size: var(--font-size-md);
+    font-weight: 500;
   }
-  .cardContent1 {
-    padding: 0px;
+  .badge {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
   }
-  .div1 {
+  .content {
+    padding: 0;
+  }
+  .settings {
     display: grid;
-    gap: calc(var(--spacing) * 5);
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-    background-color: var(--muted);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--muted) 20%, transparent);
-    }
-    padding: calc(var(--spacing) * 5);
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-4);
+  }
+  .field,
+  .wideField {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--space-2);
   }
   @media (width >= 40rem) {
-    .div1 {
+    .settings {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-  }
-  @media (width >= 64rem) {
-    .div1 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .wideField {
+      grid-column: span 2;
     }
   }
-  :where(.div2 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  .note {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
   }
-  @media (width >= 40rem) {
-    .div2 {
-      grid-column: span 2 / span 2;
-    }
-  }
-  :where(.div3 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
-  }
-  .div4 {
+  .widthControls {
     display: flex;
-    align-items: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
   }
-  .p1 {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-    border-color: var(--destructive);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--destructive) 30%, transparent);
-    }
-    background-color: var(--destructive);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
-    }
-    padding-inline: calc(var(--spacing) * 5);
-    padding-block: calc(var(--spacing) * 3);
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-    color: var(--destructive);
+  .widthInput {
+    width: 7rem;
   }
-  .paneGrid1 {
-    min-height: 340px;
+  .convertButton {
+    align-self: flex-start;
   }
-  .badge1 {
-    font-family:
-      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-    font-size: 11px;
+  .previews {
+    border-top: 1px solid var(--border);
   }
-  .div5 {
+  .resultActions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .icon {
+    width: var(--space-4);
+    height: var(--space-4);
+  }
+  .stage {
     display: flex;
     flex: 1;
     align-items: center;
     justify-content: center;
-    padding: calc(var(--spacing) * 6);
+    padding: var(--space-4);
   }
-  .img1 {
-    max-height: calc(var(--spacing) * 72);
+  .image {
     max-width: 100%;
+    max-height: 28rem;
+    object-fit: contain;
   }
-  .p2 {
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-    color: var(--muted-foreground);
-  }
-  .div6 {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--spacing) * 2);
-  }
-  .download1 {
-    width: calc(var(--spacing) * 4);
-    height: calc(var(--spacing) * 4);
+  .placeholder {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
   }
 }

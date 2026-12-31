@@ -1,10 +1,22 @@
-import { useMemo, useState } from 'react';
-import { type EscapeTarget, escapeString, unescapeString } from '@/libs/domain/text-tools';
+import { useMemo } from 'react';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
+import { useShareableSetting } from '@/hooks/use-shareable-setting';
+import {
+  type EscapeTarget,
+  escapeTargets,
+  escapeString,
+  unescapeString,
+} from '@/libs/domain/text-tools';
 
 export const useStringEscape = () => {
-  const [target, setTarget] = useState<EscapeTarget>('json');
-  const [reverse, setReverse] = useState(false);
-  const [input, setInput] = useState('He said "hello"\tand left.\nPath: C:\\tmp');
+  const [target, setTarget] = useShareableSetting<EscapeTarget>('target', 'json', (value) =>
+    escapeTargets.includes(value),
+  );
+  const [reverse, setReverse] = useShareableSetting<boolean>('reverse', false, () => true);
+  const [input, setInput] = useHandoffInput(
+    'string-escape',
+    'He said "hello"\tand left.\nPath: C:\\tmp',
+  );
 
   const result = useMemo(() => {
     if (!input) return { output: '', error: '' };

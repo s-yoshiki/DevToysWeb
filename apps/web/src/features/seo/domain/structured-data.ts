@@ -1,7 +1,7 @@
 import type { ContentPageSlug } from '@/features/content/domain/page-slugs';
 import { getDictionary, type Locale } from '@/i18n/dictionaries';
-import { type ToolDefinition, tools } from '@/libs/domain/catalog';
-import { getToolPath } from '@/libs/domain/tool-path';
+import { type ToolDefinition, type ToolGroup, tools, toolsByGroup } from '@/libs/domain/catalog';
+import { getGroupPath, getToolPath } from '@/libs/domain/tool-path';
 import { toolDescription } from './metadata';
 import { absoluteUrl, siteName, siteUrl } from './site';
 
@@ -29,18 +29,24 @@ export const websiteJsonLd = (locale: Locale) => {
   };
 };
 
-export const toolListJsonLd = (locale: Locale) => ({
+const itemList = (name: string, entries: ToolDefinition[], locale: Locale) => ({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: getDictionary(locale).allTools,
-  numberOfItems: tools.length,
-  itemListElement: tools.map((tool, index) => ({
+  name,
+  numberOfItems: entries.length,
+  itemListElement: entries.map((tool, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: tool.title[locale],
     url: `${siteUrl}${getToolPath(locale, tool)}`,
   })),
 });
+
+export const toolListJsonLd = (locale: Locale) =>
+  itemList(getDictionary(locale).allTools, tools, locale);
+
+export const groupJsonLd = (group: ToolGroup, locale: Locale) =>
+  itemList(getDictionary(locale).groups[group].title, toolsByGroup(group), locale);
 
 export const toolJsonLd = (tool: ToolDefinition, locale: Locale) => ({
   '@context': 'https://schema.org',
@@ -67,18 +73,24 @@ export const contentPageJsonLd = (slug: ContentPageSlug, locale: Locale) => {
   };
 };
 
-// Categories have no route of their own, so the trail stays home → tool rather
-// than emitting a breadcrumb entry without a resolvable `item`.
-export const breadcrumbJsonLd = (tool: ToolDefinition, locale: Locale) => ({
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: siteName, item: absoluteUrl(locale) },
+/** Home → group, and → tool when one is given. */
+export const breadcrumbJsonLd = (group: ToolGroup, locale: Locale, tool?: ToolDefinition) => {
+  const trail = [
+    { name: siteName, item: absoluteUrl(locale) },
     {
-      '@type': 'ListItem',
-      position: 2,
-      name: tool.title[locale],
-      item: `${siteUrl}${getToolPath(locale, tool)}`,
+      name: getDictionary(locale).groups[group].title,
+      item: `${siteUrl}${getGroupPath(locale, group)}`,
     },
-  ],
-});
+    ...(tool ? [{ name: tool.title[locale], item: `${siteUrl}${getToolPath(locale, tool)}` }] : []),
+  ];
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      ...entry,
+    })),
+  };
+};

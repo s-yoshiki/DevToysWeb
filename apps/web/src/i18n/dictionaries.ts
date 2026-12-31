@@ -1,4 +1,5 @@
 import type { ContentPageLinkKey, ContentPageSlug } from '@/features/content/domain/page-slugs';
+import type { ToolGroup } from '@/libs/domain/catalog';
 
 export const locales = ['ja', 'en'] as const;
 export type Locale = (typeof locales)[number];
@@ -17,6 +18,8 @@ type ContentPageCopy = {
   action?: { label: string; href: string };
 };
 
+type GroupCopy = { title: string; description: string };
+
 const dictionaries = {
   ja: {
     appName: 'DevToysWeb',
@@ -26,10 +29,7 @@ const dictionaries = {
       'DevToysWebは、JSON整形やデータ変換など、毎日の開発に使える無料のオンラインツールをブラウザにまとめています。インストールは不要です。',
     allTools: 'すべてのツール',
     popularTools: 'よく使うツール',
-    browseByCategory: 'カテゴリから探す',
-    toolCount: '個のWebツールがすぐに使えます',
     noToolsFound: '該当するツールが見つかりませんでした',
-    resetFilters: '絞り込みを解除',
     search: 'ツールを検索',
     input: '入力',
     output: '出力',
@@ -44,8 +44,14 @@ const dictionaries = {
     commandPalettePlaceholder: 'ツール名やキーワードで検索…',
     recentTools: '最近使ったツール',
     relatedTools: '関連ツール',
-    sample: 'サンプル',
-    share: '共有リンク',
+    switchPane: '表示するペイン',
+    favoriteTools: 'お気に入り',
+    addFavorite: 'お気に入りに追加',
+    removeFavorite: 'お気に入りから外す',
+    sendTo: '次のツールへ',
+    shareSettings: '設定のリンクをコピー（入力内容は含みません）',
+    otherGroups: 'ほかのカテゴリ',
+    searchResults: '検索結果',
     shared: 'リンクをコピーしました',
     collapseSidebar: 'サイドバーを折りたたむ',
     expandSidebar: 'サイドバーを開く',
@@ -65,7 +71,6 @@ const dictionaries = {
     mainNavigation: 'ツールナビゲーション',
     openMenu: 'メニューを開く',
     toolsFound: '個のツールが見つかりました',
-    filterByCategory: 'カテゴリで絞り込む',
     clearSearch: '検索をクリア',
     switchLanguage: '言語を切り替え',
     switchToLight: 'ライトモードに切り替え',
@@ -122,7 +127,7 @@ const dictionaries = {
           {
             heading: '基本の3ステップ',
             items: [
-              'トップページまたは検索から、目的に合うツールを選びます。カテゴリで絞り込むこともできます。',
+              'トップページまたは検索から、目的に合うツールを選びます。カテゴリごとのページから探すこともできます。',
               '入力欄に値を貼り付けるか入力します。サンプルボタンがあるツールでは、まずサンプルで動作を確認できます。',
               '結果を確認し、コピー・共有など必要な操作を行います。多くのツールは入力するとすぐに結果を更新します。',
             ],
@@ -132,7 +137,9 @@ const dictionaries = {
             items: [
               'ヘッダーの検索欄、またはキーボードショートカットからコマンドパレットを開く',
               'よく使うツールを最近使ったツールからすばやく開く',
-              '共有リンクで、入力内容を含まないツールのURLをチームに共有する',
+              'よく使うツールをお気に入りに登録し、ホームとサイドバーから開く',
+              '出力を「次のツールへ」で別のツールの入力に渡す',
+              '設定のリンクで、入力内容を含めずにツールの設定をチームに共有する',
               'テーマ切替と言語切替を、自分の作業環境に合わせて使う',
             ],
           },
@@ -320,20 +327,40 @@ const dictionaries = {
         ],
       },
     } satisfies Record<ContentPageSlug, ContentPageCopy>,
-    categories: {
-      search: 'カスタム検索',
-      converters: '変換',
-      calculators: '計算',
-      time: '時間',
-      encoders: 'エンコード',
-      formatters: '整形',
-      generators: '生成',
-      testers: 'テスト',
-      text: 'テキスト',
-      images: '画像',
-      network: 'ネットワーク',
-      device: 'デバイス',
-    },
+    groups: {
+      data: {
+        title: 'データ変換・整形',
+        description: 'JSON・YAML・XML・CSV・SQLなどの整形、相互変換、比較、抽出',
+      },
+      encoding: {
+        title: 'エンコード・セキュリティ',
+        description: 'Base64・URL・JWT・ハッシュ・証明書など、符号化と署名まわりの確認',
+      },
+      text: {
+        title: 'テキスト',
+        description: '差分、文字数、文字化け、リスト整形、Markdown・Mermaidのプレビュー',
+      },
+      development: {
+        title: '開発・テスト',
+        description: '正規表現、セレクタ、glob、Cron式、cURL、JS・TSの実行',
+      },
+      web: {
+        title: 'Web・ネットワーク',
+        description: 'DNS・TLS・OGP・SEOの診断、CIDR計算、HTTPステータス、端末情報',
+      },
+      media: {
+        title: '画像・カメラ',
+        description: '画像の変換・圧縮・透過、EXIFの削除、配色、カメラとQR読取',
+      },
+      'time-math': {
+        title: '日時・計算',
+        description: '日時・タイムゾーンの変換、タイマー、電卓、基数・単位の変換',
+      },
+      generate: {
+        title: '生成・検索',
+        description: 'UUID・テストデータ・QRコード・絵文字の生成と、高度な検索クエリの作成',
+      },
+    } satisfies Record<ToolGroup, GroupCopy>,
   },
   en: {
     appName: 'DevToysWeb',
@@ -343,10 +370,7 @@ const dictionaries = {
       'DevToysWeb brings together free online developer tools for everyday tasks like formatting JSON and converting data. Use them in your browser without an installation.',
     allTools: 'All tools',
     popularTools: 'Popular tools',
-    browseByCategory: 'Browse by category',
-    toolCount: 'web tools ready to use',
     noToolsFound: 'No matching tools found',
-    resetFilters: 'Reset filters',
     search: 'Search tools',
     input: 'Input',
     output: 'Output',
@@ -361,8 +385,14 @@ const dictionaries = {
     commandPalettePlaceholder: 'Search tools by name or keyword…',
     recentTools: 'Recently used',
     relatedTools: 'Related tools',
-    sample: 'Sample',
-    share: 'Share link',
+    switchPane: 'Visible pane',
+    favoriteTools: 'Favorites',
+    addFavorite: 'Add to favorites',
+    removeFavorite: 'Remove from favorites',
+    sendTo: 'Send to',
+    shareSettings: 'Copy a link to these settings (your input is not included)',
+    otherGroups: 'Other categories',
+    searchResults: 'Search results',
     shared: 'Link copied',
     collapseSidebar: 'Collapse sidebar',
     expandSidebar: 'Expand sidebar',
@@ -382,7 +412,6 @@ const dictionaries = {
     mainNavigation: 'Tool navigation',
     openMenu: 'Open menu',
     toolsFound: 'tools found',
-    filterByCategory: 'Filter by category',
     clearSearch: 'Clear search',
     switchLanguage: 'Switch language',
     switchToLight: 'Switch to light mode',
@@ -439,7 +468,7 @@ const dictionaries = {
           {
             heading: 'Three basic steps',
             items: [
-              'Choose a tool from the home page or search. You can also narrow the list by category.',
+              'Choose a tool from the home page or search. You can also browse the page for each category.',
               'Paste or enter a value in the input area. Tools with a sample button let you try an example first.',
               'Review the result, then copy or share it as needed. Most tools update as you type.',
             ],
@@ -449,7 +478,9 @@ const dictionaries = {
             items: [
               'Open the command palette from the header search field or its keyboard shortcut',
               'Return to frequently used tools from the recently used section',
-              'Share a tool URL with your team without including the input value',
+              'Mark tools as favorites to keep them on the home page and in the sidebar',
+              'Use “Send to” to pass a result straight into another tool',
+              'Share a link to a tool with its settings, without including your input',
               'Switch the theme and language to match your working environment',
             ],
           },
@@ -638,20 +669,40 @@ const dictionaries = {
         ],
       },
     } satisfies Record<ContentPageSlug, ContentPageCopy>,
-    categories: {
-      search: 'Custom Search',
-      converters: 'Converters',
-      calculators: 'Calculators',
-      time: 'Time',
-      encoders: 'Encode & decode',
-      formatters: 'Formatters',
-      generators: 'Generators',
-      testers: 'Testers',
-      text: 'Text',
-      images: 'Images',
-      network: 'Network',
-      device: 'Device',
-    },
+    groups: {
+      data: {
+        title: 'Data & formatting',
+        description: 'Format, convert, compare and query JSON, YAML, XML, CSV, SQL and more',
+      },
+      encoding: {
+        title: 'Encoding & security',
+        description: 'Encode, sign and inspect Base64, URLs, JWTs, hashes and certificates',
+      },
+      text: {
+        title: 'Text',
+        description: 'Diff, count, repair and reshape text, and preview Markdown and Mermaid',
+      },
+      development: {
+        title: 'Development & testing',
+        description: 'Regular expressions, selectors, globs, cron, cURL and running JS or TS',
+      },
+      web: {
+        title: 'Web & network',
+        description: 'DNS, TLS, OGP and SEO checks, CIDR maths, HTTP status codes and device info',
+      },
+      media: {
+        title: 'Images & camera',
+        description: 'Convert, compress and clean up images, pick colours, and use the camera',
+      },
+      'time-math': {
+        title: 'Time & math',
+        description: 'Dates, time zones, timers, calculators, number bases and units',
+      },
+      generate: {
+        title: 'Generate & search',
+        description: 'UUIDs, test data, QR codes and emoji, plus advanced search query builders',
+      },
+    } satisfies Record<ToolGroup, GroupCopy>,
   },
 } as const;
 

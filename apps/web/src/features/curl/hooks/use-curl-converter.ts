@@ -1,12 +1,20 @@
 import { useMemo, useState } from 'react';
-import { type CurlTarget, curlToCode, parseCurl } from '@/features/curl/functions/curl';
+import { useShareableSetting } from '@/hooks/use-shareable-setting';
+import {
+  type CurlTarget,
+  curlTargets,
+  curlToCode,
+  parseCurl,
+} from '@/features/curl/functions/curl';
 
 const sample =
   "curl -X POST 'https://api.example.com/users' -H 'Content-Type: application/json' -H 'Authorization: Bearer token' -d '{\"name\":\"DevToys\"}'";
 
 export const useCurlConverter = () => {
   const [input, setInput] = useState(sample);
-  const [target, setTarget] = useState<CurlTarget>('javascript');
+  const [target, setTarget] = useShareableSetting<CurlTarget>('target', 'javascript', (value) =>
+    curlTargets.includes(value),
+  );
 
   const result = useMemo(() => {
     try {

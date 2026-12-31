@@ -28,7 +28,7 @@ export const CurlWorkspace = ({ tool }: WorkspaceProps) => {
         />
         <Card className={styles.card1}>
           <CardContent className={styles.cardContent1}>
-            <PaneGrid className={styles.paneGrid1}>
+            <PaneGrid tabs={['cURL', curl.target]} className={styles.paneGrid1}>
               <Pane>
                 <PaneHeader title="cURL" />
                 <CodeEditor

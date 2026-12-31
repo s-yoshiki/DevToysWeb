@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-export type BatchConversion = { blob: Blob; name: string };
+export type BatchConversion = { blob: Blob; name: string; width?: number; height?: number };
 
 export type BatchItem = {
   id: string;
   file: File;
   status: 'pending' | 'working' | 'done' | 'error';
-  result?: { url: string; size: number; name: string };
+  result?: { url: string; size: number; name: string; width?: number; height?: number };
   error?: string;
 };
 
@@ -22,8 +22,11 @@ export const useImageBatch = (validate?: (file: File) => string) => {
   const [rejected, setRejected] = useState<{ name: string; reason: string }[]>([]);
   const [busy, setBusy] = useState(false);
   const urls = useRef<string[]>([]);
+  // Bumped whenever the list is discarded, so a run still in flight can stop.
+  const generation = useRef(0);
 
   const releaseUrls = useCallback(() => {
+    generation.current += 1;
     for (const url of urls.current) URL.revokeObjectURL(url);
     urls.current = [];
   }, []);
@@ -59,14 +62,21 @@ export const useImageBatch = (validate?: (file: File) => string) => {
   // stutter, and per-file progress is more useful here than raw throughput.
   const run = async (convert: (file: File) => Promise<BatchConversion>) => {
     setBusy(true);
+    const current = generation.current;
     for (const item of items) {
+      if (generation.current !== current) break;
       update(item.id, { status: 'working', error: undefined, result: undefined });
       try {
-        const { blob, name } = await convert(item.file);
+        const { blob, name, width, height } = await convert(item.file);
+        if (generation.current !== current) break;
         const url = URL.createObjectURL(blob);
         urls.current.push(url);
-        update(item.id, { status: 'done', result: { url, size: blob.size, name } });
+        update(item.id, {
+          status: 'done',
+          result: { url, size: blob.size, name, width, height },
+        });
       } catch (reason) {
+        if (generation.current !== current) break;
         update(item.id, {
           status: 'error',
           error: reason instanceof Error ? reason.message : 'Conversion failed',

@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
+import { useShareableSetting } from '@/hooks/use-shareable-setting';
 import { generate, transform } from '@/features/converter/transformers';
 import type { ToolDefinition } from '@/libs/domain/catalog';
 import { formatNames, reversibleSlugs, sampleInputs } from '../functions/constants';
 
 export type ConverterOptions = { count: number; length: number };
 
-const defaultOptions: ConverterOptions = { count: 5, length: 20 };
+const inRange = (value: number, min: number, max: number) =>
+  Number.isInteger(value) && value >= min && value <= max;
 
 /** `hash` is catalogued as a generator but behaves like a one-way conversion. */
 const isGeneratorTool = (tool: ToolDefinition) => tool.mode === 'generate' && tool.slug !== 'hash';
@@ -19,25 +22,36 @@ export const useConverter = (tool: ToolDefinition) => {
   const { dictionary } = useLocale();
   const isGenerator = isGeneratorTool(tool);
 
-  const [input, setInput] = useState(sampleInputs[tool.slug] ?? '');
-  const [output, setOutput] = useState(() => (isGenerator ? generate(tool.slug, 5, 20) : ''));
-  const [reverse, setReverse] = useState(false);
+  const [input, setInput] = useHandoffInput(tool.slug, sampleInputs[tool.slug] ?? '');
+  const supportsReverse = !isGenerator && reversibleSlugs.includes(tool.slug);
+  const [reverse, setReverse] = useShareableSetting<boolean>(
+    'reverse',
+    false,
+    () => supportsReverse,
+  );
   const [error, setError] = useState('');
-  const [options, setOptions] = useState<ConverterOptions>(defaultOptions);
+  const [count, setCount] = useShareableSetting<number>('count', 5, (value) =>
+    inRange(value, 1, 50),
+  );
+  const [length, setLength] = useShareableSetting<number>('length', 20, (value) =>
+    inRange(value, 8, 128),
+  );
+  const options: ConverterOptions = { count, length };
+  const [output, setOutput] = useState(() =>
+    isGenerator ? generate(tool.slug, count, length) : '',
+  );
 
   const run = useCallback(() => {
     try {
       setError('');
       setOutput(
-        isGenerator
-          ? generate(tool.slug, options.count, options.length)
-          : transform(tool.slug, input, reverse),
+        isGenerator ? generate(tool.slug, count, length) : transform(tool.slug, input, reverse),
       );
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Invalid input');
       setOutput('');
     }
-  }, [input, isGenerator, options, reverse, tool.slug]);
+  }, [count, input, isGenerator, length, reverse, tool.slug]);
 
   useEffect(() => {
     if (tool.mode !== 'generate' && input) run();
@@ -61,8 +75,10 @@ export const useConverter = (tool: ToolDefinition) => {
     setError('');
   };
 
-  const updateOptions = (patch: Partial<ConverterOptions>) =>
-    setOptions((previous) => ({ ...previous, ...patch }));
+  const updateOptions = (patch: Partial<ConverterOptions>) => {
+    if (patch.count !== undefined) setCount(patch.count);
+    if (patch.length !== undefined) setLength(patch.length);
+  };
 
   return {
     input,
@@ -75,7 +91,7 @@ export const useConverter = (tool: ToolDefinition) => {
     run,
     clear,
     isGenerator,
-    supportsReverse: !isGenerator && reversibleSlugs.includes(tool.slug),
+    supportsReverse,
     formats,
     inputFormat: reverse ? formats[1] : formats[0],
     outputFormat: reverse ? formats[0] : formats[1],

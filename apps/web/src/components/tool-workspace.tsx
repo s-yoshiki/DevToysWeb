@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { recordToolVisit } from '@/hooks/use-recent-tools';
+import { recordToolVisit } from '@/hooks/use-saved-tools';
 import { findTool } from '@/libs/domain/catalog';
 import { workspaces } from '@/workspaces/registry';
 
@@ -11,5 +11,6 @@ export const ToolWorkspace = ({ slug }: { slug: string }) => {
   if (!tool) return null;
 
   const Workspace = workspaces[tool.workspace ?? 'default'];
-  return <Workspace tool={tool} />;
+  // Keyed so tools sharing a workspace never inherit each other's input.
+  return <Workspace key={slug} tool={tool} />;
 };

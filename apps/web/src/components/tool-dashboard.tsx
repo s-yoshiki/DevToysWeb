@@ -1,85 +1,80 @@
-import { ArrowRight, History, LayoutGrid, Search, TrendingUp, X } from 'lucide-react';
+import { ChevronRight, History, type LucideIcon, Search, Star, TrendingUp, X } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useRecentTools } from '@/hooks/use-recent-tools';
-import { categoryOrder as categories, type ToolCategory, tools } from '@/libs/domain/catalog';
-import { cn } from '@/libs/utils';
-import { ToolCard } from './tool-card';
+import { useFavoriteTools, useRecentTools } from '@/hooks/use-saved-tools';
+import {
+  findTool,
+  groupIcons,
+  groupOrder,
+  type ToolDefinition,
+  tools,
+  toolsByGroup,
+} from '@/libs/domain/catalog';
+import { getGroupPath } from '@/libs/domain/tool-path';
+import { searchTools } from '@/libs/domain/tool-search';
+import { Link } from '@/libs/navigation';
+import { ToolCardGrid } from './tool-card-grid';
+import { ToolLinkList } from './tool-link-list';
 import styles from './tool-dashboard.module.css';
 
-const popularSlugs = ['json-format', 'base64', 'jwt', 'regex', 'text-diff', 'qr-code'];
+const popular = ['json-format', 'base64', 'jwt', 'regex', 'text-diff', 'qr-code']
+  .map(findTool)
+  .filter((tool): tool is ToolDefinition => Boolean(tool));
 
-const SectionHeading = ({
+const Shortcuts = ({
   icon: Icon,
-  children,
-  count,
+  title,
+  entries,
 }: {
-  icon?: typeof History;
-  children: React.ReactNode;
-  count?: number;
-}) => (
-  <div className={styles.div1}>
-    {Icon && <Icon className={styles.icon1} aria-hidden="true" />}
-    <h2 className={styles.h21}>{children}</h2>
-    {count !== undefined && <span className={styles.span1}>{count}</span>}
-  </div>
-);
+  icon: LucideIcon;
+  title: string;
+  entries: ToolDefinition[];
+}) => {
+  const { locale } = useLocale();
+  return (
+    <section className={styles.shortcuts}>
+      <h2 className={styles.shortcutsTitle}>
+        <Icon className={styles.smallIcon} aria-hidden="true" />
+        {title}
+      </h2>
+      <ToolLinkList tools={entries} locale={locale} />
+    </section>
+  );
+};
 
 export const ToolDashboard = () => {
   const { locale, dictionary } = useLocale();
-  const recent = useRecentTools();
+  const favorites = useFavoriteTools();
+  const recent = useRecentTools().filter(
+    (tool) => !favorites.some(({ slug }) => slug === tool.slug),
+  );
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<ToolCategory | 'all'>('all');
   const searchId = useId();
 
-  const visible = useMemo(
-    () =>
-      tools.filter(
-        (tool) =>
-          (activeCategory === 'all' || tool.category === activeCategory) &&
-          `${tool.title[locale]} ${tool.description[locale]}`
-            .toLowerCase()
-            .includes(query.trim().toLowerCase()),
-      ),
-    [activeCategory, locale, query],
-  );
-  const popular = popularSlugs
-    .map((slug) => tools.find((tool) => tool.slug === slug))
-    .filter((tool): tool is (typeof tools)[number] => Boolean(tool));
-
-  const isFiltered = Boolean(query) || activeCategory !== 'all';
-  const resetFilters = () => {
-    setQuery('');
-    setActiveCategory('all');
-  };
+  const searching = query.trim() !== '';
+  const results = useMemo(() => searchTools(query), [query]);
 
   return (
-    <div className={styles.div2}>
-      <section className={styles.section1}>
-        {/* Deliberately not uppercased: the copy is Japanese in one locale, and
-            `uppercase` would rewrite the Latin inside it ("Web" → "WEB"). */}
-        <p className={styles.p1}>
-          {tools.length} {dictionary.toolCount}
-        </p>
-        <h1 className={styles.h11}>{dictionary.homeHeading}</h1>
-        <p className={styles.p2}>{dictionary.heroDescription}</p>
-
-        <div className={styles.div3}>
+    <div className={styles.page}>
+      <header className={styles.intro}>
+        <h1 className={styles.title}>{dictionary.homeHeading}</h1>
+        <p className={styles.lead}>{dictionary.heroDescription}</p>
+        <div className={styles.search}>
           {/* A placeholder is not an accessible name, so the field keeps a real
               (visually hidden) label of its own. */}
-          <label htmlFor={searchId} className={styles.label1}>
+          <label htmlFor={searchId} className={styles.hidden}>
             {dictionary.search}
           </label>
-          <Search className={styles.search1} aria-hidden="true" />
+          <Search className={styles.searchIcon} aria-hidden="true" />
           <Input
             id={searchId}
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={dictionary.search}
-            className={styles.input1}
+            placeholder={`${dictionary.search} (${tools.length})`}
+            className={styles.searchInput}
           />
           {query && (
             <Button
@@ -87,99 +82,71 @@ export const ToolDashboard = () => {
               size="icon-sm"
               aria-label={dictionary.clearSearch}
               onClick={() => setQuery('')}
-              className={styles.button1}
+              className={styles.clearSearch}
             >
-              <X className={styles.x1} />
+              <X className={styles.icon} />
             </Button>
           )}
         </div>
-      </section>
+      </header>
 
-      {!isFiltered && recent.length > 0 && (
-        <section className={styles.section2}>
-          <SectionHeading icon={History}>{dictionary.recentTools}</SectionHeading>
-          <div className={styles.div4}>
-            {recent.slice(0, 3).map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} locale={locale} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {!isFiltered && (
-        <section className={styles.section2}>
-          <SectionHeading icon={TrendingUp}>{dictionary.popularTools}</SectionHeading>
-          <div className={styles.div4}>
-            {popular.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} locale={locale} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section className={styles.section2}>
-        <SectionHeading icon={LayoutGrid}>{dictionary.browseByCategory}</SectionHeading>
-        {/*
-         * A group of independent on/off filters, so each button reports its own
-         * `aria-pressed` state rather than relying on colour alone.
-         */}
-        <fieldset className={styles.fieldset1} aria-label={dictionary.filterByCategory}>
-          {(['all', ...categories] as const).map((category) => {
-            const selected = activeCategory === category;
-            const count =
-              category === 'all'
-                ? tools.length
-                : tools.filter((tool) => tool.category === category).length;
-            return (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => setActiveCategory(category)}
-                className={cn(styles.button2, selected ? styles.button3 : styles.button4)}
-              >
-                {category === 'all' ? dictionary.allTools : dictionary.categories[category]}
-                <span className={styles.span2}>{count}</span>
-              </button>
-            );
-          })}
-        </fieldset>
-      </section>
-
-      {/* Filtering happens without a page load, so the new result count has to
+      {/* Searching happens without a page load, so the new result count has to
           be announced for it to reach a screen reader at all. */}
-      <p aria-live="polite" className={styles.label1}>
-        {visible.length} {dictionary.toolsFound}
+      <p aria-live="polite" className={styles.hidden}>
+        {searching && `${results.length} ${dictionary.toolsFound}`}
       </p>
 
-      <div className={styles.div5}>
-        {categories.map((category) => {
-          const entries = visible.filter((tool) => tool.category === category);
-          if (!entries.length) return null;
-          return (
-            <section key={category}>
-              <SectionHeading count={entries.length}>
-                {dictionary.categories[category]}
-              </SectionHeading>
-              <div className={styles.div4}>
-                {entries.map((tool) => (
-                  <ToolCard key={tool.slug} tool={tool} locale={locale} />
-                ))}
-              </div>
-            </section>
-          );
-        })}
-        {!visible.length && (
-          <div className={styles.div6}>
-            <Search className={styles.search2} aria-hidden="true" />
-            <p className={styles.p3}>{dictionary.noToolsFound}</p>
-            <Button variant="outline" className={styles.button5} onClick={resetFilters}>
-              {dictionary.resetFilters}
-              <ArrowRight className={styles.x1} />
-            </Button>
+      {searching ? (
+        <section>
+          <h2 className={styles.resultsTitle}>
+            {dictionary.searchResults}
+            <span className={styles.count}>{results.length}</span>
+          </h2>
+          {results.length > 0 ? (
+            <ToolCardGrid tools={results} locale={locale} />
+          ) : (
+            <div className={styles.empty}>
+              <p>{dictionary.noToolsFound}</p>
+              <Button variant="outline" onClick={() => setQuery('')}>
+                {dictionary.clearSearch}
+              </Button>
+            </div>
+          )}
+        </section>
+      ) : (
+        <>
+          {favorites.length > 0 && (
+            <Shortcuts icon={Star} title={dictionary.favoriteTools} entries={favorites} />
+          )}
+          {recent.length > 0 ? (
+            <Shortcuts icon={History} title={dictionary.recentTools} entries={recent} />
+          ) : (
+            favorites.length === 0 && (
+              <Shortcuts icon={TrendingUp} title={dictionary.popularTools} entries={popular} />
+            )
+          )}
+
+          <div className={styles.groups}>
+            {groupOrder.map((group) => {
+              const Icon = groupIcons[group];
+              const entries = toolsByGroup(group);
+              return (
+                <section key={group} className={styles.group}>
+                  <h2 className={styles.groupTitle}>
+                    <Link href={getGroupPath(locale, group)} className={styles.groupLink}>
+                      <Icon className={styles.icon} aria-hidden="true" />
+                      {dictionary.groups[group].title}
+                      <span className={styles.count}>{entries.length}</span>
+                      <ChevronRight className={styles.chevron} aria-hidden="true" />
+                    </Link>
+                  </h2>
+                  <ToolLinkList tools={entries} locale={locale} />
+                </section>
+              );
+            })}
           </div>
-        )}
-      </div>
+        </>
+      )}
     </div>
   );
 };

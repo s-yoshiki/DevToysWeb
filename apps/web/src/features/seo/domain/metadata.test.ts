@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { tools } from '@/libs/domain/catalog';
+import { groupOrder, tools } from '@/libs/domain/catalog';
 import { locales } from '@/i18n/dictionaries';
-import { contentPageMetadata, homeMetadata, toolMetadata } from './metadata';
+import { contentPageMetadata, groupMetadata, homeMetadata, toolMetadata } from './metadata';
 import { ogImageFor, siteName } from './site';
 import { websiteJsonLd } from './structured-data';
 import { homeBody } from './static-body';
@@ -34,6 +34,21 @@ describe('toolMetadata', () => {
       assert.equal(websiteJsonLd(locale).name, siteName);
       assert.equal(websiteJsonLd(locale).alternateName, 'DevToys Web');
       assert.match(homeBody(locale), /<h1>DevToysWeb —/);
+    }
+  });
+
+  it('gives every group page its own title and description', () => {
+    for (const locale of locales) {
+      const pages = groupOrder.map((group) => groupMetadata(group, locale));
+      assert.equal(new Set(pages.map((page) => page.title)).size, groupOrder.length);
+      assert.equal(new Set(pages.map((page) => page.description)).size, groupOrder.length);
+    }
+  });
+
+  it('never claims that server-backed tools keep input on the device', () => {
+    for (const tool of tools.filter((entry) => entry.server)) {
+      assert.doesNotMatch(toolMetadata(tool, 'ja').description, /端末の外に出ません/);
+      assert.doesNotMatch(toolMetadata(tool, 'en').description, /never leaves/);
     }
   });
 

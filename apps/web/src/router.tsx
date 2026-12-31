@@ -6,11 +6,12 @@ import {
   redirect,
 } from '@tanstack/react-router';
 import { LocaleLayout } from '@/app/locale-layout';
-import { ContentRoute, HomePage, NotFoundPage, ToolRoute } from '@/app/pages';
+import { ContentRoute, GroupRoute, HomePage, NotFoundPage, ToolRoute } from '@/app/pages';
 import { RootLayout } from '@/app/root-layout';
 import { contentPageLinks } from '@/features/content/domain/page-slugs';
 import { isLocale } from '@/i18n/dictionaries';
-import { findToolByPath } from '@/libs/domain/catalog';
+import { findToolByPath, isToolGroup } from '@/libs/domain/catalog';
+import { legacyToolPaths } from '@/libs/domain/legacy-paths';
 
 const rootRoute = createRootRoute({ component: RootLayout, notFoundComponent: NotFoundPage });
 
@@ -37,6 +38,14 @@ const homeRoute = createRoute({
   path: '/',
   component: HomePage,
 });
+const groupRoute = createRoute({
+  getParentRoute: () => localeRoute,
+  path: 'categories/$group',
+  component: GroupRoute,
+  beforeLoad: ({ params }) => {
+    if (!isToolGroup(params.group)) throw notFound();
+  },
+});
 const contentRoute = createRoute({
   getParentRoute: () => localeRoute,
   path: '$category',
@@ -50,13 +59,25 @@ const toolRoute = createRoute({
   path: '$category/$tool',
   component: ToolRoute,
   beforeLoad: ({ params }) => {
+    // CloudFront answers retired paths first; this covers dev and in-app links.
+    const moved = legacyToolPaths[`${params.category}/${params.tool}`];
+    if (moved) {
+      const [path, query] = moved.split('?');
+      const [category = '', tool = ''] = path?.split('/') ?? [];
+      throw redirect({
+        to: '/$locale/$category/$tool/',
+        params: { locale: params.locale, category, tool },
+        search: Object.fromEntries(new URLSearchParams(query)),
+        replace: true,
+      });
+    }
     if (!findToolByPath(params.category, params.tool)) throw notFound();
   },
 });
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
-  localeRoute.addChildren([homeRoute, contentRoute, toolRoute]),
+  localeRoute.addChildren([homeRoute, groupRoute, contentRoute, toolRoute]),
 ]);
 
 export const router = createRouter({

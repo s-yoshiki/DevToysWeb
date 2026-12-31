@@ -47,4 +47,8 @@
   .textarea2 {
     color: var(--destructive);
   }
+  .actions {
+    display: flex;
+    align-items: center;
+  }
 }

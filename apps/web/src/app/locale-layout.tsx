@@ -21,7 +21,7 @@ export const LocaleLayout = () => {
 
   return (
     <LocaleProvider locale={locale} dictionary={dictionary}>
-      <div data-app-chrome="header">
+      <div data-app-chrome="header" className={styles.header}>
         <AppHeader />
       </div>
       <div data-content-region className={styles.div1}>

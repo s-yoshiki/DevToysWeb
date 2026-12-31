@@ -103,12 +103,10 @@
   .button3 {
     color: var(--muted-foreground);
   }
-  .span1 {
-    width: calc(var(--spacing) * 5);
+  .toolIcon {
+    width: 1rem;
+    height: 1rem;
     flex-shrink: 0;
-    text-align: center;
-    font-size: var(--text-base);
-    line-height: var(--tw-leading, var(--text-base--line-height));
   }
   .span2 {
     min-width: 0px;
@@ -137,9 +135,6 @@
     display: none;
     flex-shrink: 0;
     font-size: 11px;
-    --tw-tracking: var(--tracking-wider);
-    letter-spacing: var(--tracking-wider);
-    text-transform: uppercase;
   }
   @media (width >= 40rem) {
     .span5 {

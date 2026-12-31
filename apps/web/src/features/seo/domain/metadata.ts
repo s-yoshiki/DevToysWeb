@@ -1,6 +1,6 @@
 import type { ContentPageSlug } from '@/features/content/domain/page-slugs';
 import { getDictionary, type Locale } from '@/i18n/dictionaries';
-import type { ToolDefinition } from '@/libs/domain/catalog';
+import { type ToolDefinition, type ToolGroup, toolsByGroup } from '@/libs/domain/catalog';
 import { alternatesFor, ogImageFor, ogLocales, siteName } from './site';
 
 const baseKeywords: Record<Locale, string[]> = {
@@ -14,6 +14,11 @@ const baseKeywords: Record<Locale, string[]> = {
  */
 export const toolDescription = (tool: ToolDefinition, locale: Locale) => {
   const { title, description } = tool;
+  // Server-backed tools must not promise that input stays on the device.
+  if (tool.server)
+    return locale === 'ja'
+      ? `${description.ja}。${title.ja}をブラウザから使える無料の開発者向けツールです。インストールや登録は不要です。`
+      : `${description.en}. A free developer tool you can use from your browser, with no install or sign-up.`;
   return locale === 'ja'
     ? `${description.ja}。${title.ja}をブラウザだけで実行できる無料の開発者向けツールです。インストール不要で、入力したデータは端末の外に出ません。`
     : `${description.en}. A free developer tool that runs entirely in your browser — no install, and your input never leaves your device.`;
@@ -100,6 +105,25 @@ export const toolMetadata = (tool: ToolDefinition, locale: Locale): PageMeta =>
     description: toolDescription(tool, locale),
     keywords: toolKeywords(tool, locale),
   });
+
+export const groupPath = (group: ToolGroup) => `categories/${group}`;
+
+export const groupMetadata = (group: ToolGroup, locale: Locale): PageMeta => {
+  const copy = getDictionary(locale).groups[group];
+  const names = toolsByGroup(group).map((tool) => tool.title[locale]);
+
+  return buildMetadata({
+    locale,
+    path: groupPath(group),
+    title:
+      locale === 'ja' ? `${copy.title}の無料オンラインツール` : `${copy.title} – Free Online Tools`,
+    description:
+      locale === 'ja'
+        ? `${copy.description}。${names.length}種類の無料ツールをブラウザから利用できます。`
+        : `${copy.description}. ${names.length} free tools you can use from your browser.`,
+    keywords: [...names, ...baseKeywords[locale]],
+  });
+};
 
 export const contentPageMetadata = (slug: ContentPageSlug, locale: Locale): PageMeta => {
   const page = getDictionary(locale).contentPages[slug];

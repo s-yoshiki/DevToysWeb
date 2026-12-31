@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
-import { type HmacAlgorithm, signHmac } from '@/features/hmac/functions/hmac';
+import { useShareableSetting } from '@/hooks/use-shareable-setting';
+import { type HmacAlgorithm, hmacAlgorithms, signHmac } from '@/features/hmac/functions/hmac';
 
 export const useHmac = () => {
   const [message, setMessage] = useState('Hello, DevToys!');
   const [secret, setSecret] = useState('development-secret');
-  const [algorithm, setAlgorithm] = useState<HmacAlgorithm>('SHA-256');
+  const [algorithm, setAlgorithm] = useShareableSetting<HmacAlgorithm>(
+    'algorithm',
+    'SHA-256',
+    (value) => hmacAlgorithms.includes(value),
+  );
   const [output, setOutput] = useState('');
 
   useEffect(() => {

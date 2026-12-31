@@ -116,4 +116,19 @@
   .button2 {
     height: calc(var(--spacing) * 8);
   }
+  .favorite {
+    fill: currentColor;
+    color: var(--accent);
+  }
+  @media (hover: hover) {
+    .span1:hover {
+      color: var(--text);
+    }
+  }
+  /* Phones give the width to the tool's name instead. */
+  @media (width < 40rem) {
+    .wideOnly {
+      display: none;
+    }
+  }
 }

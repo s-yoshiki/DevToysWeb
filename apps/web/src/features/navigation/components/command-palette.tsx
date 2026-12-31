@@ -3,25 +3,12 @@ import { useRouter } from '@/libs/navigation';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useLocale } from '@/components/locale-provider';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { useRecentTools } from '@/hooks/use-recent-tools';
+import { useRecentTools } from '@/hooks/use-saved-tools';
 import { type ToolDefinition, tools } from '@/libs/domain/catalog';
 import { getToolPath } from '@/libs/domain/tool-path';
+import { searchTools } from '@/libs/domain/tool-search';
 import { cn } from '@/libs/utils';
 import styles from './command-palette.module.css';
-
-/** Every string a tool can reasonably be searched by, in both locales. */
-const haystack = (tool: ToolDefinition) =>
-  [
-    tool.slug,
-    tool.pathSlug,
-    tool.category,
-    tool.title.ja,
-    tool.title.en,
-    tool.description.ja,
-    tool.description.en,
-  ]
-    .join(' ')
-    .toLowerCase();
 
 export const CommandPalette = ({
   open,
@@ -38,15 +25,12 @@ export const CommandPalette = ({
   const listRef = useRef<HTMLDivElement>(null);
   const listId = useId();
 
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const searching = query.trim() !== '';
   const results = useMemo(() => {
-    if (!terms.length) return recent.length ? recent : tools.slice(0, 8);
-    return tools.filter((tool) => {
-      const text = haystack(tool);
-      return terms.every((term) => text.includes(term));
-    });
-  }, [recent, terms]);
-  const showingRecent = !terms.length && recent.length > 0;
+    if (searching) return searchTools(query);
+    return recent.length ? recent : tools.slice(0, 8);
+  }, [query, recent, searching]);
+  const showingRecent = !searching && recent.length > 0;
 
   // Reset the transient state each time the palette is summoned.
   useEffect(() => {
@@ -132,14 +116,12 @@ export const CommandPalette = ({
               onClick={() => select(tool)}
               className={cn(styles.button1, index === active ? styles.button2 : styles.button3)}
             >
-              <span className={styles.span1} aria-hidden="true">
-                {tool.emoji}
-              </span>
+              <tool.icon className={styles.toolIcon} aria-hidden="true" />
               <span className={styles.span2}>
                 <span className={styles.span3}>{tool.title[locale]}</span>
                 <span className={styles.span4}>{tool.description[locale]}</span>
               </span>
-              <span className={styles.span5}>{dictionary.categories[tool.category]}</span>
+              <span className={styles.span5}>{dictionary.groups[tool.group].title}</span>
               {index === active && <CornerDownLeft className={styles.cornerDownLeft1} />}
             </button>
           ))}

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
 import { defaultListOptions, formatList, type ListOptions } from '@/libs/domain/text-tools';
 
 const sampleList = `banana
@@ -10,7 +11,7 @@ item 10
 item 2`;
 
 export const useListUtils = () => {
-  const [input, setInput] = useState(sampleList);
+  const [input, setInput] = useHandoffInput('list-utils', sampleList);
   const [options, setOptions] = useState<ListOptions>(defaultListOptions);
 
   const update = (patch: Partial<ListOptions>) =>

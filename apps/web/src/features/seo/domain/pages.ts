@@ -1,12 +1,21 @@
 import { contentPageLinks } from '@/features/content/domain/page-slugs';
 import { locales, type Locale } from '@/i18n/dictionaries';
-import { tools } from '@/libs/domain/catalog';
-import { homeMetadata, contentPageMetadata, toolMetadata, type PageMeta } from './metadata';
-import { contentBody, homeBody, toolBody } from './static-body';
+import { groupOrder, type ToolGroup, tools } from '@/libs/domain/catalog';
+import { getGroupPath } from '@/libs/domain/tool-path';
+import {
+  contentPageMetadata,
+  groupMetadata,
+  groupPath,
+  homeMetadata,
+  toolMetadata,
+  type PageMeta,
+} from './metadata';
+import { contentBody, groupBody, homeBody, toolBody } from './static-body';
 import { absoluteUrl, alternatesFor, siteUrl } from './site';
 import {
   breadcrumbJsonLd,
   contentPageJsonLd,
+  groupJsonLd,
   toolJsonLd,
   toolListJsonLd,
   websiteJsonLd,
@@ -58,16 +67,26 @@ export const toolPage = (
     path: `${tool.category}/${tool.pathSlug}`,
     url: `/${locale}/${tool.category}/${tool.pathSlug}/`,
     meta: toolMetadata(tool, locale),
-    jsonLd: [toolJsonLd(tool, locale), breadcrumbJsonLd(tool, locale)],
+    jsonLd: [toolJsonLd(tool, locale), breadcrumbJsonLd(tool.group, locale, tool)],
     body: toolBody(tool, locale),
   };
 };
 
-/** Every indexable page, in sitemap order: home, content pages, then tools. */
+export const groupPage = (locale: Locale, group: ToolGroup): PageEntry => ({
+  locale,
+  path: groupPath(group),
+  url: getGroupPath(locale, group),
+  meta: groupMetadata(group, locale),
+  jsonLd: [groupJsonLd(group, locale), breadcrumbJsonLd(group, locale)],
+  body: groupBody(group, locale),
+});
+
+/** Every indexable page, in sitemap order: home, groups, content pages, then tools. */
 export const allPages = (): PageEntry[] =>
   locales
     .flatMap((locale) => [
       homePage(locale),
+      ...groupOrder.map((group) => groupPage(locale, group)),
       ...contentPageLinks.map(({ slug }) => contentPage(locale, slug)),
       ...tools.map((tool) => toolPage(locale, tool.category, tool.pathSlug)),
     ])

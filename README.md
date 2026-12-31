@@ -42,7 +42,7 @@ cd DevToysWeb
 # install dependencies
 $ pnpm install
 
-# serve with hot reload at localhost:3000
+# serve with hot reload at localhost:5173
 $ pnpm dev
 
 # build for production and launch server
@@ -142,27 +142,18 @@ stack outputs. The deployment role also needs S3 object write/delete permissions
 
 ## Tools
 
-Many tools are available.
+Tools are grouped by purpose, and each group has its own page (`/ja/categories/<group>/`).
 
-- converters
-  - angle
-  - date
-  - number_base
-  - yaml2json
-- encode_decode
-  - base64
-  - crypto
-  - html
-  - url
-- formatters
-  - json
-  - sql
-- generater
-  - hash
-  - password
-  - uuid
-
-... and more are coming!
+| Group         | Examples                                                    |
+| ------------- | ----------------------------------------------------------- |
+| `data`        | JSON / YAML / XML / CSV / SQL formatting, conversion, diff  |
+| `encoding`    | Base64, URL, JWT, hash, HMAC, certificate decoding          |
+| `text`        | Text diff, analysis, mojibake repair, Markdown preview      |
+| `development` | Regular expressions, cron, cURL conversion, JS / TS runner  |
+| `web`         | Site diagnostics, OGP, SEO, WHOIS, CIDR, HTTP status codes  |
+| `media`       | Image conversion and compression, EXIF removal, colours, QR |
+| `time-math`   | Date and time zones, timers, calculator, units              |
+| `generate`    | UUID, lorem ipsum, QR codes, emoji, search queries          |
 
 ## Contributing
 

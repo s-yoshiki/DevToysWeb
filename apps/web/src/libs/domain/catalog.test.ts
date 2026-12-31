@@ -1,19 +1,16 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { tools } from './catalog';
-
-const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
-const graphemeCount = (value: string) => [...segmenter.segment(value)].length;
+import { groupOrder, tools, toolsByGroup } from './catalog';
+import { findToolGuide } from './tool-guides';
 
 describe('tool catalog', () => {
-  /*
-   * The sidebar renders `emoji` into a fixed 20px slot, so anything wider than
-   * one grapheme spills over the tool name next to it.
-   */
-  it('gives every tool a single-grapheme emoji', () => {
-    for (const tool of tools) {
-      assert.equal(graphemeCount(tool.emoji), 1, `${tool.slug} has a multi-character emoji`);
-    }
+  it('lists every tool in exactly one known group', () => {
+    const listed = groupOrder.flatMap(toolsByGroup).map((tool) => tool.slug);
+    assert.deepEqual(listed.sort(), tools.map((tool) => tool.slug).sort());
+  });
+
+  it('has a usage guide for every tool', () => {
+    for (const tool of tools) assert.ok(findToolGuide(tool.slug), `${tool.slug} has no guide`);
   });
 
   it('keeps slugs and paths unique', () => {

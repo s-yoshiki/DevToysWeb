@@ -1,5 +1,6 @@
 import { useId } from 'react';
 
+import { HandoffMenu } from '@/components/handoff-menu';
 import { ResultCard } from '@/components/result-card';
 import { SegmentedControl } from '@/components/segmented-control';
 import { Card, CardContent } from '@/components/ui/card';
@@ -63,7 +64,14 @@ export const JsonQueryWorkspace = ({ tool }: WorkspaceProps) => {
             </div>
           </CardContent>
         </Card>
-        <ResultCard title={t('結果', 'Result')} value={jsonQuery.value} error={jsonQuery.error} />
+        <ResultCard
+          title={t('結果', 'Result')}
+          value={jsonQuery.value}
+          error={jsonQuery.error}
+          actions={
+            !jsonQuery.error && <HandoffMenu from={tool.slug} kind="json" value={jsonQuery.value} />
+          }
+        />
       </div>
     </WorkspaceShell>
   );

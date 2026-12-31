@@ -1,0 +1,47 @@
+@layer utilities {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    column-gap: var(--space-3);
+  }
+  @media (width >= 40rem) {
+    .list {
+      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    }
+  }
+  .link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 100%;
+    min-height: 2.25rem;
+    border-radius: var(--radius-sm);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-md);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+  .name {
+    min-width: 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) {
+    .link:hover {
+      background-color: var(--surface-subtle);
+    }
+    .link:hover .icon {
+      color: var(--accent);
+    }
+  }
+  @media (pointer: coarse) {
+    .link {
+      min-height: 2.75rem;
+    }
+  }
+}

@@ -2,11 +2,13 @@ import { ArrowLeftRight, FileInput, FileOutput } from 'lucide-react';
 import { CodeEditor } from '@/components/code-editor';
 import { languageForFormat } from '@/components/code-editor-language';
 import { CopyButton } from '@/components/copy-button';
+import { HandoffMenu } from '@/components/handoff-menu';
 import { useLocale } from '@/components/locale-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Pane, PaneHeader } from '@/components/workspace-panes';
 import { useTranslate } from '@/hooks/use-translate';
+import { kindOfFormat } from '@/libs/domain/handoff';
 import type { Converter } from '../hooks/use-converter';
 import styles from './converter-panes.module.css';
 
@@ -50,7 +52,15 @@ export const InputPane = ({
   );
 };
 
-export const OutputPane = ({ converter, label }: { converter: Converter; label: string }) => {
+export const OutputPane = ({
+  converter,
+  label,
+  slug,
+}: {
+  converter: Converter;
+  label: string;
+  slug: string;
+}) => {
   const { dictionary } = useLocale();
   const t = useTranslate();
   return (
@@ -76,6 +86,9 @@ export const OutputPane = ({ converter, label }: { converter: Converter; label: 
                 <ArrowLeftRight className={styles.arrowLeftRight1} />
                 {t('入れ替え', 'Swap')}
               </Button>
+            )}
+            {!converter.isGenerator && (
+              <HandoffMenu from={slug} kind={kindOfFormat(label)} value={converter.output} />
             )}
             <CopyButton value={converter.output} />
           </div>

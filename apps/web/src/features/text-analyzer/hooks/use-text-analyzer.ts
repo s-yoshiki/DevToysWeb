@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useHandoffInput } from '@/hooks/use-handoff-input';
 import { analyzeText, convertCases } from '@/features/text-analyzer/functions/text-case';
 
 export const useTextAnalyzer = () => {
-  const [input, setInput] = useState('hello DevToys web toolkit');
+  const [input, setInput] = useHandoffInput('text-analyzer', 'hello DevToys web toolkit');
 
   const stats = useMemo(() => analyzeText(input), [input]);
   const conversions = useMemo(() => convertCases(input), [input]);

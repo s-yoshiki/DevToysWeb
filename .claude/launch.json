@@ -5,14 +5,14 @@
       "name": "web",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@repo/web", "dev"],
-      "port": 3000,
+      "port": 5173,
       "autoPort": true
     },
     {
       "name": "web-mock",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@repo/web", "dev:mock"],
-      "port": 3000,
+      "port": 5173,
       "autoPort": true
     }
   ]

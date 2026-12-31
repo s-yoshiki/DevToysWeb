@@ -1,4 +1,8 @@
 @layer utilities {
+  /* No box of its own, or the sticky header would be confined to it. */
+  .header {
+    display: contents;
+  }
   .div1 {
     display: flex;
     min-height: calc(100vh - var(--header-height));
