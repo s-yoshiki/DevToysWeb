@@ -37,7 +37,7 @@ catalog:
   'constructs': '^10.8.1'
   'cron-parser': ^5.12.0
   'crypto-js': '^4.2.0'
-  'diff': '^9.0.0'
+  'diff': '^10.0.1'
   'dompurify': ^3.5.2
   'fast-xml-parser': '^5.12.2'
   'heic-to': '^1.6.7'
