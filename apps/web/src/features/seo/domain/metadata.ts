@@ -68,7 +68,7 @@ const buildMetadata = ({
   const alternates = alternatesFor(locale, path);
 
   return {
-    title: absoluteTitle ? title : `${title} · ${siteName}`,
+    title: absoluteTitle || title.includes(siteName) ? title : `${title} · ${siteName}`,
     socialTitle: title,
     description,
     keywords,

@@ -63,7 +63,7 @@ export const ToolDashboard = () => {
         <p className={styles.p1}>
           {tools.length} {dictionary.toolCount}
         </p>
-        <h1 className={styles.h11}>{dictionary.tagline}</h1>
+        <h1 className={styles.h11}>{dictionary.homeHeading}</h1>
         <p className={styles.p2}>{dictionary.heroDescription}</p>
 
         <div className={styles.div3}>

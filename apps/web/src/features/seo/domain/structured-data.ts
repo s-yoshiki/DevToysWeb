@@ -15,14 +15,14 @@ const freeBrowserApp = {
 };
 
 export const websiteJsonLd = (locale: Locale) => {
-  const { tagline, heroDescription } = getDictionary(locale);
+  const { heroDescription } = getDictionary(locale);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${siteUrl}/#website`,
     name: siteName,
-    alternateName: tagline,
+    alternateName: 'DevToys Web',
     url: absoluteUrl(locale),
     description: heroDescription,
     inLanguage: locale,

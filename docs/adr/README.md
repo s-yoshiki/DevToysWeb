@@ -18,6 +18,7 @@
 | [0007](0007-tanstack-spa.md)                 | Next.js から TanStack Router の SPA（Vite）へ移行する | Accepted |
 | [0008](0008-tool-ux-and-seo-improvements.md) | ツール UI の簡素化と SEO 改善の方針                   | Proposed |
 | [0009](0009-design-skills-and-polish.md)     | デザインスキルを導入し UI の仕上げ基準を共通化する    | Accepted |
+| [0010](0010-search-brand-signals.md)         | 検索結果でのサイト名表記をそろえる                    | Accepted |
 | [0011](0011-agent-rules-in-agents-md.md)     | エージェント向けの共通手順を AGENTS.md に集約する     | Accepted |
 
 テンプレート: [template.md](template.md)
