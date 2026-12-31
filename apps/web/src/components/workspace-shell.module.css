@@ -84,6 +84,10 @@
     color: var(--muted-foreground);
   }
   @media (width >= 48rem) {
+    /* The description gives way before the tool's name does. */
+    .div5 {
+      flex-shrink: 0;
+    }
     .p1 {
       display: block;
     }
