@@ -64,7 +64,7 @@ export const ContentPage = ({ locale, slug }: { locale: Locale; slug: ContentPag
       </div>
 
       <nav className={styles.nav1} aria-label={locale === 'ja' ? '関連ページ' : 'Related pages'}>
-        <p className={styles.p4}>{locale === 'ja' ? '関連ページ' : 'More from DevToys'}</p>
+        <p className={styles.p4}>{locale === 'ja' ? '関連ページ' : 'More from DevToysWeb'}</p>
         <ul className={styles.ul2}>
           {contentPageLinks.map((link) => (
             <li key={link.slug}>

@@ -2,7 +2,7 @@
   DevToysWeb
 </h1>
 <p align="center">
-  A Swiss Army knife for developers for web
+  A bilingual collection of free, browser-based developer tools
 </p>
 <p align="center">
   <a href="https://devtoys.ex-foundry.com/" target="_blank">
@@ -23,14 +23,14 @@
 
 ## Description
 
-- [DevToys](https://github.com/veler/DevToys)
-- [DevToysMac](https://github.com/ObuchiYuki/DevToysMac)
-- [DevBox](https://www.dev-box.app/)
-- [DevUtils](https://devutils.app/)
+DevToysWeb is an independent web app offering free developer tools in Japanese and English.
+It runs in the browser and includes utilities for conversion, formatting, generation, validation,
+and diagnostics. The project was inspired by [DevToys](https://github.com/veler/DevToys),
+[DevToysMac](https://github.com/ObuchiYuki/DevToysMac), [DevBox](https://www.dev-box.app/), and
+[DevUtils](https://devutils.app/).
 
-にインスピレーションを受けて、Web版のクローンを作成しました。
-
-本家の機能に追従しつつも、独自のツールも追加しています。(パスワード生成等)
+DevToysWebは、DevToys、DevToysMac、DevBox、DevUtilsに着想を得た独立したWebアプリです。
+開発者向けの変換・整形・生成・検証・診断ツールを日英2言語で提供し、ブラウザからそのまま利用できます。
 
 ## Local development
 

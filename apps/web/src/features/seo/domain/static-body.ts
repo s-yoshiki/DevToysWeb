@@ -31,7 +31,7 @@ export const homeBody = (locale: Locale) => {
       return `<h2>${esc(dictionary.categories[category])}</h2>${toolLinks(list, locale)}`;
     })
     .join('');
-  return `<h1>${esc(dictionary.tagline)}</h1><p>${esc(dictionary.heroDescription)}</p>${groups}`;
+  return `<h1>${esc(dictionary.homeHeading)}</h1><p>${esc(dictionary.heroDescription)}</p>${groups}`;
 };
 
 export const toolBody = (tool: ToolDefinition, locale: Locale) => {

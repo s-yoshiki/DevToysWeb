@@ -21,8 +21,9 @@ const dictionaries = {
   ja: {
     appName: 'DevToysWeb',
     tagline: '毎日の開発を、もっと軽やかに。',
+    homeHeading: 'DevToysWeb — 毎日の開発を、もっと軽やかに。',
     heroDescription:
-      'ブラウザだけで完結する小さな道具を、ひとつの静かで高速なワークスペースにまとめました。',
+      'DevToysWebは、JSON整形やデータ変換など、毎日の開発に使える無料のオンラインツールをブラウザにまとめています。インストールは不要です。',
     allTools: 'すべてのツール',
     popularTools: 'よく使うツール',
     browseByCategory: 'カテゴリから探す',
@@ -82,7 +83,7 @@ const dictionaries = {
     } satisfies Record<ContentPageLinkKey, string>,
     contentPages: {
       'about-app': {
-        eyebrow: 'ABOUT DEVTOYS',
+        eyebrow: 'ABOUT DEVTOYSWEB',
         title: 'アプリ紹介',
         description:
           'DevToysWebは、毎日の開発で使う小さな道具をブラウザに集めた無料のWebアプリです。',
@@ -337,8 +338,9 @@ const dictionaries = {
   en: {
     appName: 'DevToysWeb',
     tagline: 'A focused toolkit for everyday development.',
+    homeHeading: 'DevToysWeb — A focused toolkit for everyday development.',
     heroDescription:
-      'A collection of focused, browser-only utilities gathered in one calm and fast workspace.',
+      'DevToysWeb brings together free online developer tools for everyday tasks like formatting JSON and converting data. Use them in your browser without an installation.',
     allTools: 'All tools',
     popularTools: 'Popular tools',
     browseByCategory: 'Browse by category',
@@ -398,7 +400,7 @@ const dictionaries = {
     } satisfies Record<ContentPageLinkKey, string>,
     contentPages: {
       'about-app': {
-        eyebrow: 'ABOUT DEVTOYS',
+        eyebrow: 'ABOUT DEVTOYSWEB',
         title: 'About DevToysWeb',
         description:
           'DevToysWeb is a free web app that brings small, everyday developer tools into the browser.',
